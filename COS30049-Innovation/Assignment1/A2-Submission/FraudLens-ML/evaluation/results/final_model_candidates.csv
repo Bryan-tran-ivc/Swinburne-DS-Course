@@ -1,0 +1,56 @@
+dataset,dataset_key,kind,model,member,source,checkpoint,table,threshold,val_pr_auc,accuracy,precision,recall,f1,pr_auc,roc_auc,tp,fp,fn,tn
+Bank Account Fraud,baf,synthetic,XGBoost,xgboost,benchmark,baf/xgboost.joblib,baf,0.5398,0.1871,0.9809,0.2748,0.2220,0.2456,0.1853,0.8897,639,1686,2239,200447
+Bank Account Fraud,baf,synthetic,LightGBM,lightgbm,benchmark,baf/lightgbm.joblib,baf,0.4216,0.1700,0.9731,0.1975,0.2999,0.2381,0.1701,0.8868,863,3507,2015,198626
+Bank Account Fraud,baf,synthetic,Logistic Regression,logistic_regression,benchmark,baf/logistic_regression.joblib,baf,0.8948,0.1498,0.9797,0.2322,0.1946,0.2117,0.1529,0.8757,560,1852,2318,200281
+Bank Account Fraud,baf,synthetic,Random Forest,random_forest,benchmark,baf/random_forest.joblib,baf,0.0946,0.1300,0.9799,0.2100,0.1557,0.1788,0.1242,0.8445,448,1685,2430,200448
+Bank Account Fraud,baf,synthetic,KMeans (distance score),kmeans,benchmark,baf/kmeans.joblib,baf,1.4771,0.0167,0.9430,0.0308,0.1004,0.0472,0.0189,0.5568,289,9091,2589,193042
+Bank Account Fraud,baf,synthetic,Isolation Forest,isolation_forest,benchmark,baf/isolation_forest.joblib,baf,0.5008,0.0132,0.8467,0.0179,0.1842,0.0326,0.0166,0.5415,530,29070,2348,173063
+BankSim,banksim,synthetic,XGBoost,xgboost,benchmark,banksim/xgboost.joblib,banksim,0.7484,0.9587,0.9977,0.9184,0.8614,0.8890,0.9603,0.9993,1137,101,183,120857
+BankSim,banksim,synthetic,LightGBM,lightgbm,benchmark,banksim/lightgbm.joblib,banksim,0.7888,0.9565,0.9977,0.9339,0.8455,0.8875,0.9588,0.9993,1116,79,204,120879
+BankSim,banksim,synthetic,Random Forest,random_forest,benchmark,banksim/random_forest.joblib,banksim,0.4369,0.9378,0.9972,0.9015,0.8318,0.8652,0.9411,0.9974,1098,120,222,120838
+BankSim,banksim,synthetic,Logistic Regression,logistic_regression,benchmark,banksim/logistic_regression.joblib,banksim,0.9723,0.8531,0.9960,0.8442,0.7674,0.8040,0.8793,0.9983,1013,187,307,120771
+BankSim,banksim,synthetic,Isolation Forest,isolation_forest,benchmark,banksim/isolation_forest.joblib,banksim,0.5994,0.4952,0.9879,0.4533,0.5773,0.5078,0.4897,0.9823,762,919,558,120039
+BankSim,banksim,synthetic,KMeans (distance score),kmeans,benchmark,banksim/kmeans.joblib,banksim,2.2406,0.2802,0.9854,0.3613,0.4598,0.4047,0.2950,0.8686,607,1073,713,119885
+IEEE-CIS,ieee_cis,real,Boosted-tree blend with client features,Blend (equal weights),winners_ieee_cis,winners_ieee_cis/history_only.joblib,ieee_cis_fraudsquad_history,0.2195,0.6706,0.9720,0.6237,0.4695,0.5357,0.5505,0.9192,1908,1151,2156,112893
+IEEE-CIS,ieee_cis,real,CatBoost with client features,CatBoost,winners_ieee_cis,winners_ieee_cis/history_only.joblib,ieee_cis_fraudsquad_history,0.2452,0.6607,0.9695,0.5693,0.4700,0.5149,0.5349,0.9061,1910,1445,2154,112599
+IEEE-CIS,ieee_cis,real,XGBoost with client features,XGBoost,winners_ieee_cis,winners_ieee_cis/history_only.joblib,ieee_cis_fraudsquad_history,0.1591,0.6421,0.9704,0.5977,0.4274,0.4984,0.5190,0.9104,1737,1169,2327,112875
+IEEE-CIS,ieee_cis,real,LightGBM with client features,LightGBM,winners_ieee_cis,winners_ieee_cis/history_only.joblib,ieee_cis_fraudsquad_history,0.1653,0.6410,0.9660,0.5067,0.4779,0.4918,0.5198,0.9135,1942,1891,2122,112153
+IEEE-CIS,ieee_cis,real,LightGBM,lightgbm,benchmark,ieee_cis/lightgbm.joblib,ieee_cis,0.4203,0.6113,0.9664,0.5130,0.4606,0.4854,0.5038,0.8891,1872,1777,2192,112267
+IEEE-CIS,ieee_cis,real,XGBoost,xgboost,benchmark,ieee_cis/xgboost.joblib,ieee_cis,0.4574,0.5954,0.9664,0.5133,0.4323,0.4693,0.4854,0.8889,1757,1666,2307,112378
+IEEE-CIS,ieee_cis,real,Random Forest,random_forest,benchmark,ieee_cis/random_forest.joblib,ieee_cis,0.2882,0.5292,0.9677,0.5425,0.3912,0.4546,0.4466,0.8581,1590,1341,2474,112703
+IEEE-CIS,ieee_cis,real,Logistic Regression,logistic_regression,benchmark,ieee_cis/logistic_regression.joblib,ieee_cis,0.9003,0.4755,0.9532,0.3308,0.3519,0.3410,0.2009,0.8282,1430,2893,2634,111151
+IEEE-CIS,ieee_cis,real,Isolation Forest,isolation_forest,benchmark,ieee_cis/isolation_forest.joblib,ieee_cis,0.4600,0.2169,0.9272,0.1895,0.3408,0.2436,0.1240,0.7747,1385,5924,2679,108120
+IEEE-CIS,ieee_cis,real,KMeans (distance score),kmeans,benchmark,ieee_cis/kmeans.joblib,ieee_cis,2.4348,0.1278,0.9002,0.1163,0.2881,0.1657,0.0771,0.6877,1171,8899,2893,105145
+PaySim,paysim,synthetic,Random Forest,random_forest,benchmark,paysim/random_forest.joblib,paysim,0.5850,1.0000,1.0000,1.0000,0.9970,0.9985,1.0000,1.0000,4257,0,13,567186
+PaySim,paysim,synthetic,XGBoost,xgboost,benchmark,paysim/xgboost.joblib,paysim,0.9521,0.9748,0.9989,0.9885,0.8663,0.9234,0.9904,0.9998,3699,43,571,567143
+PaySim,paysim,synthetic,LightGBM,lightgbm,benchmark,paysim/lightgbm.joblib,paysim,0.8513,0.9700,0.9990,0.9782,0.8845,0.9290,0.9905,0.9999,3777,84,493,567102
+PaySim,paysim,synthetic,Logistic Regression,logistic_regression,benchmark,paysim/logistic_regression.joblib,paysim,0.9773,0.0467,0.9915,0.3905,0.2529,0.3070,0.2512,0.9632,1080,1686,3190,565500
+PaySim,paysim,synthetic,KMeans (distance score),kmeans,benchmark,paysim/kmeans.joblib,paysim,2.3879,0.0050,0.8766,0.0231,0.3754,0.0435,0.0182,0.7758,1603,67845,2667,499341
+PaySim,paysim,synthetic,Isolation Forest,isolation_forest,benchmark,paysim/isolation_forest.joblib,paysim,0.5123,0.0046,0.8221,0.0250,0.5993,0.0479,0.0214,0.8043,2559,99925,1711,467261
+Sparkov,sparkov,synthetic,XGBoost,xgboost,benchmark,sparkov/xgboost.joblib,sparkov,0.7277,0.9833,0.9994,0.9435,0.9105,0.9267,0.9693,0.9992,1953,117,192,553457
+Sparkov,sparkov,synthetic,LightGBM,lightgbm,benchmark,sparkov/lightgbm.joblib,sparkov,0.7276,0.9826,0.9995,0.9622,0.9030,0.9317,0.9693,0.9993,1937,76,208,553498
+Sparkov,sparkov,synthetic,Random Forest,random_forest,benchmark,sparkov/random_forest.joblib,sparkov,0.4042,0.9712,0.9993,0.9378,0.8639,0.8993,0.9511,0.9951,1853,123,292,553451
+Sparkov,sparkov,synthetic,Isolation Forest,isolation_forest,benchmark,sparkov/isolation_forest.joblib,sparkov,0.5843,0.4161,0.9932,0.2699,0.4457,0.3362,0.2608,0.9364,956,2586,1189,550988
+Sparkov,sparkov,synthetic,Logistic Regression,logistic_regression,benchmark,sparkov/logistic_regression.joblib,sparkov,0.9891,0.3778,0.9937,0.3342,0.6396,0.4390,0.2748,0.9763,1372,2733,773,550841
+Sparkov,sparkov,synthetic,KMeans (distance score),kmeans,benchmark,sparkov/kmeans.joblib,sparkov,1.8286,0.1651,0.9919,0.1817,0.3133,0.2300,0.0934,0.8017,672,3026,1473,550548
+ULB,ulb,real,XGBoost,xgboost,benchmark,ulb/xgboost.joblib,ulb,0.7253,0.7771,0.9996,0.8906,0.7600,0.8201,0.8107,0.9828,57,7,18,56880
+ULB,ulb,real,Random Forest,random_forest,benchmark,ulb/random_forest.joblib,ulb,0.3098,0.7739,0.9996,0.8906,0.7600,0.8201,0.8199,0.9590,57,7,18,56880
+ULB,ulb,real,Logistic Regression,logistic_regression,benchmark,ulb/logistic_regression.joblib,ulb,1.0000,0.7615,0.9995,0.9615,0.6667,0.7874,0.7485,0.9834,50,2,25,56885
+ULB,ulb,real,LightGBM,lightgbm,benchmark,ulb/lightgbm.joblib,ulb,0.9113,0.7510,0.9995,0.8462,0.7333,0.7857,0.7943,0.9709,55,10,20,56877
+ULB,ulb,real,Isolation Forest,isolation_forest,benchmark,ulb/isolation_forest.joblib,ulb,0.5923,0.0240,0.9929,0.0633,0.3200,0.1057,0.0469,0.9502,24,355,51,56532
+ULB,ulb,real,KMeans (distance score),kmeans,benchmark,ulb/kmeans.joblib,ulb,3.5496,0.0225,0.9898,0.0610,0.4667,0.1079,0.0477,0.9499,35,539,40,56348
+Xente,xente,real,Tuned Random Forest,Random Forest (grid search),winners_xente,winners_xente/3rd_place_wambui.joblib,xente_competition,0.5824,0.4587,0.9991,1.0000,0.7273,0.8421,0.9692,0.9999,48,0,18,19067
+Xente,xente,real,LightGBM,lightgbm,benchmark,xente/lightgbm.joblib,xente,0.9961,0.4195,0.9982,1.0000,0.4848,0.6531,0.9438,0.9849,32,0,34,19067
+Xente,xente,real,Random Forest,random_forest,benchmark,xente/random_forest.joblib,xente,0.6739,0.4082,0.9978,0.8750,0.4242,0.5714,0.8904,0.9997,28,4,38,19063
+Xente,xente,real,Logistic Regression,logistic_regression,benchmark,xente/logistic_regression.joblib,xente,0.6880,0.3582,0.9969,0.5238,1.0000,0.6875,0.8815,0.9996,66,60,0,19007
+Xente,xente,real,XGBoost,xgboost,benchmark,xente/xgboost.joblib,xente,0.0131,0.2756,0.9975,0.5841,1.0000,0.7374,0.6067,0.9989,66,47,0,19020
+Xente,xente,real,Tuned XGBoost,XGBoost (grid search),winners_xente,winners_xente/3rd_place_wambui.joblib,xente_competition,0.4206,0.2734,0.9967,0.5246,0.4848,0.5039,0.4778,0.9980,32,29,34,19038
+Xente,xente,real,"Random Forest, high-value payments only",Random Forest,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.4500,0.2137,0.9960,0.4396,0.6061,0.5096,0.4472,0.9977,40,51,26,19016
+Xente,xente,real,"CatBoost, high-value payments only",CatBoost,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.1527,0.1997,0.9950,0.4013,0.9242,0.5596,0.4194,0.9975,61,91,5,18976
+Xente,xente,real,"QDA, high-value payments only",QDA,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.0979,0.1807,0.9948,0.3882,0.8939,0.5413,0.3721,0.9971,59,93,7,18974
+Xente,xente,real,"XGBoost, high-value payments only",XGBoost,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.0079,0.1668,0.9950,0.4074,1.0000,0.5789,0.5039,0.9978,66,96,0,18971
+Xente,xente,real,"LightGBM, high-value payments only",LightGBM,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.0540,0.1440,0.9949,0.4025,0.9697,0.5689,0.4691,0.9975,64,95,2,18972
+Xente,xente,real,"KNN, high-value payments only",KNN,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,0.2000,0.1401,0.9956,0.4362,0.9848,0.6047,0.4428,0.9902,65,84,1,18983
+Xente,xente,real,"Decision Tree, high-value payments only",Decision Tree,winners_xente,winners_xente/2nd_place_fedotov.joblib,xente_competition,1.0000,0.1382,0.9968,0.5323,0.5000,0.5156,0.2679,0.7492,33,29,33,19038
+Xente,xente,real,KMeans (distance score),kmeans,benchmark,xente/kmeans.joblib,xente,42.7852,0.1077,0.9968,0.8333,0.0758,0.1389,0.2418,0.9844,5,1,61,19066
+Xente,xente,real,Isolation Forest,isolation_forest,benchmark,xente/isolation_forest.joblib,xente,0.5989,0.0873,0.9940,0.3478,0.8485,0.4934,0.5831,0.9925,56,105,10,18962

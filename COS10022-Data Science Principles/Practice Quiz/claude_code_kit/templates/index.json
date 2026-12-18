@@ -1,0 +1,632 @@
+{
+ "org.knime.base.node.mine.scorer.accuracy.AccuracyScorer2NodeFactory": {
+  "name": "Scorer",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Scorer (#23)/settings.xml"
+ },
+ "org.knime.base.node.preproc.filter.column.DataColumnSpecFilterNodeFactory": {
+  "name": "Column Filter",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Column Filter (#18)/settings.xml"
+ },
+ "org.knime.base.node.preproc.pmml.missingval.compute.MissingValueHandlerNodeFactory": {
+  "name": "Missing Value",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Missing Value (#15)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.csv.reader.CSVTableReaderNodeFactory": {
+  "name": "CSV Reader",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/CSV Reader (#14)/settings.xml"
+ },
+ "org.knime.base.node.mine.regression.logistic.learner4.LogRegLearnerNodeFactory4": {
+  "name": "Logistic Regression Learner",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Logistic Regression Learner (#16)/settings.xml"
+ },
+ "org.knime.base.node.mine.regression.predict3.RegressionPredictorNodeFactory2": {
+  "name": "Regression Predictor",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Regression Predictor (#52)/settings.xml"
+ },
+ "org.knime.base.node.mine.regression.logistic.predictor.LogisticRegressionPredictorNodeFactory": {
+  "name": "Logistic Regression Predictor",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Logistic Regression Predictor (#19)/settings.xml"
+ },
+ "org.knime.base.node.preproc.rename.RenameNodeFactory": {
+  "name": "Column Rename",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/02. Linear Regression - Logistic Regression (HCMC)/02. Linear Regression - Logistic Regression/Column Rename (#21)/settings.xml"
+ },
+ "org.knime.base.node.mine.scorer.numeric2.NumericScorer2NodeFactory": {
+  "name": "Numeric Scorer",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Numeric Scorer (#19)/settings.xml"
+ },
+ "org.knime.base.node.preproc.partition.PartitionNodeFactory": {
+  "name": "Table Partitioner",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Partitioning (#16)/settings.xml"
+ },
+ "org.knime.base.node.preproc.columntrans2.One2ManyCol2NodeFactory": {
+  "name": "One to Many",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/One to Many (#33)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.csv.reader.FileReaderNodeFactory": {
+  "name": "File Reader",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/02. Linear Regression - Logistic Regression (HCMC)/02. Linear Regression - Logistic Regression/File Reader (#20)/settings.xml"
+ },
+ "org.knime.base.node.stats.viz.extended.ExtendedStatisticsNodeFactory": {
+  "name": "Statistics",
+  "version": "5.5.0.v202412191419",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Statistics (#27)/settings.xml"
+ },
+ "org.knime.base.node.preproc.filter.row.RowFilterNodeFactory": {
+  "name": "Row Filter (deprecated)",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Component (#32)/Row Filter _deprecated_ (#7)/settings.xml"
+ },
+ "org.knime.base.node.preproc.normalize3.Normalizer3NodeFactory": {
+  "name": "Normalizer",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Normalizer (#35)/settings.xml"
+ },
+ "org.knime.dynamic.js.v30.DynamicJSNodeFactory": {
+  "name": "Scatter Plot (Plotly)",
+  "version": "5.5.0.v202412191418",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Scatter Plot _Plotly_ (#20)/settings.xml"
+ },
+ "org.knime.base.node.mine.regression.linear2.learner.LinReg2LearnerNodeFactory2": {
+  "name": "Linear Regression Learner",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Linear Regression Learner (#51)/settings.xml"
+ },
+ "org.knime.base.node.preproc.double2int2.DoubleToIntNodeFactory": {
+  "name": "Double To Int",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Double To Int (#12)/settings.xml"
+ },
+ "org.knime.base.node.io.csvwriter.CSVWriterNodeFactory": {
+  "name": "CSV Writer",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/CSV Writer (#28)/settings.xml"
+ },
+ "org.knime.base.node.preproc.cellsplit2.CellSplitter2NodeFactory": {
+  "name": "Cell Splitter",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Cell Splitter (#123)/settings.xml"
+ },
+ "org.knime.base.node.preproc.sample.SamplingNodeFactory": {
+  "name": "Row Sampling",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Row Sampling (#21)/settings.xml"
+ },
+ "org.knime.base.node.rules.engine.RuleEngineNodeFactory": {
+  "name": "Rule Engine",
+  "version": "5.3.0.v202406141017",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/Apply the mo (#38)/Rule Engine (#35)/settings.xml"
+ },
+ "org.knime.base.node.preproc.stringmanipulation.StringManipulationNodeFactory": {
+  "name": "String Manipulation",
+  "version": "5.3.0.v202406141017",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Data Blending/String Manipulation (#240)/settings.xml"
+ },
+ "org.knime.base.node.preproc.groupby.GroupByNodeFactory": {
+  "name": "GroupBy",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Component (#32)/GroupBy (#3)/settings.xml"
+ },
+ "org.knime.base.node.preproc.binner.BinnerNodeFactory": {
+  "name": "Numeric Binner",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Numeric Binner (#17)/settings.xml"
+ },
+ "org.knime.base.node.preproc.colconvert.numbertostring2.NumberToString2NodeFactory": {
+  "name": "Number to String",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Number To String (#144)/settings.xml"
+ },
+ "org.knime.base.node.preproc.normalize.NormalizerApplyNodeFactory": {
+  "name": "Normalizer (Apply)",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Normalizer _Apply_ (#26)/settings.xml"
+ },
+ "org.knime.base.node.preproc.shuffle.ShuffleNodeFactory": {
+  "name": "Shuffle",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Shuffle (#31)/settings.xml"
+ },
+ "org.knime.base.node.preproc.split2.SplitNodeFactory2": {
+  "name": "Column Splitter",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Column Splitter (#27)/settings.xml"
+ },
+ "org.knime.js.base.node.viz.plotter.scatterSelectionAppender.ScatterPlotNodeFactory": {
+  "name": "Scatter Plot",
+  "version": "4.1.4.v202008250823",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Scatter Plot (#8)/settings.xml"
+ },
+ "org.knime.base.node.preproc.append.row.AppendedRowsNodeFactory": {
+  "name": "Concatenate",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Concatenate (#60)/settings.xml"
+ },
+ "org.knime.base.node.viz.property.color.ColorManager2NodeFactory": {
+  "name": "Color Manager",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Color Manager (#17)/settings.xml"
+ },
+ "org.knime.base.node.preproc.pivot.Pivot2NodeFactory": {
+  "name": "Pivoting",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/Pivoting (#19)/settings.xml"
+ },
+ "org.knime.base.node.io.filereader.FileReaderNodeFactory": {
+  "name": "File Reader",
+  "version": "4.1.4.v202008180725",
+  "src": "/home/claude/wf/Week08_DataPreparation/Week08_DataPreparation.knwf/File Reader (#1)/settings.xml"
+ },
+ "org.knime.base.node.preproc.columnresorter.ColumnResorterNodeFactory": {
+  "name": "Column Resorter",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Column Resorter Final (#9)/settings.xml"
+ },
+ "org.knime.base.node.mine.scorer.entrop.NewEntropyNodeFactory": {
+  "name": "Entropy Scorer",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Entropy Scorer (#14)/settings.xml"
+ },
+ "org.knime.base.node.viz.plotter.scatter.ScatterPlotterNodeFactory": {
+  "name": "Scatter Plot (legacy)",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Scatter Plot _local_ (#3)/settings.xml"
+ },
+ "org.knime.base.node.viz.property.shape.ShapeManagerNodeFactory": {
+  "name": "Shape Manager",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Shape Manager (#6)/settings.xml"
+ },
+ "org.knime.distance.measure.numerical.NumericalDistanceNodeFactory": {
+  "name": "Numeric Distances",
+  "version": "4.7.0.v202211082354",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Numeric Distances (#8)/settings.xml"
+ },
+ "org.knime.base.node.mine.cluster.assign.ClusterAssignerNodeFactory": {
+  "name": "Cluster Assigner",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/Cluster Assigner (#13)/settings.xml"
+ },
+ "org.knime.base.node.mine.cluster.kmeans.ClusterNodeFactory2": {
+  "name": "k-Means",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/k_Means (#138)/settings.xml"
+ },
+ "org.knime.base.node.mine.dbscan.DBSCANNodeFactory": {
+  "name": "DBSCAN",
+  "version": "4.7.0.v202211082354",
+  "src": "/home/claude/wf/03. k-means - DBScan (HCMC)/03. k-means - DBScan/DBSCAN (#7)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.csv.writer.CSVWriter2NodeFactory": {
+  "name": "CSV Writer",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/CSV Writer Pred_Baseline Metrics (#66)/settings.xml"
+ },
+ "org.knime.base.node.viz.crosstable.CrosstabNodeFactory": {
+  "name": "Crosstab",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Crosstab Income vs D (#28)/settings.xml"
+ },
+ "org.knime.ext.jep.JEPNodeFactory": {
+  "name": "Math Formula",
+  "version": "5.3.0.v202404241821",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Find Recomme (#111)/Math Formula (#113)/settings.xml"
+ },
+ "org.knime.base.node.preproc.joiner3.Joiner3NodeFactory": {
+  "name": "Joiner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Joiner (#150)/settings.xml"
+ },
+ "org.knime.ext.weka37.associator.WekaAssociatorNodeFactory": {
+  "name": "Apriori (3.7)",
+  "version": "5.9.0.v202511130858",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Apriori (3.7) (#7)/settings.xml"
+ },
+ "org.knime.base.node.preproc.crossjoin.CrossJoinerNodeFactory": {
+  "name": "Cross Joiner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/Cross Joiner (#39)/settings.xml"
+ },
+ "org.knime.base.node.mine.neural.rprop.RPropNodeFactory2": {
+  "name": "RProp MLP Learner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#43)/RProp MLP Learner (#31)/settings.xml"
+ },
+ "org.knime.base.node.mine.neural.mlp2.MLPPredictorNodeFactory": {
+  "name": "MultiLayerPerceptron Predictor",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#43)/MultiLayerPerceptron Predictor (#32)/settings.xml"
+ },
+ "org.knime.base.node.preproc.colcombine2.ColCombine2NodeFactory": {
+  "name": "Column Combiner",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Column Combiner D1 Key (#45)/settings.xml"
+ },
+ "org.knime.base.views.node.barchart.BarChartNodeFactory": {
+  "name": "Bar Chart",
+  "version": "5.3.0.v202407021419",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Bar Chart (#63)/settings.xml"
+ },
+ "org.knime.base.node.preproc.column.renamer.ColumnRenamerNodeFactory": {
+  "name": "Column Renamer",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Find Recomme (#111)/Column Renamer (#118)/settings.xml"
+ },
+ "org.knime.base.views.node.scatterplot.ScatterPlotNodeFactory": {
+  "name": "Scatter Plot",
+  "version": "5.12.0.v202606171319",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/Scatter Plot Pred_LinReg (#70)/settings.xml"
+ },
+ "org.knime.base.node.preproc.sorter.SorterNodeFactory": {
+  "name": "Sorter",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Sorter (#52)/settings.xml"
+ },
+ "org.knime.base.node.preproc.colconvert.stringtonumber2.StringToNumber2NodeFactory": {
+  "name": "String to Number",
+  "version": "5.12.0.v202606261225",
+  "src": "/home/claude/wf/A2/QuangHuy_Assigment2_Workflow/String To Number Age (#14)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.randomforest.predictor.regression.RandomForestRegressionPredictorNodeFactory": {
+  "name": "Random Forest Predictor (Regression)",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Random Forest Predictor _Regression_ (#18)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.gradientboosting.predictor.classification.GradientBoostingClassificationPredictorNodeFactory3": {
+  "name": "Gradient Boosted Trees Predictor",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Gradient Boosted Trees Predictor (#27)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.predictor.classification.TreeEnsembleClassificationPredictorNodeFactory2": {
+  "name": "Tree Ensemble Predictor",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Tree Ensemble Predictor (#12)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.learner.classification.TreeEnsembleClassificationLearnerNodeFactory2": {
+  "name": "Tree Ensemble Learner",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Tree Ensemble Learner (#11)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.randomforest.predictor.classification.RandomForestClassificationPredictorNodeFactory2": {
+  "name": "Random Forest Predictor",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Random Forest Predictor (#9)/settings.xml"
+ },
+ "org.knime.base.node.mine.decisiontree2.learner2.DecisionTreeLearnerNodeFactory3": {
+  "name": "Decision Tree Learner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#42)/Decision Tree Learner (#31)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.gradientboosting.learner.classification.GradientBoostingClassificationLearnerNodeFactory2": {
+  "name": "Gradient Boosted Trees Learner",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Gradient Boosted Trees Learner (#26)/settings.xml"
+ },
+ "org.knime.base.node.mine.decisiontree2.image.DecTreeToImageNodeFactory": {
+  "name": "Decision Tree to Image",
+  "version": "5.5.3.v202601141520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Decision Tree to Image (#25)/settings.xml"
+ },
+ "org.knime.xgboost.base.nodes.predictor.XGBClassificationPredictorNodeFactory": {
+  "name": "XGBoost Predictor",
+  "version": "5.5.0.v202412191419",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/XGBoost Predictor (#22)/settings.xml"
+ },
+ "org.knime.base.node.mine.decisiontree2.predictor2.DecTreePredictorNodeFactory": {
+  "name": "Decision Tree Predictor",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#42)/Decision Tree Predictor (#32)/settings.xml"
+ },
+ "org.knime.js.base.node.viz.decisiontree.classification.DecisionTreeViewNodeFactory": {
+  "name": "Decision Tree View (JavaScript) (legacy)",
+  "version": "5.5.3.v202601141523",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Decision Tree View _JavaScript_ _legacy_ (#24)/settings.xml"
+ },
+ "org.knime.xgboost.base.nodes.learner.classification.XGBTreeClassificationLearnerNodeFactory2": {
+  "name": "XGBoost Tree Ensemble Learner",
+  "version": "5.5.0.v202412191419",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/XGBoost Tree Ensemble Learner (#21)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.randomforest.learner.regression.RandomForestRegressionLearnerNodeFactory": {
+  "name": "Random Forest Learner (Regression)",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Random Forest Learner _Regression_ (#17)/settings.xml"
+ },
+ "org.knime.base.node.mine.treeensemble2.node.randomforest.learner.classification.RandomForestClassificationLearnerNodeFactory2": {
+  "name": "Random Forest Learner",
+  "version": "5.5.0.v202506011520",
+  "src": "/home/claude/wf/05. Decision Tree - Random Forest (HCMC)/05. Decision Tree - Random Forest/Random Forest Learner (#8)/settings.xml"
+ },
+ "org.knime.js.base.node.viz.plotter.roc.ROCCurveNodeFactory": {
+  "name": "ROC Curve (JavaScript) (legacy)",
+  "version": "5.5.3.v202601141523",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/ROC Curve (#26)/settings.xml"
+ },
+ "org.knime.js.base.node.viz.pagedTable.PagedTableViewNodeFactory": {
+  "name": "Table View (JavaScript) (legacy)",
+  "version": "5.5.3.v202601141523",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Component (#32)/Table View _JavaScript_ _legacy_ (#6)/settings.xml"
+ },
+ "org.knime.core.node.workflow.virtual.subnode.VirtualSubNodeOutputNodeFactory": {
+  "name": "Component Output",
+  "version": "5.5.3.v202601141525",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Component (#32)/Component Output (#2)/settings.xml"
+ },
+ "org.knime.core.node.workflow.virtual.subnode.VirtualSubNodeInputNodeFactory": {
+  "name": "Component Input",
+  "version": "5.5.3.v202601141525",
+  "src": "/home/claude/wf/01. Intro (HCMC)/01. Intro/Component (#32)/Component Input (#1)/settings.xml"
+ },
+ "org.knime.base.node.mine.bayes.naivebayes.predictor4.NaiveBayesPredictorNodeFactory3": {
+  "name": "Naive Bayes Predictor",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/04. Naive Bayes (HCMC)/04. Naive Bayes/Naive Bayes Predictor (#5)/settings.xml"
+ },
+ "org.knime.base.node.mine.bayes.naivebayes.learner3.NaiveBayesLearnerNodeFactory4": {
+  "name": "Naive Bayes Learner",
+  "version": "4.7.0.v202301251625",
+  "src": "/home/claude/wf/04. Naive Bayes (HCMC)/04. Naive Bayes/Naive Bayes Learner (#3)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.pmml.writer.PMMLWriterNodeFactory2": {
+  "name": "PMML Writer",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/PMML Writer (#61)/settings.xml"
+ },
+ "org.knime.ensembles.tabletopmmlport.TableToPMMLNodeFactory": {
+  "name": "Cell to PMML",
+  "version": "5.3.0.v202312081534",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Cell To PMML (#54)/settings.xml"
+ },
+ "org.knime.base.node.preproc.colconvert.categorytonumber2.CategoryToNumberNodeFactory2": {
+  "name": "Category to Number",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Category To Number (#58)/settings.xml"
+ },
+ "org.knime.base.node.preproc.filter.row3.RowFilterNodeFactory": {
+  "name": "Row Filter",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Row Filter (#64)/settings.xml"
+ },
+ "org.knime.base.node.mine.svm.predictor2.SVMPredictorNodeFactory": {
+  "name": "SVM Predictor",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/SVM Predictor (#32)/settings.xml"
+ },
+ "org.knime.base.node.meta.xvalidation.XValidatePartitionerFactory": {
+  "name": "X-Partitioner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/X_Partitioner (#2)/settings.xml"
+ },
+ "org.knime.base.node.meta.xvalidation.AggregateOutputNodeFactory": {
+  "name": "X-Aggregator",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/X_Aggregator (#7)/settings.xml"
+ },
+ "org.knime.base.node.mine.svm.learner.SVMLearnerNodeFactory2": {
+  "name": "SVM Learner",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/SVM Learner (#31)/settings.xml"
+ },
+ "org.knime.base.node.preproc.constantvalue.ConstantValueColumnNodeFactory": {
+  "name": "Constant Value Column",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/Creation of (#37)/Constant Value Column (#290)/settings.xml"
+ },
+ "org.knime.base.node.preproc.rowkey2.RowKeyNodeFactory2": {
+  "name": "RowID",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/Creation of (#37)/RowID (#293)/settings.xml"
+ },
+ "org.knime.ensembles.pmmlporttocell.PMMLPortToCellNodeFactory": {
+  "name": "PMML to Cell",
+  "version": "5.3.0.v202312081534",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Credit Scoring/Building a Credit Scoring Model/Train and Cr (#44)/Apply the mo (#38)/PMML To Cell (#34)/settings.xml"
+ },
+ "org.knime.base.node.preproc.pmml.normalize.NormalizerPMMLDeNodeFactory": {
+  "name": "Denormalizer (PMML)",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Denormalizer _PMML_ (#140)/settings.xml"
+ },
+ "org.knime.ext.poi3.node.io.filehandling.excel.reader.ExcelTableReaderNodeFactory": {
+  "name": "Excel Reader",
+  "version": "5.3.0.v202407021050",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Excel Reader (#149)/settings.xml"
+ },
+ "org.knime.base.node.preproc.pmml.normalize.NormalizerPMMLNodeFactory2": {
+  "name": "Normalizer (PMML)",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Normalizer _PMML_ (#139)/settings.xml"
+ },
+ "org.knime.base.node.meta.looper.LoopEndNodeFactory": {
+  "name": "Loop End",
+  "version": "3.1.0.v201512020906",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Customer Segmentation/Basic Customer Segmentation Use Case/Loop End (#107)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.pmml.reader.PMMLReaderNodeFactory3": {
+  "name": "PMML Reader",
+  "version": "5.1.0.v202307080816",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Churn Prediction/Deploying a Churn Prediction Model/PMML Reader (#110)/settings.xml"
+ },
+ "org.knime.ensembles.pmmlpredict3.PMMLPredictorNodeFactory3": {
+  "name": "PMML Predictor",
+  "version": "5.1.0.v202303061416",
+  "src": "/home/claude/examples/Example Workflows/Customer Intelligence/Churn Prediction/Deploying a Churn Prediction Model/PMML Predictor (#109)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.mining.topic.ParallelTopicExtractorNodeFactory": {
+  "name": "Topic Extractor (Parallel LDA)",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Topic Extractor _Parallel LDA_ (#15)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.preprocessing.puncterasure.PunctuationErasureNodeFactory2": {
+  "name": "Punctuation Erasure",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/Punctuation Erasure (#29)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.preprocessing.stopwordfilter.StopWordFilterNodeFactory3": {
+  "name": "Stop Word Filter",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/Stop Word Filter (#35)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.transformation.stringstodocument.StringsToDocumentNodeFactory2": {
+  "name": "Strings to Document",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/Strings To Document (#34)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.preprocessing.numberfilter.NumberFilterNodeFactory2": {
+  "name": "Number Filter",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/Number Filter (#30)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.preprocessing.ncharsfilter.NCharsFilterNodeFactory2": {
+  "name": "N Chars Filter",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/N Chars Filter (#31)/settings.xml"
+ },
+ "org.knime.ext.textprocessing.nodes.preprocessing.caseconverter.CaseConverterNodeFactory2": {
+  "name": "Case Converter",
+  "version": "5.3.0.v202406171307",
+  "src": "/home/claude/examples/Example Workflows/Social Media/Topic Detection Based on Movie Reviews/Document Cre (#287)/Case converter (#33)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.table.writer.TableWriterNodeFactory": {
+  "name": "Table Writer",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Table Writer (#127)/settings.xml"
+ },
+ "org.knime.js.base.node.configuration.input.dbl.DoubleDialogNodeFactory": {
+  "name": "Double Configuration",
+  "version": "5.1.0.v202306011159",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Double Configuration (#124)/settings.xml"
+ },
+ "org.knime.ext.itemset.nodes.learner.AssociationRuleLearnerNodeFactory": {
+  "name": "Association Rule Learner (Borgelt)",
+  "version": "5.3.0.v202312081534",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Association Rule Learner _Borgelt_ (#110)/settings.xml"
+ },
+ "org.knime.base.node.io.filehandling.table.reader.KnimeTableReaderNodeFactory": {
+  "name": "Table Reader",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Table Reader (#128)/settings.xml"
+ },
+ "org.knime.base.node.preproc.ungroup.UngroupNodeFactory": {
+  "name": "Ungroup",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Finding Association Rules for Market Basket Analysis/Find Recomme (#111)/Ungroup (#33)/settings.xml"
+ },
+ "org.knime.base.node.io.tablecreator.TableCreator2NodeFactory": {
+  "name": "Table Creator",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Using Association Rules for Market Basket Analysis/Table Creator (#115)/settings.xml"
+ },
+ "org.knime.base.node.preproc.matcher.SubsetMatcherNodeFactory": {
+  "name": "Subset Matcher",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Using Association Rules for Market Basket Analysis/Subset Matcher (#114)/settings.xml"
+ },
+ "org.knime.base.views.node.tableview.TableViewNodeFactory": {
+  "name": "Table View",
+  "version": "5.3.0.v202407021419",
+  "src": "/home/claude/examples/Example Workflows/Retail/Using Association Rules for Market Basket Analysis/Table View (#135)/settings.xml"
+ },
+ "org.knime.base.node.flowvariable.tablerowtovariable3.TableToVariable3NodeFactory": {
+  "name": "Table Row to Variable",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Using Association Rules for Market Basket Analysis/Price of cur (#131)/Table Row to Variable (#127)/settings.xml"
+ },
+ "org.knime.base.node.preproc.rounddouble.RoundDoubleNodeFactory": {
+  "name": "Number Rounder",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Retail/Using Association Rules for Market Basket Analysis/Refine (#133)/Round Double (#129)/settings.xml"
+ },
+ "org.knime.base.node.preproc.duplicates.DuplicateRowFilterNodeFactory": {
+  "name": "Duplicate Row Filter",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Duplicate Row Filter (#25)/settings.xml"
+ },
+ "org.knime.base.node.preproc.rowagg.RowAggregatorNodeFactory": {
+  "name": "Row Aggregator",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Row Aggregator (#24)/settings.xml"
+ },
+ "org.knime.base.node.preproc.valuelookup.ValueLookupNodeFactory": {
+  "name": "Value Lookup",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Value Lookup (#26)/settings.xml"
+ },
+ "org.knime.base.node.preproc.columnappend2.ColumnAppender2NodeFactory": {
+  "name": "Column Appender",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Column Appender (#31)/settings.xml"
+ },
+ "org.knime.ext.poi3.node.io.filehandling.excel.writer.ExcelTableWriterNodeFactory": {
+  "name": "Excel Writer",
+  "version": "5.3.0.v202407021050",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Excel Writer (#27)/settings.xml"
+ },
+ "org.knime.base.node.rules.engine.RuleEngineFilterNodeFactory": {
+  "name": "Rule-based Row Filter",
+  "version": "5.3.0.v202406141017",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/CountIf and SumIf/Rule_based Row Filter (#13)/settings.xml"
+ },
+ "org.knime.database.extension.sqlite.node.connector.SQLiteDBConnectorNodeFactory": {
+  "name": "SQLite Connector",
+  "version": "5.3.0.v202406142048",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Data Blending/SQLite Connector (#278)/settings.xml"
+ },
+ "org.knime.database.node.io.reader.query.DBQueryReaderNodeFactory": {
+  "name": "DB Query Reader",
+  "version": "5.1.0.v202306290853",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Data Blending/DB Query Reader (#261)/settings.xml"
+ },
+ "org.knime.base.views.node.stackedareachart.StackedAreaChartNodeFactory": {
+  "name": "Stacked Area Chart",
+  "version": "5.3.0.v202407021419",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Visual Analysis of Sales Data/Stacked Area Chart (#8)/settings.xml"
+ },
+ "org.knime.base.views.node.piechart.PieChartNodeFactory": {
+  "name": "Pie Chart",
+  "version": "5.3.0.v202407021419",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Visual Analysis of Sales Data/Pie Chart (#10)/settings.xml"
+ },
+ "org.knime.base.node.preproc.columnmerge.ColumnMergerNodeFactory": {
+  "name": "Column Merger",
+  "version": "5.1.0.v202307080816",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Combine Clean and Summarize Spreadsheet Data/Column Merger (#21)/settings.xml"
+ },
+ "org.knime.base.node.preproc.table.cellupdater.CellUpdaterNodeFactory": {
+  "name": "Cell Updater",
+  "version": "5.3.0.v202407011522",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Non-standard format Spreadsheets/Cell Updater (#11)/settings.xml"
+ },
+ "org.knime.base.node.preproc.table.cellextractor.CellExtractorNodeFactory": {
+  "name": "Cell Extractor",
+  "version": "5.3.0.v202407011522",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Non-standard format Spreadsheets/Cell Extractor (#4)/settings.xml"
+ },
+ "org.knime.base.node.preproc.table.cropper.TableCropperNodeFactory": {
+  "name": "Table Cropper",
+  "version": "5.3.0.v202407011522",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Non-standard format Spreadsheets/Table Cropper (#20)/settings.xml"
+ },
+ "org.knime.base.node.preproc.rowtocolumnheader.RowToColumnHeaderNodeFactory": {
+  "name": "Row to Column Names",
+  "version": "5.3.0.v202407041703",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Non-standard format Spreadsheets/Row to Column Header (#8)/settings.xml"
+ },
+ "org.knime.base.node.preproc.table.splitter.TableSplitterNodeFactory": {
+  "name": "Table Splitter",
+  "version": "5.3.0.v202407011522",
+  "src": "/home/claude/examples/Example Workflows/Basic Examples/Non-standard format Spreadsheets/Table Splitter (#2)/settings.xml"
+ }
+}

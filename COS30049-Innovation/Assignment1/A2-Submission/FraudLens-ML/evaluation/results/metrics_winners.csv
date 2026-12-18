@@ -1,0 +1,20 @@
+run_id,dataset,approach,version,model,accuracy,precision,recall,f1,pr_auc,roc_auc,tp,fp,fn,alerts,val_pr_auc,threshold
+xente-2nd-place-as-described-xgboost,Xente,"2nd place, Xente (Fedotov)",as described,XGBoost,0.9950,0.4074,1.0000,0.5789,0.5039,0.9978,66,96,0,162,0.1668,0.0079
+xente-2nd-place-as-described-catboost,Xente,"2nd place, Xente (Fedotov)",as described,CatBoost,0.9950,0.4013,0.9242,0.5596,0.4194,0.9975,61,91,5,152,0.1997,0.1527
+xente-2nd-place-as-described-lightgbm,Xente,"2nd place, Xente (Fedotov)",as described,LightGBM,0.9949,0.4025,0.9697,0.5689,0.4691,0.9975,64,95,2,159,0.1440,0.0540
+xente-2nd-place-as-described-knn,Xente,"2nd place, Xente (Fedotov)",as described,KNN,0.9956,0.4362,0.9848,0.6047,0.4428,0.9902,65,84,1,149,0.1401,0.2000
+xente-2nd-place-as-described-random-forest-best-on-validation,Xente,"2nd place, Xente (Fedotov)",as described,Random Forest (best on validation),0.9960,0.4396,0.6061,0.5096,0.4472,0.9977,40,51,26,91,0.2137,0.4500
+xente-2nd-place-as-described-decision-tree,Xente,"2nd place, Xente (Fedotov)",as described,Decision Tree,0.9968,0.5323,0.5000,0.5156,0.2679,0.7492,33,29,33,62,0.1382,1.0000
+xente-2nd-place-as-described-qda,Xente,"2nd place, Xente (Fedotov)",as described,QDA,0.9948,0.3882,0.8939,0.5413,0.3721,0.9971,59,93,7,152,0.1807,0.0979
+xente-3rd-place-as-described-random-forest-grid-search,Xente,"3rd place, Xente (Wambui)",as described,Random Forest (grid search),0.9991,1.0000,0.7273,0.8421,0.9692,0.9999,48,0,18,48,0.4587,0.5824
+xente-3rd-place-as-described-xgboost-grid-search,Xente,"3rd place, Xente (Wambui)",as described,XGBoost (grid search),0.9967,0.5246,0.4848,0.5039,0.4778,0.9980,32,29,34,61,0.2734,0.4206
+ieee-cis-1st-place-as-published-xgboost,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",as published,XGBoost,0.9710,0.5890,0.5244,0.5548,0.5801,0.9237,2131,1487,1933,3618,0.7042,0.1449
+ieee-cis-1st-place-as-published-lightgbm,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",as published,LightGBM,0.9716,0.6008,0.5199,0.5574,0.5831,0.9266,2113,1404,1951,3517,0.7146,0.1884
+ieee-cis-1st-place-as-published-catboost,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",as published,CatBoost,0.9705,0.5799,0.5153,0.5457,0.5715,0.9119,2094,1517,1970,3611,0.7102,0.2027
+ieee-cis-1st-place-as-published-blend-equal-weights,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",as published,Blend (equal weights),0.9714,0.5936,0.5384,0.5646,0.5926,0.9257,2188,1498,1876,3686,0.7233,0.1720
+ieee-cis-1st-place-as-published-blend-client-averaging-final,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",as published,Blend + client averaging (final),0.9690,0.5591,0.4641,0.5072,0.5278,0.9217,1886,1487,2178,3373,0.6448,0.2343
+ieee-cis-1st-place-history-only-xgboost,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",history only,XGBoost,0.9704,0.5977,0.4274,0.4984,0.5190,0.9104,1737,1169,2327,2906,0.6421,0.1591
+ieee-cis-1st-place-history-only-lightgbm,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",history only,LightGBM,0.9660,0.5067,0.4779,0.4918,0.5198,0.9135,1942,1891,2122,3833,0.6410,0.1653
+ieee-cis-1st-place-history-only-catboost,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",history only,CatBoost,0.9695,0.5693,0.4700,0.5149,0.5349,0.9061,1910,1445,2154,3355,0.6607,0.2452
+ieee-cis-1st-place-history-only-blend-equal-weights,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",history only,Blend (equal weights),0.9720,0.6237,0.4695,0.5357,0.5505,0.9192,1908,1151,2156,3059,0.6706,0.2195
+ieee-cis-1st-place-history-only-blend-client-averaging-final,IEEE-CIS,"1st place, IEEE-CIS (FraudSquad: Deotte and Yakovlev)",history only,Blend + client averaging (final),0.9696,0.5715,0.4651,0.5128,0.5126,0.9193,1890,1417,2174,3307,0.6356,0.2253

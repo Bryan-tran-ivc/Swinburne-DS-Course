@@ -1,0 +1,271 @@
+<title>Website Test Booklet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly test booklet, in the website's own printed-report style
+   IDEA a printed usability test booklet: one question per page, a tear-off tally of progress
+   PICTURE the live booklet itself; owner view adds a per-task completion chart
+   COLOUR white paper, near-black ink, site blue for actions, site orange for progress
+   TYPE Young Serif display + Source Serif 4 text (the website's faces)
+   LAYOUT title and progress strip on top, one card below; owner results stack under it */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#0f0f0f,#ededea);--soft:light-dark(#55524c,#b4b1aa);--panel:light-dark(#f0eeea,#1d1d20);--line:light-dark(#d8d5cf,#3a3a3f);--blue:light-dark(#1f5aa6,#8db4ea);--blueink:light-dark(#ffffff,#0f1a2b);--orange:light-dark(#bd5126,#f0905f);--wash:light-dark(#e4ecf6,#1b2638)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:10px}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lede{color:var(--soft);max-width:60ch;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
+.strip div{border-top:5px solid var(--line);padding-top:6px;font-size:14px;color:var(--soft)}
+.strip div.on{border-color:var(--orange);color:var(--ink)}
+.strip div.done{border-color:var(--ink);color:var(--ink)}
+.card{background:var(--panel);padding:clamp(18px,3vw,32px);margin-top:18px}
+.task-n{font-family:"Young Serif",Georgia,serif;font-size:15px;color:var(--orange)}
+.question{font-family:"Young Serif",Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.25;margin:6px 0 16px}
+label.tick{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+label.tick input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--blue)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:600;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;min-height:44px;cursor:pointer}
+.opts input{accent-color:var(--blue)}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--wash)}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.scale.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale label{justify-content:center;padding:8px 0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:4px}
+textarea,input[type=text]{width:100%;font:16px/1.4 "Source Serif 4",Georgia,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+button,.btn{font:600 16px "Source Serif 4",Georgia,serif;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.go,.btn.go{background:var(--blue);border-color:var(--blue);color:var(--blueink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.site{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-left:5px solid var(--blue);background:var(--wash);padding:12px 16px;margin-top:16px}
+.note{font-size:15px;color:var(--soft)}
+.sus{display:grid;gap:14px}
+.sus .item{border-bottom:1px solid var(--line);padding-bottom:12px}
+.err{color:var(--orange);font-weight:600}
+.big{font-family:"Young Serif",Georgia,serif;font-size:clamp(40px,7vw,64px);line-height:1}
+.owner{border-top:6px solid var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:14px 0}
+.kpis div{background:var(--panel);padding:12px 14px}
+.kpis b{display:block;font-family:"Young Serif",Georgia,serif;font-size:30px;font-weight:400}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.bar .track{height:22px;background:var(--panel);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar .goal{position:absolute;top:-3px;bottom:-3px;left:80%;border-left:2px dashed var(--ink)}
+.bar span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:600px){.strip div{font-size:12px}.scale label{font-size:15px;padding:6px 0}.bar{grid-template-columns:2.4em minmax(0,1fr) 6.5em}}
+@media(prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>Test our website, “Few cases, long stays”</h1>
+  <p class="lede">A data story about pedestrian road injuries in Australia, made for COS30045 by Tran Quang Huy and Chung Hien Thong. It takes about 20 minutes: eight short questions you answer using the website, then two short questionnaires.</p>
+  <div class="strip" id="strip" aria-label="Progress"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <section class="card" id="card" aria-live="polite"></section>
+  <section id="owner" hidden></section>
+</div></main>
+
+<script>
+{
+const SITE_URL = "https://mercury.swin.edu.au/cos30045/s106212636/MienTayDuo/"; // set to the uploaded Mercury address before sharing
+const STEPS = ["Agree", "About you", "8 questions", "Questionnaire", "Last words"];
+const TASKS = [
+  ["About how many hospital beds were filled by injured pedestrians on an average day in 2021?", "About 62"],
+  ["Were pedestrians a larger share of hospital bed days than of admissions in every year shown?", "Yes, every year 2011–2021"],
+  ["If the bed days of patients who died are left out, is that gap still there?", "Yes"],
+  ["Which age group spends the most days in hospital after being hit while walking, relative to its population? About how many times the average is that?", "75 and over; about 2.7 times"],
+  ["For people aged 65 to 74, being hit by which kind of vehicle leads to the longest hospital stays?", "Truck or bus"],
+  ["Was the pedestrian share of road-injury admissions higher in winter than in summer in every year?", "Yes, all 11 years"],
+  ["For which age group are pedestrians the largest share of road-injury admissions?", "0–7 years (about 17%)"],
+  ["If pedestrian bed days fell by 30%, about how many hospital beds a day would that free? Name one other thing the site suggests could be done.", "About 19 beds; any “What can be done” measure"]
+];
+const SUS = ["I think that I would like to use this website frequently.","I found the website unnecessarily complex.","I thought the website was easy to use.","I think that I would need the support of a technical person to be able to use this website.","I found the various functions in this website were well integrated.","I thought there was too much inconsistency in this website.","I would imagine that most people would learn to use this website very quickly.","I found the website very cumbersome to use.","I felt very confident using the website.","I needed to learn a lot of things before I could get going with this website."];
+const CONSENT = ["I have read the information above and understand what I will be asked to do.","I understand my answers are kept under a random code, without my name.","I understand that anonymous results and short quotes may appear in the team's assessment report.","I understand that taking part is voluntary and I can stop at any time.","I agree to take part."];
+const ABOUT = [
+  ["age","Age group",["Under 20","20–24","25–29","30 or over"]],
+  ["field","What do you study or work in?",null],
+  ["charts","How often do you read charts or data stories?",["Never","A few times a year","Monthly","Weekly or more"]],
+  ["device","What are you using now?",["Laptop, mouse or trackpad","Laptop, keyboard only","Phone","Tablet"]],
+  ["assist","Do you use any assistive settings (screen reader, zoom, larger text, high contrast)?",["No","Yes"]]
+];
+const DEBRIEF = [["confusing","What was the most confusing part of the website?"],["photos","Did the before-and-after photo comparisons help you understand what could be done? Why or why not?"],["message","In one sentence, what is the website's main message?"],["other","Anything else you want to tell us? (optional)"]];
+
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const newCode = () => "P-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+const fresh = () => ({step: 0, task: 0, consent: [], about: {}, tasks: TASKS.map(() => ({answer: "", outcome: "", ease: 0, secs: 0})), sus: Array(10).fill(0), debrief: {}, code: newCode(), saved: false});
+let S = fresh(), taskStart = 0, db = null, user = null;
+
+const susScore = arr => arr.every(Boolean) ? arr.reduce((t, v, i) => t + (i % 2 === 0 ? v - 1 : 5 - v), 0) * 2.5 : null;
+const radios = (name, opts, cur, cls = "opts") => `<div class="${cls}">` + opts.map(o => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return `<label><input type="radio" name="${name}" value="${esc(v)}" ${String(cur) === String(v) ? "checked" : ""}> ${esc(l)}</label>`; }).join("") + `</div>`;
+const siteBox = () => SITE_URL ? `<div class="site"><span>Keep the website open in another tab while you answer.</span><a class="btn go" href="${esc(SITE_URL)}" target="_blank" rel="noopener">Open the website</a></div>` : `<div class="site"><span><b>Website link:</b> Huy will send you the link to open in another tab.</span></div>`;
+
+function drawStrip() {
+  $("strip").innerHTML = STEPS.map((s, i) => `<div class="${i < S.step ? "done" : i === S.step ? "on" : ""}">${i + 1}. ${s}</div>`).join("");
+}
+
+function render() {
+  drawStrip();
+  const c = $("card"); let h = "";
+  if (S.step === 0) {
+    h = `<h2>Before you start</h2>
+    <p>We want to find out whether people who have not seen our website before can find its main findings and use its charts. If something is hard to find, that is a problem with the website, not with you.</p>
+    <p>You will answer eight questions using the website, rate how easy each was, then fill in two short questionnaires. We do not ask your name; your answers are kept under a random code (<b>${esc(S.code)}</b>). No audio, video or screen is recorded. The website describes road injuries in general terms, without images of injuries. You can stop at any time.</p>
+    <h3>Please tick each box</h3>` + CONSENT.map((t, i) => `<label class="tick"><input type="checkbox" data-consent="${i}" ${S.consent[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("") +
+    `<div class="row"><button class="go" id="next" ${S.consent.filter(Boolean).length === CONSENT.length ? "" : "disabled"}>Start</button></div>`;
+  } else if (S.step === 1) {
+    h = `<h2>About you</h2>` + ABOUT.map(([k, q, opts]) => `<fieldset><legend>${esc(q)}</legend>${opts ? radios("ab-" + k, opts, S.about[k]) : `<input type="text" id="ab-${k}" value="${esc(S.about[k])}" autocomplete="off">`}</fieldset>`).join("") +
+    `<p class="err" id="msg" hidden>Please answer every question (the study field can be short).</p><div class="row"><button id="back">Back</button><button class="go" id="next">Continue</button></div>`;
+  } else if (S.step === 2) {
+    const i = S.task, t = S.tasks[i];
+    h = `<div class="task-n">Question ${i + 1} of ${TASKS.length}</div><p class="question">${esc(TASKS[i][0])}</p>` + siteBox() +
+    `<fieldset style="margin-top:16px"><legend>Your answer</legend><textarea id="ans">${esc(t.answer)}</textarea></fieldset>
+    <fieldset><legend>How did it go?</legend>${radios("outcome", [["found","I found it"],["unsure","I found something, not sure it's right"],["gaveup","I gave up"]], t.outcome)}</fieldset>
+    <fieldset><legend>Overall, how difficult or easy was this question?</legend>${radios("ease", [1,2,3,4,5,6,7], t.ease, "opts scale")}<div class="ends"><span>1 very difficult</span><span>7 very easy</span></div></fieldset>
+    <p class="err" id="msg" hidden>Please choose how it went and how easy it was.</p><div class="row"><button id="back">Back</button><button class="go" id="next">${i === TASKS.length - 1 ? "Finish the questions" : "Next question"}</button></div>`;
+  } else if (S.step === 3) {
+    h = `<h2>How was the website overall?</h2><p class="note">For each statement, 1 means strongly disagree and 5 means strongly agree.</p><div class="sus">` +
+    SUS.map((q, i) => `<div class="item"><p style="margin-bottom:6px">${i + 1}. ${esc(q)}</p>${radios("sus" + i, [1,2,3,4,5], S.sus[i], "opts scale five")}</div>`).join("") +
+    `</div><p class="err" id="msg" hidden>Please answer all ten.</p><div class="row"><button id="back">Back</button><button class="go" id="next">Continue</button></div>`;
+  } else if (S.step === 4) {
+    h = `<h2>Last words</h2>` + DEBRIEF.map(([k, q]) => `<fieldset><legend>${esc(q)}</legend><textarea id="db-${k}">${esc(S.debrief[k])}</textarea></fieldset>`).join("") +
+    `<p class="err" id="msg" hidden>Please answer the first three.</p><div class="row"><button id="back">Back</button><button class="go" id="next">Send my answers</button></div>`;
+  } else {
+    h = S.saved
+      ? `<h2>Thank you!</h2><p>Your answers are saved under code <b>${esc(S.code)}</b>. You can close this page.</p>`
+      : `<h2>Thank you! One last step</h2><p>Your answers could not be saved from your account, so please copy them and send them to Huy by message or email.</p>
+         <textarea id="out" readonly style="min-height:180px">${esc(exportText())}</textarea>
+         <div class="row"><button class="go" id="copy">Copy my answers</button><span class="note" id="copied" aria-live="polite"></span></div>`;
+  }
+  c.innerHTML = h;
+  if (S.step === 2) taskStart = Date.now();
+  wire();
+}
+
+function exportText() {
+  const r = record(), lines = [`Website test answers, code ${r.code}`];
+  r.tasks.forEach((t, i) => lines.push(`Q${i + 1}: ${t.answer || "-"} [${t.outcome}, ease ${t.ease}/7, ${t.secs}s]`));
+  lines.push(`SUS score: ${r.susScore}`, `Confusing: ${r.debrief.confusing || "-"}`, `Photos: ${r.debrief.photos || "-"}`, `Main message: ${r.debrief.message || "-"}`);
+  const bytes = new TextEncoder().encode(JSON.stringify(r));
+  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  lines.push("", "MTD1:" + btoa(bin));
+  return lines.join("\n");
+}
+
+function record() {
+  return {code: S.code, at: new Date().toISOString(), about: S.about, tasks: S.tasks, sus: S.sus, susScore: susScore(S.sus), debrief: S.debrief, source: "form"};
+}
+
+function wire() {
+  const c = $("card"), pick = n => { const el = c.querySelector(`input[name="${n}"]:checked`); return el ? el.value : ""; }, msg = show => { const m = $("msg"); if (m) m.hidden = !show; };
+  c.querySelectorAll("[data-consent]").forEach(cb => cb.onchange = () => { S.consent[+cb.dataset.consent] = cb.checked; $("next").disabled = S.consent.filter(Boolean).length !== CONSENT.length; });
+  if ($("back")) $("back").onclick = () => { saveStep(pick); if (S.step === 2 && S.task > 0) S.task--; else S.step--; render(); };
+  if ($("copy")) $("copy").onclick = async () => { const t = $("out"); t.select(); try { await navigator.clipboard.writeText(t.value); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Select the text above and copy it."; } };
+  if (!$("next")) return;
+  $("next").onclick = async () => {
+    saveStep(pick);
+    if (S.step === 1 && ABOUT.some(([k]) => !S.about[k])) return msg(true);
+    if (S.step === 2) { const t = S.tasks[S.task]; if (!t.outcome || !t.ease) return msg(true); if (S.task < TASKS.length - 1) { S.task++; render(); window.scrollTo(0, 0); return; } }
+    if (S.step === 3 && S.sus.some(v => !v)) return msg(true);
+    if (S.step === 4) { if (["confusing","photos","message"].some(k => !(S.debrief[k] || "").trim())) return msg(true); $("next").disabled = true; S.saved = await submit(); }
+    S.step++; render(); window.scrollTo(0, 0);
+  };
+}
+
+function saveStep(pick) {
+  if (S.step === 1) ABOUT.forEach(([k, , opts]) => { S.about[k] = opts ? pick("ab-" + k) : ($("ab-" + k).value || "").trim(); });
+  if (S.step === 2) { const t = S.tasks[S.task]; t.answer = $("ans").value.trim(); t.outcome = pick("outcome"); t.ease = +pick("ease") || 0; t.secs += Math.round((Date.now() - taskStart) / 1000); }
+  if (S.step === 3) S.sus = S.sus.map((v, i) => +pick("sus" + i) || 0);
+  if (S.step === 4) DEBRIEF.forEach(([k]) => { S.debrief[k] = $("db-" + k).value.trim(); });
+}
+
+async function submit() {
+  try {
+    const id = db && user ? await user.id() : null;
+    if (!id) return false;
+    await db.doc("responses/" + id).set(record());
+    return true;
+  } catch { return false; }
+}
+
+/* ---------- owner results ---------- */
+let rows = [];
+function median(a) { const s = a.filter(x => x > 0).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; }
+function renderOwner(note) {
+  const o = $("owner"), n = rows.length;
+  const sus = rows.map(r => r.susScore).filter(v => typeof v === "number");
+  const susMean = sus.length ? Math.round(sus.reduce((a, b) => a + b, 0) / sus.length) : null;
+  const per = TASKS.map((_, i) => { const ts = rows.map(r => (r.tasks || [])[i] || {}); const found = ts.filter(t => t.outcome === "found").length; const ease = ts.map(t => +t.ease).filter(Boolean); return {found, pct: n ? found / n : 0, ease: ease.length ? (ease.reduce((a, b) => a + b, 0) / ease.length).toFixed(1) : "–", secs: median(ts.map(t => +t.secs))}; });
+  o.innerHTML = `<div class="card owner"><h2>Results (only you see this)</h2>
+  <p class="note">${note ? esc(note) + " " : ""}The pass criteria from the usability kit: each question found by at least 4 of 5 people (dashed line, 80%), and a mean SUS of at least 68.</p>
+  <div class="kpis"><div><b>${n}</b>responses</div><div><b>${susMean ?? "–"}</b>mean SUS (68 is average)</div><div><b>${per.filter(p => n && p.pct >= .8).length}/8</b>questions at 80%+</div></div>
+  ${n ? `<h3>Who found each answer</h3><div class="bars">` + per.map((p, i) => `<div class="bar"><span>Q${i + 1}</span><span class="track"><span class="fill" style="width:${(p.pct * 100).toFixed(0)}%"></span><span class="goal"></span></span><span>${p.found}/${n} · ease ${p.ease}</span></div>`).join("") + `</div>
+  <h3>Answers to check against the expected ones</h3>` + TASKS.map((t, i) => `<details><summary>Q${i + 1}: expected “${esc(t[1])}”, median ${per[i].secs}s</summary><div class="scroll"><table><tr><th>Code</th><th>Answer</th><th>How it went</th><th>Ease</th></tr>` + rows.map(r => { const x = (r.tasks || [])[i] || {}; return `<tr><td>${esc(r.code)}</td><td>${esc(x.answer)}</td><td>${esc(x.outcome)}</td><td>${esc(x.ease)}</td></tr>`; }).join("") + `</table></div></details>`).join("") +
+  `<h3>What they said</h3>` + DEBRIEF.map(([k, q]) => `<details><summary>${esc(q)}</summary><div class="scroll"><table>` + rows.filter(r => (r.debrief || {})[k]).map(r => `<tr><td>${esc(r.code)}</td><td>${esc(r.debrief[k])}</td></tr>`).join("") + `</table></div></details>`).join("")
+  : `<p>No responses yet. Share this page with friends, or paste answers they sent you below.</p>`}
+  <h3>Add answers a friend sent you</h3><textarea id="paste" placeholder="Paste the whole message, including the line that starts with MTD1:"></textarea>
+  <div class="row"><button id="import">Add these answers</button>${n ? `<button id="csv">Download all as CSV</button>` : ""}<span class="note" id="imsg" aria-live="polite"></span></div></div>`;
+  $("import").onclick = importPasted;
+  if ($("csv")) $("csv").onclick = downloadCsv;
+}
+
+async function importPasted() {
+  const m = ($("paste").value || "").match(/MTD1:([A-Za-z0-9+/=]+)/), say = t => $("imsg").textContent = t;
+  if (!m) return say("No MTD1: line found in that text.");
+  try {
+    const r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), ch => ch.charCodeAt(0))));
+    if (!r || !/^P-[A-Z0-9]{4}$/.test(r.code) || !Array.isArray(r.tasks) || r.tasks.length !== TASKS.length || !Array.isArray(r.sus) || r.sus.length !== 10) return say("That text is not a complete set of answers.");
+    r.source = "pasted";
+    await db.doc("responses/pasted-" + r.code).set(r);
+    $("paste").value = ""; say("Added " + r.code + ".");
+  } catch { say("Could not read or save those answers."); }
+}
+
+async function downloadCsv() {
+  const head = ["code","at","source","age","field","charts","device","assist"];
+  TASKS.forEach((_, i) => head.push(`q${i + 1}_answer`, `q${i + 1}_outcome`, `q${i + 1}_ease`, `q${i + 1}_secs`));
+  SUS.forEach((_, i) => head.push(`sus${i + 1}`)); head.push("sus_score", ...DEBRIEF.map(d => d[0]));
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const body = rows.map(r => { const a = r.about || {}, out = [r.code, r.at, r.source, a.age, a.field, a.charts, a.device, a.assist]; TASKS.forEach((_, i) => { const t = (r.tasks || [])[i] || {}; out.push(t.answer, t.outcome, t.ease, t.secs); }); (r.sus || []).forEach(v => out.push(v)); out.push(r.susScore, ...DEBRIEF.map(([k]) => (r.debrief || {})[k])); return out.map(q).join(","); });
+  try { const dl = await claude.use("downloads"); if (!dl) throw 0; await dl.save({filename: "usability-results.csv", data: [head.join(","), ...body].join("\n")}); $("imsg").textContent = ""; }
+  catch { $("imsg").textContent = "The download was not saved."; }
+}
+
+async function startOwner() {
+  if (!db) return;
+  const o = $("owner"); o.hidden = false; renderOwner("Loading responses…");
+  const timer = setTimeout(() => renderOwner("Responses can't be reached yet."), 10000);
+  db.collection("responses").onSnapshot(snap => { if (!snap.metadata.fromCache) clearTimeout(timer); rows = snap.docs.map(d => d.data()).sort((a, b) => String(a.at).localeCompare(String(b.at))); renderOwner(""); }, () => { clearTimeout(timer); renderOwner("Responses could not be loaded."); });
+}
+
+function start(saved) {
+  if (saved && saved.S) { S = saved.S; }
+  window.claude?.hot?.snapshot?.(() => ({S}));
+  render();
+  (async () => {
+    try { [db, user] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]); } catch { db = user = null; }
+    if (user && await user.isOwner()) startOwner();
+  })();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>

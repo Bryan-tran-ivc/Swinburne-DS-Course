@@ -1,0 +1,314 @@
+% =====================================================================================================
+% Appendices
+% =====================================================================================================
+
+\section{Gen AI Declaration}\label{app:genai}
+
+\paragraph{Codex (OpenAI).} Used for the first working draft: summarising the BITRE workbook and dictionary, drafting
+prose and sketches, and a first data-extraction script. It also suggested insights and related stories that were then reviewed by both members. Furthermore, Codex was also used to assist in drafting the initial code for Parts E and F, the beds-freed calculator, as well as the `Winter', `Young', `What can be done', and `About' pages. Huy then independently reviewed, customized, and refined all code for final implementation.
+
+\paragraph{Claude (Anthropic).} Used to check every figure in the book against the raw data. Thong used Claude to provide initial code drafts for the shared 8-page HTML site framework, global navigation bar, age picker component, Charts A through D (including the introduction, the `long hospital stays' narrative, and Chart A's mortality check), and the `printed report' visual design style. Thong reviewed and refined the codebase, conducted live site testing, and authored all written analysis and data stories based on the visual findings. We built the
+KNIME workflow ourselves, node by node; Claude only tidied the layout of its eight annotation frames and filled in the
+labels and descriptions under the nodes from our notes.
+
+Both students reviewed and tested every change, checked the figures and citations (every DOI was checked to resolve to
+the cited work), and are responsible for the content.
+
+\paragraph{Contributions.} Taken from the repository history and the workflow.
+\begin{itemize}
+  \item Tran Quang Huy: KNIME parts 6--8 (seasons, vehicles, ages with ABS population); charts E and F, the
+        beds-freed calculator, and the Winter, Young, What can be done and About pages; the Week~12 revisions to the
+        website, the workflow and this book; the usability test (sending the questionnaire, collecting the answers) and the design changes that followed it. Presented in Stand-up 1 and 2, gathering the comments from tutor and peers to improve the website.
+  \item Chung Hien Thong: KNIME parts 1--5; the eight-page site shell, navigation, age picker and data loading;
+        charts A--D; the ``printed report'' design system; the design specification. Presented in Stand-up 1 and 3, assisted Huy in writing the Project Design Book and making the project's task distribution.
+   \item Most of the project was done together rather than in separate halves. We met often, in person and online, to read
+the data and decide which insights were strong enough to tell and in what order; the three stories and their
+responses came out of these meetings. After the first stand-up we kept our ideas and tasks on a shared Miro board.
+We prepared the slides for every stand-up together, and after each one we sat down to go through the comments from
+the tutor and our peers and agree on what to change. Each of us worked on our own GitHub branch and merged into dev,
+and we checked each other's pages before anything was moved to main, so the site stayed consistent even though two
+people built it. Huy also refined Thong's earlier KNIME parts so the eight parts work as one workflow, and both of us
+checked that every number on the site matches its output.
+\end{itemize}
+Figures~\ref{fig:miro}--\ref{fig:ghcontrib} show the task board we kept in Miro and the history of the shared
+repository, where each of us worked on our own branch and merged into dev through pull requests.
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[height=0.74\textheight,keepaspectratio]{miro-task-board.png}
+\caption{The team's task board in Miro (table view), with the workstream, owner, completion criterion and evidence
+for each task.}\label{fig:miro}
+\end{nearfloat}
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[height=0.7\textheight,keepaspectratio]{github-commits.png}
+\caption{Part of the commit history on the main branch, 29 November to 3 December: Huy's repository tidy, Week~12
+revisions and usability changes, and Thong's redesign merged from the Thong branch through pull requests 17--20.
+GitHub groups commits by UTC date.}\label{fig:ghcommits}
+\end{nearfloat}
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[width=0.85\linewidth]{github-contributors.png}
+\caption{GitHub contributors graph for the main branch, excluding merge commits: 24 commits by Huy (Bryan-tran-ivc)
+and 19 by Thong (HienThong-vie).}\label{fig:ghcontrib}
+\end{nearfloat}
+
+% -----------------------------------------------------------------------------------------------------
+\section{Usability Test Materials}\label{app:materials}
+
+The materials below are printed in full in the questionnaire each participant receives as a Word file, with the
+website address and a participant code; the answer key used to score it is kept by the team.
+
+\subsection*{B.1 Explanatory statement (first page of the questionnaire)}
+
+Project: ``Few cases, long stays'', a data story website about pedestrian road injuries in Australia, built
+for the unit COS30045 Data Visualisation, Swinburne University of Technology.
+
+Researchers: Tran Quang Huy and Chung Hien Thong (Team MienTayDuo). Unit tutor: Dr.\ Chiem Tri Quang,
+who can be contacted through the unit if you have a concern about this study.
+
+Why we are doing this study: to find out whether people who have not seen the website before can find its main
+findings and use its controls, so that we can fix problems before we submit it.
+
+What you will be asked to do: answer eight short questions using the website, say how each went, how long it
+took and how easy it was, fill in a ten-item questionnaire, and answer four short questions about the site.
+Time: about 20 minutes, on your own device, whenever suits you.
+
+What we collect: only your written answers and ratings in this file. Nothing is recorded on your screen or
+device, and you are asked not to write your name anywhere; your file is labelled with a code (for example P3).
+Summarised results and short anonymous quotes may appear in our assessment report; no one will be identifiable.
+
+Risks: none known beyond using a website for 20 minutes. The website describes road injuries in general terms,
+without images of injuries; if the topic is upsetting for you, you can stop at any time.
+
+Taking part is voluntary. You can stop at any time, without giving a reason and without any consequence. If you
+stop, we will delete your answers if you ask us to.
+
+\subsection*{B.2 Consent (ticked before the questions)}
+
+Please tick each box.
+\begin{itemize}[label=$\square$]
+  \item I have read the information above and understand what I will be asked to do.
+  \item I understand that my answers are kept under a code, without my name.
+  \item I understand that anonymous results and quotes may appear in the team's assessment report.
+  \item I understand that taking part is voluntary and that I can stop at any time without giving a reason.
+  \item I agree to take part.
+\end{itemize}
+Participant code: P\rule{1cm}{0.4pt} (filled in by the team) \quad Date: \rule{2.5cm}{0.4pt}
+
+\subsection*{B.3 Demographic questions}
+
+\begin{enumerate}
+  \item Age group: under 20 / 20--24 / 25--29 / 30 or over.
+  \item What do you study or work in? \rule{5cm}{0.4pt}
+  \item How often do you read charts or data stories (news graphics, reports)? Never / a few times a year / monthly /
+        weekly or more.
+  \item What are you using to look at the website? Laptop or desktop / phone / tablet.
+  \item Do you use any assistive technology or settings when browsing (screen reader, zoom, larger text, high
+        contrast)? No / Yes: \rule{3cm}{0.4pt}
+\end{enumerate}
+
+\subsection*{B.4 Instructions and questions}
+
+Written at the top of the questionnaire: ``We want to know whether someone who has never seen it can find its main
+findings. If something is hard to find, that is a problem with the website, not with you.'' Participants open the
+website, keep it beside the questionnaire and answer the eight questions in Table~\ref{tab:tasks} in order, in their own
+words; there is no penalty for a wrong answer. After each question they tick how it went (``I found it'', ``I found
+something, not sure it is right'' or ``I gave up'') and roughly how long it took (under 1 minute, 1--3 minutes, more
+than 3 minutes).
+
+\subsection*{B.5 After each question: Single Ease Question}
+
+``Overall, how difficult or easy was this question?'' 1 (very difficult) -- 2 -- 3 -- 4 -- 5 -- 6 -- 7 (very easy).
+
+\subsection*{B.6 After all tasks: System Usability Scale}
+
+Ten statements, each answered from 1 (strongly disagree) to 5 (strongly agree). The wording is
+\refto{brooke}{Brooke's (1996)}, with ``system'' replaced by ``website''; the scale has been made freely available for
+usability assessment.
+\begin{enumerate}
+  \item I think that I would like to use this website frequently.
+  \item I found the website unnecessarily complex.
+  \item I thought the website was easy to use.
+  \item I think that I would need the support of a technical person to be able to use this website.
+  \item I found the various functions in this website were well integrated.
+  \item I thought there was too much inconsistency in this website.
+  \item I would imagine that most people would learn to use this website very quickly.
+  \item I found the website very cumbersome to use.
+  \item I felt very confident using the website.
+  \item I needed to learn a lot of things before I could get going with this website.
+\end{enumerate}
+Scoring: for odd-numbered items subtract 1 from the answer; for even-numbered items subtract the answer from 5; add the
+ten results and multiply by 2.5 to give a score from 0 to 100.
+
+\subsection*{B.7 Last questions}
+
+\begin{enumerate}
+  \item What was the most confusing part of the website?
+  \item Did the before-and-after photo comparisons help you understand what could be done? Why or why not?
+  \item In one sentence, what is the website's main message?
+  \item Anything else you would like to tell us? (optional)
+\end{enumerate}
+
+\subsection*{B.8 Heuristic inspection checklist}
+
+We inspected every page at 1,280 and 375 pixels against the heuristics of \refto{zuk}{Zuk et al.\ (2006)} and recorded
+each problem below. Severity: 3 = stops a task, 2 = slows or misleads, 1 = cosmetic; a dash means no problem was found.
+
+\begingroup\small
+\begin{xltabular}{\linewidth}{@{}L{0.5cm}L{3.4cm}L{2.4cm}YL{1.4cm}@{}}
+\caption{Heuristic inspection record (Zuk et al., 2006).}\label{tab:heuristics}\\
+\toprule
+\textbf{\#} & \textbf{Heuristic} & \textbf{Page, chart} & \textbf{Problem seen; fix} & \textbf{Severity} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Heuristic} & \textbf{Page, chart} & \textbf{Problem seen; fix} & \textbf{Severity} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Ensure visual variable has sufficient length & Chart D (Story 2) & The axis runs to 40 days, although the longest all-ages stay is 26.3. Kept: the axis is fixed to the largest value in any age group, so bars keep their length when the age group changes & 1 \\
+2 & Don't expect a reading order from colour & All charts & No problem: order comes from position (age order, vehicles from lightest to heaviest, years), never from colour & -- \\
+3 & Colour perception varies with size of items & Charts A, B and E & No problem: thin lines that carry meaning use the full-strength colours and are named in the legend; heatmap cells are large and each is labelled & -- \\
+4 & Local contrast affects colour and grey perception & Chart E heatmap (Story 3) & Value labels fell to 3.4:1 on mid-blue cells. Fixed: each label takes white or black, whichever contrasts more (at least 4.6:1) & 2 \\
+5 & Consider people with colour blindness & All charts & No problem: under simulated protan, deutan and tritan vision the three main colours stay at least 21.8 units apart, and colour is never the only cue & -- \\
+6 & Pre-attentive benefits increase with field of view & All charts & No problem: one group per chart keeps its full colour and the rest are faded, so the key data stands out at any chart size & -- \\
+7 & Quantitative assessment requires position or size variation & All charts & No problem: values are shown by position or length; the heatmap, which uses lightness, writes the value in every cell & -- \\
+8 & Preserve data to graphic dimensionality & All charts & No problem: no 3-D effects; one-dimensional values are drawn as lengths, and each pictogram stands for one unit & -- \\
+9 & Put the most data in the least space & Header, every page at 375 pixels & The navigation wraps to three lines and takes 209 of 812 pixels (26\%) above the title. Not changed yet: the header scrolls away; a menu button is a future improvement & 1 \\
+10 & Remove the extraneous (ink) & All charts & No problem: no shadows, 3-D or background images in the charts; chart D uses lollipops instead of bars & -- \\
+11 & Consider Gestalt laws & Chart D (Story 2) & The note ``2.1$\times$ as long as a car'' sat between two rows, so it could be read as describing trains. Fixed: it sits just under the truck-or-bus row & 1 \\
+12 & Provide multiple levels of detail & All charts & No problem: the title and reading box give the finding, the chart the pattern, and the tooltip and data table the exact values & -- \\
+13 & Integrate text wherever relevant & All charts & No problem: titles state the findings, marks are labelled directly and each chart has one annotation & -- \\
+\end{xltabular}
+\endgroup
+
+% -----------------------------------------------------------------------------------------------------
+\section{Usability Results Record}\label{app:results}
+
+Three questionnaires were returned, each by the participant from their own device (Section~\ref{sec:usability}). Each
+cell gives the result (C = correct and found, H = correct but not sure, P = partly correct, F = wrong or gave up), the
+time band (\textless1 = under 1 minute, 1--3, \textgreater3 = over 3 minutes) and the ease rating (1--7). Where a
+participant ticked two boxes for one question, the result follows their written answer.
+
+\begin{nearfloat}{table}
+\centering\small
+\caption{Participants and their results for each question.}
+\label{tab:record}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YYYYYYYY@{}}
+\toprule
+\textbf{Participant} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} & \textbf{Q5} & \textbf{Q6} & \textbf{Q7} & \textbf{Q8} \\
+\midrule
+P1: under 20, computer science, reads charts a few times a year, laptop & C \textless1 7 & H \textless1 6 & C \textgreater3 3 & C 1--3 6 & C 1--3 6 & C \textless1 7 & C 1--3 6 & P \textless1 7 \\
+P2: 20--24, reads charts monthly, laptop and phone, zoom and high contrast & C \textless1 7 & C \textgreater3 4 & C 1--3 5 & H \textgreater3 3 & C \textless1 6 & C 1--3 5 & C \textless1 7 & C 1--3 5 \\
+P3: under 20, artificial intelligence, reads charts monthly, laptop & H \textless1 7 & H \textless1 7 & F 1--3 1 & H \textgreater3 2 & C \textless1 5 & C \textless1 5 & H 1--3 2 & P 1--3 6 \\
+\midrule
+Answered C & 2/3 & 1/3 & 2/3 & 1/3 & 3/3 & 3/3 & 2/3 & 1/3 \\
+\bottomrule
+\end{tabularx}
+\end{nearfloat}
+
+\begin{nearfloat}{table}
+\centering\small
+\caption{SUS scores and problems found, with the change made for each.}
+\label{tab:problems}
+\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\textbf{SUS score} & \textbf{P1} & \textbf{P2} & \textbf{P3} \\
+\midrule
+Mean 69.2 & 62.5 & 87.5 & 57.5 \\
+\bottomrule
+\end{tabularx}\\[8pt]
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}YL{2.0cm}L{1.4cm}Y@{}}
+\toprule
+\textbf{Problem} & \textbf{What happened} & \textbf{Questions; participants} & \textbf{Severity} & \textbf{Change made} \\
+\midrule
+Check on deaths not found & The tick box sat among the legend controls; one participant gave up, one took over three minutes; Thong, in the team review, was unsure & Q3; P1, P3 (and Thong) & High & Line without deaths always drawn and in the legend; tick box removed \\
+Where to start & ``The website might need an instruction or a general storyline'' (P1); ``I cannot figure where should I start'' (P3); a story found ``in an unexpected tab'' (P3) & Q7; P1, P3 & Medium & Three-step reading order on Home \\
+``How many times the average'' & Over three minutes and unsure (P2); a rate given without the multiple (P3) & Q4; P2, P3 & Medium & Larger, orange ``2.7$\times$'' call-out \\
+Doubt on the yearly gap & Answer correct but ``not sure'' (P1, P3) or over three minutes (P2) & Q2; P1, P2, P3 & Medium & Reading order points first to the big picture; recheck in the next round \\
+Seasonal index & Needed a moment, then switched to ``Year by year'' & Q6; P2 & Low & One line explaining the index \\
+Text size & ``The current big letter makes my eyes strain'' & All; P3 & Low & Running text 17--19 pixels \\
+Many buttons & Wanted to try every control & All; P3 & Low & Future improvement \\
+Second part of Q8 & Gave the beds freed but no measure & Q8; P1, P3 & Low & Questionnaire: ask the two parts separately \\
+\bottomrule
+\end{tabularx}
+\end{nearfloat}
+
+\section{Week 11 Design: Wireframes, Storyboard and Prototypes}\label{app:week11}
+
+This appendix keeps the Week~11 design of the one-page website, from which the eight-page site in
+Section~\ref{sec:website} was developed (Tables~\ref{tab:rounds1} and~\ref{tab:rounds2}, rounds 4--8). The chart letters
+match Table~\ref{tab:charts}; charts B, D and F later changed form.
+
+\paragraph{Wireframes (one page).} Figure~\ref{fig:w11desk} shows the Week~11 desktop layout of the one-page site. A
+sticky navigation bar names the parts of the story and underlines the current one as the reader scrolls. Each story pairs
+one chart with a short text and a ``What can be done'' box, and the chart alternates between left and right so the page
+does not become a column of charts. Parts A and B open with a coloured band that repeats the formula, so a reader who
+jumps in from the bridge knows where they are. On screens narrower than 768 pixels the navigation collapses into a menu
+and charts and text stack at full width (Figure~\ref{fig:w11mob}).
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[height=0.62\textheight,keepaspectratio]{old-fig-23.png}
+\caption{Week~11 desktop wireframe with numbered call-outs.}
+\label{fig:w11desk}
+\end{nearfloat}
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[height=0.42\textheight,keepaspectratio]{old-fig-24.png}
+\caption{Week~11 mobile wireframe for one story: the menu collapses and chart, text and response stack.}
+\label{fig:w11mob}
+\end{nearfloat}
+
+\paragraph{Storyboard.} Figure~\ref{fig:w11story} follows one reader through the one-page site. They arrive at the
+headline number, see the gap and check that deaths do not explain it, use the bridge to choose a part, use one control
+in each story, and end at the response cards, from where they return to the big picture able to say where the burden
+comes from.
+
+\begin{nearfloat}{figure}
+\centering
+\includegraphics[width=\linewidth]{old-fig-25.png}
+\caption{Week~11 storyboard: how a reader moves through the one-page website and what each interaction shows them.}
+\label{fig:w11story}
+\end{nearfloat}
+
+\paragraph{Prototypes.} Figure~\ref{fig:prototypes} shows high-fidelity prototypes of the six charts, drawn from
+the workflow's data with the planned colours, typeface and annotations. Controls that the D3 version was to have are
+noted in square brackets in each subtitle. Section~\ref{sec:testing} compares one of them with its first coded version
+(Figure~\ref{fig:proto}).
+
+\begin{nearfloat}{figure}
+\centering
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-26.png}
+  \caption{Chart A, the big picture}\label{fig:p26}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-27.png}
+  \caption{Chart B, the bridge (paired bars)}
+\end{subfigure}\\[6pt]
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-28.png}
+  \caption{Chart C, story 1: older people}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-29.png}
+  \caption{Chart D, story 2: heavier vehicles}
+\end{subfigure}\\[6pt]
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-30.png}
+  \caption{Chart E, story 3: average and year-by-year views}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{old-fig-31.png}
+  \caption{Chart F, story 4: children and young people}\label{fig:p31}
+\end{subfigure}
+\caption{Week~11 high-fidelity prototypes of the six charts.}
+\label{fig:prototypes}
+\end{nearfloat}

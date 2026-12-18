@@ -1,0 +1,393 @@
+% FraudLens - COS30049 Assignment 2 report (HCMC_Group 1.1)
+% Build:  tectonic main.tex     (or pdflatex/xelatex twice, e.g. on Overleaf)
+% Tables in tables/ and charts in figures/ are generated from FraudLens-ML/evaluation by make_tables.py.
+\documentclass[11pt,a4paper]{article}
+
+% ---- page and fonts (Palatino-style text and maths; no Aptos, Calibri or Arial)
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage{iftex}
+\ifXeTeX   % Tectonic/XeTeX: load the monospace font by file name
+  \setmonofont[Scale=0.86,BoldFont=Inconsolatazi4-Bold.otf]{Inconsolatazi4-Regular.otf}
+\else      % pdfLaTeX (e.g. Overleaf's default)
+  \usepackage[scaled=0.86,varqu]{inconsolata}
+\fi
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% ---- figures, tables, references
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{xcolor}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{blue}{HTML}{2A78D6}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{aysep={},yysep={,}}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink2}COS30049 Assignment 2 -- FraudLens}
+\fancyhead[R]{\small\color{ink2}HCMC\_Group 1.1}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\fig}[3][\textwidth]{% \fig[width]{file}{caption}
+  \begin{figure}[H]\centering\includegraphics[width=#1]{figures/#2}\caption{#3}\label{fig:#2}\end{figure}}
+
+\begin{document}
+
+% =================================================================== cover page
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\large COS30049 Computing Technology Innovation Project\par}
+\vspace{0.3cm}
+{\normalsize Assignment 2: AI-based Project for Cybersecurity (AI4Cyber)\par}
+\vspace{2.2cm}
+{\Huge\bfseries FraudLens\par}
+\vspace{0.4cm}
+{\Large Detecting payment fraud with machine learning\par}
+\vspace{0.3cm}
+{\normalsize\color{ink2} Topic: cybersecurity threat detection in banking -- payment fraud\par}
+\vspace{2.2cm}
+{\large\bfseries Group: HCMC\_Group 1.1\par}
+\vspace{0.6cm}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Student & Student ID & Role \\
+\midrule
+Tran Quang Huy & 106212636 & Team leader; data science lead \\
+Chau Chanh Nghi & 106216641 & Machine learning lead \\
+Le Thanh Hoang Minh & 106216845 & Backend and integration lead \\
+Ngo Gia Hy & 106217563 & Design and frontend lead \\
+\bottomrule
+\end{tabular}
+\par\vspace{1.2cm}
+{\normalsize Tutor: Nguyen Trong Hoang\par}
+\vspace{0.2cm}
+{\normalsize Swinburne University of Technology, Ho Chi Minh City campus\par}
+\vfill
+{\normalsize Submitted 8 November 2026 \quad$\cdot$\quad Word count (Sections 1--8): \input{wordcount.tex}\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% =================================================================== 1
+\section{Introduction}
+Payment fraud costs banks and their customers money and trust, and fraud teams cannot inspect every payment. Many fraud systems start from fixed rules, such as an amount limit or a blocked merchant, but fraudsters change tactics faster than rules are rewritten, so rules either miss new patterns or bury analysts in false alarms \citep{bolton2002}. FraudLens is a machine learning system that scores each payment by how likely it is to be fraud, so that the riskiest payments are reviewed first.
+
+The \textbf{intended users} are defined in our project plan. The primary user is a \emph{fraud analyst} at a bank or payment provider who reviews flagged payments and needs to know how risky each one is and why. The secondary user is a \emph{fraud operations lead} who watches how many alerts the team must handle. Both care about two questions: how many alerts are real fraud (precision) and how much fraud is caught (recall). Overall accuracy matters little to them, for reasons shown in Section~\ref{sec:eval}.
+
+This report covers Assignment~2: collecting and processing the data, analysing it, choosing and training the models, and evaluating them. The web application that will present the results is Assignment~3.
+
+% =================================================================== 2
+\section{Problem Framing}
+We frame fraud detection as \textbf{binary classification}: given only what is known when a payment is made, give it a fraud score, and flag it when the score passes a threshold. Four features of the problem shape every later decision:
+\begin{itemize}
+  \item \textbf{Fraud is rare.} In our real data 0.16--3.4\% of payments are fraud. A model that flags nothing is over 96\% accurate, so accuracy cannot measure success.
+  \item \textbf{Fraud changes over time.} Fraudsters adapt, so a model must work on \emph{later} payments than it learnt from \citep{dalpozzolo2018}. Random train/test splits mix past and future and overstate results.
+  \item \textbf{Some data arrives too late.} A field such as the balance \emph{after} a transfer is known only once the money has moved; using it would be leakage.
+  \item \textbf{Every source is different.} The datasets share no common columns, so each is modelled separately and results are never pooled.
+\end{itemize}
+Existing rule-based systems are transparent but static, and many published fraud experiments use random splits and accuracy, which hide both problems above. Machine learning suits the task because it learns combinations of signals that rules cannot express, such as ``a large payment at an unusual hour from a customer who normally spends little'', and can be retrained as fraud changes.
+
+Two supporting tasks complete the design. \textbf{Clustering} groups customers by behaviour without labels, so a payment far from its group can be flagged even when no similar fraud has been seen. \textbf{Regression} estimates the amount a customer usually spends, so the interface can explain that a payment is ``much larger than usual''. Success is measured by PR-AUC, which suits rare classes better than ROC-AUC \citep{saito2015}, and by precision, recall, F1 and accuracy at the chosen threshold. The objective is to beat a Logistic Regression baseline on every real dataset.
+
+% =================================================================== 3
+\section{Data Collection}
+We collected seven public, labelled datasets (Table~\ref{tab:datasets}). Three \textbf{real} datasets form the main baseline: ULB credit-card payments \citep{dalpozzolo2015,ulb2018}, IEEE-CIS e-commerce payments from Vesta \citep{ieeecis2019} and Xente mobile-money payments from Uganda \citep{xente2019}. Four \textbf{synthetic} datasets are used only for benchmarking: PaySim \citep{lopezrojas2016}, Sparkov \citep{shenoy2020}, BankSim \citep{lopezrojas2014} and Bank Account Fraud \citep{jesus2022}.
+
+\begin{table}[H]\centering\small
+\caption{The seven datasets. Rows and features are after cleaning; the fraud rate is for the training period.}\label{tab:datasets}
+\input{tables/datasets.tex}
+\end{table}
+
+A dataset was accepted only if it (1) had fraud labels for each transaction from its owner, (2) kept the time order of transactions, so models could be tested on later data, (3) came from a credible publisher (a university, a company or a peer-reviewed simulator), and (4) allowed academic use. Together the seven cover card, e-commerce, mobile-money and account-opening fraud, with fraud rates from 0.16\% to 3.4\%. All files were downloaded with the Kaggle command-line tool and a personal API key; the exact commands are in the README.
+
+Three challenges arose. First, Xente is hosted on Zindi behind a login, so we used a public Kaggle copy \citep{atwine2019} and checked its columns against Zindi's variable definitions. Second, IEEE-CIS is released under competition rules: we accepted them, used only the labelled training files, and kept the data out of our public GitHub repository. Third, the files total about 2\,GB (PaySim alone has 6.4 million rows), so every dataset is processed separately with compact 32-bit columns to fit an 18\,GB laptop. The synthetic sets were kept because they cover the channels in our plan and test whether the approach generalises, but Section~\ref{sec:eval} shows they can be unrealistically easy.
+
+% =================================================================== 4
+\section{Data Processing}
+Each dataset passes through the same six steps (\texttt{preprocess\_data/data\_loaders.py}):
+\begin{enumerate}
+  \item \textbf{Join and filter.} IEEE-CIS's transaction table (590,540 rows) is left-joined to its identity table on \texttt{TransactionID}; most rows have no identity record and keep missing values. Sparkov's two files are combined and sorted by time. PaySim keeps only \texttt{TRANSFER} and \texttt{CASH\_OUT}, the only types containing fraud.
+  \item \textbf{Remove leakage, IDs and personal data.} We drop post-transaction balances (PaySim), the simulator's own fraud flag, row IDs, names, addresses and birth dates (replaced by age), and constant columns.
+  \item \textbf{Engineer features.} Amounts become $\log(1+x)$ because they span several orders of magnitude (Figure~\ref{fig:eda_amounts}). Time becomes hour and weekday; Sparkov gains customer age and customer-to-merchant distance. Most importantly, \textbf{history features} are built per customer, card or account from \emph{earlier} payments only: the previous average amount, the current amount divided by that average, the time since the previous payment, and the count and total of payments in the last day (week for BankSim). Each rolling window excludes the current payment, so no feature looks ahead.
+  \item \textbf{Split by time.} The first 60\% of each period trains, the next 20\% validates and the last 20\% tests. Sparkov keeps its publisher's date split and Bank Account Fraud its authors' month split (months 0--4, 5 and 6--7).
+  \item \textbf{Handle missing values, scale and encode} inside scikit-learn pipelines fitted on training rows only. Tree models read missing values directly and receive categories as integer codes. Logistic Regression and KMeans use median imputation, standard scaling and one-hot encoding (at most 30 levels, rarer levels grouped).
+  \item \textbf{Address imbalance} with class weights on training rows rather than synthetic oversampling such as SMOTE \citep{chawla2002}, which invents fraud rows and changes predicted probabilities \citep{dalpozzolo2015}.
+\end{enumerate}
+The cleaned tables are saved as CSV files in \texttt{preprocessed\_df/} with their column types recorded, and reloading them reproduces every cell exactly (checked for all seven datasets).
+
+% =================================================================== 5
+\section{Data Analysis}
+All charts in this section use training rows only, so the analysis cannot leak information about the test period.
+
+\fig{eda_class_imbalance}{Fraud is rare in every dataset; Xente has only 91 frauds to learn from.}
+Figure~\ref{fig:eda_class_imbalance} confirms extreme imbalance: one fraud in 475 ULB payments and one in 631 on Xente. This motivated class weights, PR-AUC as the selection metric, and caution with Xente, whose test period holds only 66 frauds, so each one moves recall by 1.5 points.
+
+\fig{eda_amounts}{Payment amounts of frauds and legitimate payments (log scale).}
+Amounts separate the classes very differently by dataset (Figure~\ref{fig:eda_amounts}). On Xente the median fraud is 600,000 UGX against 1,000 UGX for normal payments, so amount alone is a strong signal. ULB frauds are \emph{smaller} than normal (median 11.4 against 21.9 EUR) and cluster near 1 EUR, typical of card testing, while IEEE-CIS amounts overlap almost completely.
+
+\fig{eda_hour_of_day}{Fraud rate by hour; dashed lines show the average.}
+\fig{eda_categories}{Fraud rate by product or payment type, with the number of training payments.}
+Fraud also depends on time and type (Figures~\ref{fig:eda_hour_of_day} and~\ref{fig:eda_categories}). On IEEE-CIS the fraud rate triples at certain hours; on Xente it is several times higher around midnight in Uganda. IEEE-CIS product C has 11\% fraud against 2\% for product W, and PaySim transfers carry four times the fraud rate of cash-outs. Hour, weekday and category were therefore kept as features.
+
+\fig{eda_history_ratio}{Payment amount compared with the same customer's earlier average.}
+Figure~\ref{fig:eda_history_ratio} shows why history features matter: on Sparkov most frauds are about ten times the customer's usual amount, and on BankSim and Xente frauds lean well above it. This motivated both the history features and the expected-amount regression.
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{figures/eda_ieee_missing}\caption{IEEE-CIS missing values}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{figures/eda_ulb_correlation}\caption{ULB correlations}\end{subfigure}
+\caption{Missing data in IEEE-CIS, and the ULB features most related to fraud.}\label{fig:eda_missing_corr}
+\end{figure}
+Finally, 40\% of all IEEE-CIS cells are empty and 205 of its 433 features are more than half missing (Figure~\ref{fig:eda_missing_corr}a). This favours tree models, which handle missing values natively, over imputing almost half the table. On ULB several components (V17, V14, V12) correlate with fraud at $|r|$ of about 0.3--0.4 (Figure~\ref{fig:eda_missing_corr}b), so a linear model has real signal to use and is a fair baseline.
+
+% =================================================================== 6
+\section{Machine Learning Model Selection}
+We chose models against six criteria: they must (1) cope with extreme imbalance, (2) handle mixed numeric and categorical data with missing values, (3) train on millions of rows on a laptop, (4) output a score that can be thresholded, (5) be explainable to an analyst, and (6) cover the method types the brief asks for. Table~\ref{tab:models} lists the result.
+
+\begin{table}[H]\centering\small
+\caption{Models used, by type, and why each was chosen.}\label{tab:models}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Type & Model & Reason \\
+\midrule
+Classification & Logistic Regression & Baseline: simple, fast and interpretable; class-balanced weights. \\
+ & Random Forest & Averages many trees; robust to noise and outliers \citep{breiman2001}. \\
+ & XGBoost, LightGBM & Gradient-boosted trees; strongest on tabular data, read missing values natively \citep{chen2016,ke2017}. \\
+ & Boosted-tree blend (IEEE-CIS) & Averages XGBoost, LightGBM and CatBoost \citep{prokhorenkova2018} trained on per-client features; adapted from \citet{deotte2019a} and \citet{deotte2019b}. \\
+ & Tuned Random Forest (Xente) & Random Forest tuned by grid search on one-hot categories and raw amounts, adapted from \citet{zindi2019}. \\
+\midrule
+Clustering & KMeans (distance score) & Groups payments by behaviour without labels; distance to the nearest centre scores how unusual a payment is \citep{lloyd1982}. $k$ chosen by silhouette \citep{rousseeuw1987}. \\
+ & Isolation Forest & Unsupervised anomaly detection that isolates rare points quickly \citep{liu2008}. \\
+\midrule
+Regression & Random Forest regressor & Predicts a customer's expected amount from earlier payments (plan work package 2.4.3). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Alternatives were considered and rejected. Support vector machines and $k$-nearest neighbours scale poorly to millions of rows and depend heavily on feature scaling. Neural networks were excluded by our plan's scope and rarely beat boosted trees on tabular data of this size. SMOTE was rejected for the reasons in Section~4.
+
+Preliminary tests used validation data only. Weighting fraud by the full class ratio made LightGBM unstable on ULB and Xente (validation PR-AUC collapsed), so the boosted models use the square root of that ratio plus light regularisation. KMeans tried $k$ from 3 to 10, and the regressor six settings of leaf size and features per split. Each dataset's \textbf{final model} is the candidate with the highest validation PR-AUC. Its alert threshold maximises validation F1, and the test set is opened once.
+
+% =================================================================== 7
+\section{Implementation}
+\subsection{Technical Implementation}
+The project is written in Python 3.14 with pandas \citep{mckinney2010}, scikit-learn \citep{pedregosa2011}, XGBoost, LightGBM, CatBoost and matplotlib \citep{hunter2007}; a conda environment file pins every version. The code follows the group's agreed folder structure (Figure~\ref{fig:pipeline}): each stage reads the previous stage's output, every run is logged, and the report's tables are generated from those logs rather than typed by hand.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.75cm, every node/.style={font=\small},
+  box/.style={draw=blue, line width=0.8pt, rounded corners=2pt, align=center, text width=3.7cm, minimum height=1.25cm, fill=blue!4},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, color=ink2}]
+\node[box] (d) {\texttt{dataset/}\\[-1pt]\footnotesize raw downloads (2\,GB)};
+\node[box, right=of d] (p) {\texttt{preprocess\_data/}\\[-1pt]\footnotesize clean, history features, time split};
+\node[box, right=of p] (df) {\texttt{preprocessed\_df/}\\[-1pt]\footnotesize train / val / test CSV};
+\node[box, below=of df] (t) {\texttt{training\_model/}\\[-1pt]\footnotesize classifiers, regression, prediction};
+\node[box, left=of t] (c) {\texttt{checkpoint/}\\[-1pt]\footnotesize models + thresholds (.joblib)};
+\node[box, left=of c] (e) {\texttt{evaluation/}\\[-1pt]\footnotesize metrics, final-model choice, charts, reports};
+\draw[arr] (d) -- (p); \draw[arr] (p) -- (df); \draw[arr] (df) -- (t); \draw[arr] (t) -- (c); \draw[arr] (c) -- (e);
+\node[draw=ink2, dashed, rounded corners=2pt, below=0.45cm of c, text width=12.6cm, align=center, minimum height=0.7cm]
+  {\texttt{utils/}\ \ \footnotesize folder paths, typed CSV reading and writing, model saving, chart style};
+\end{tikzpicture}
+\caption{Project structure and data flow.}\label{fig:pipeline}
+\end{figure}
+
+Two further models target the real datasets with the richest structure. For IEEE-CIS, a client identifier (card, address and the day the card was first used) links each card's payments; per-client averages, spreads and counts are computed from each payment and those before it, and XGBoost, LightGBM and CatBoost trained on them are averaged \citep{deotte2019a,deotte2019b}. For Xente, provider, product, channel and pricing codes are one-hot encoded and a Random Forest is tuned by five-fold grid search on F1 \citep{zindi2019}. Both were written from published descriptions, not copied code.
+
+The project was challenging in four ways. \textbf{Volume:} 2\,GB of raw data and a 590,540~$\times$~433 IEEE-CIS table forced 32-bit columns and one dataset at a time in memory. \textbf{Leakage control:} every history feature had to exclude the current and later payments, which we verified with assertions on timestamps. \textbf{Library changes:} pandas~3 changed how text and grouped rolling windows behave, which required rewriting several transformations. \textbf{Reproducibility:} seeds are fixed; after reorganising the code we re-ran all 42 benchmark models and every score matched, except KMeans on Sparkov, whose F1 moved by 0.0004 because of multi-threaded arithmetic. The conda environment also needed conda-forge builds of LightGBM and XGBoost to load the correct OpenMP library.
+
+\subsection{Implementation Evaluation}\label{sec:eval}
+\textbf{Accuracy is not informative.} Flagging nothing already scores 0.966 to 0.999 accuracy, and every final model sits within a fraction of a point of that, while F1 ranges from 0.25 to 1.00 (Figure~\ref{fig:results_accuracy_paradox}, Table~\ref{tab:final}). We therefore judge models on precision, recall and F1.
+
+\fig{results_accuracy_paradox}{Test accuracy hardly differs from flagging nothing; F1 shows the real differences.}
+
+\begin{table}[H]\centering\small
+\caption{Test results on the real datasets ($\dagger$ = best F1 of our six models; bold = final model).}\label{tab:real}
+\input{tables/results_real.tex}
+\end{table}
+
+\fig{results_real_prf}{Precision, recall and F1 on the three real test sets.}
+
+\textbf{Real data.} The supervised tree models beat the Logistic Regression baseline on all three real datasets (Table~\ref{tab:real}, Figure~\ref{fig:results_real_prf}). On ULB the final XGBoost catches 57 of 75 test frauds with 7 false alarms (precision 0.891, recall 0.760, F1 0.820, against 0.787 for the baseline). On IEEE-CIS the boosted-tree blend reaches F1 0.536, against 0.341 for the baseline; it flags 3,059 payments, of which 62\% are fraud. On Xente the tuned Random Forest flags 48 payments, all fraud, catching 73\% of test frauds (F1 0.842, against 0.688). The precision--recall curves (Figure~\ref{fig:results_pr_curves}) show the same ranking at every threshold, not just the chosen one, and the confusion matrices (Figure~\ref{fig:results_confusion}) give the counts an analyst would face.
+
+\fig{results_pr_curves}{Precision--recall curves on the real test sets; the dotted line is the fraud rate.}
+\fig{results_confusion}{Confusion matrices of the three final models on the test sets.}
+
+\textbf{Unsupervised models.} KMeans and Isolation Forest never see labels, and they flag what is unusual rather than what is fraud: their test PR-AUC is at most 0.13 on ULB and IEEE-CIS. They are useful as extra signals, not as standalone detectors.
+
+\textbf{Results change over time.} On IEEE-CIS every model scores lower on test than on validation (Logistic Regression falls from 0.48 to 0.20 PR-AUC), consistent with fraud shifting between periods (Figures~\ref{fig:results_val_vs_test} and~\ref{fig:results_drift}). On Xente the opposite happens: the validation window holds only 36 frauds, mostly small payments through one provider, so validation scores understate test performance and thresholds transfer imperfectly. Both effects would be hidden by a random split.
+
+\fig{results_val_vs_test}{Validation and test PR-AUC for each model.}
+\fig{results_drift}{Fraud rate over time across the training, validation and test periods.}
+
+\textbf{What the models rely on} (Figure~\ref{fig:results_feature_importance}): V14 and V17 on ULB (the same components flagged in Figure~\ref{fig:eda_missing_corr}b), the V and C count columns on IEEE-CIS, and the payment value on Xente. These ``main factors'' will feed the explanations in Assignment~3.
+
+\fig{results_feature_importance}{The ten inputs each final model relies on most.}
+
+\textbf{Synthetic benchmarks} (Figure~\ref{fig:results_f1_heatmap}, Appendix~B). Tree ensembles win on every dataset, so the choice generalises. PaySim's near-perfect F1 (0.999) was investigated rather than celebrated: 99.2\% of its frauds move the sender's whole balance and no legitimate transfer does, a simulator artefact that makes it unrealistically easy. Bank Account Fraud is the hardest (F1 0.246), since applications carry no payment history.
+
+\fig{results_f1_heatmap}{Test F1 of every model on every dataset.}
+
+\textbf{Regression} (Table~\ref{tab:regression}, Figure~\ref{fig:results_regression}). The Random Forest regressor beats both baselines on all three datasets; on Xente it explains 69\% of the variation in normal amounts ($R^2$ 0.69, against 0.15 for the customer's own average). On BankSim the gain is small, because amounts there are close to random. Added to XGBoost, the amount gap changed test PR-AUC by at most 0.015, because XGBoost already sees the amount and its ratio to history. By the plan's rule it was kept only on Sparkov, where the gain was negligible. On its own, however, the gap is a useful explanation signal: it roughly doubles PR-AUC over the simple average on BankSim (0.64 against 0.34).
+
+\begin{table}[H]\centering\small
+\caption{Expected-amount regression on normal test payments.}\label{tab:regression}
+\input{tables/regression.tex}
+\end{table}
+\fig{results_regression}{Expected-amount regression: errors, predictions on Sparkov, and the gap as a fraud input.}
+
+\textbf{Clustering} (Table~\ref{tab:clusters}, Figure~\ref{fig:results_clusters}). On the real datasets three groups were chosen, and they are almost identical when refitted with another seed (adjusted Rand index 0.87--1.00). Two IEEE-CIS groups have about three times the average fraud rate; the larger one (12\% of payments) is mostly product C. On Sparkov and BankSim small groups of customers spending far above their usual amount reach 48--64\% fraud, although these larger groupings are less stable (index 0.51--0.57).
+
+\begin{table}[H]\centering\small
+\caption{KMeans groups: chosen $k$, stability across seeds, and the highest group fraud rate.}\label{tab:clusters}
+\input{tables/clusters.tex}
+\end{table}
+\fig{results_clusters}{Choosing $k$ by silhouette, and fraud rate per group.}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{Final model for each dataset, chosen on validation PR-AUC, with test results.}\label{tab:final}
+\input{tables/final_models.tex}
+\end{table}
+
+% =================================================================== 8
+\section{Conclusion}
+FraudLens met its objectives. On every real dataset a supervised tree ensemble beats the Logistic Regression baseline, chosen on validation data and confirmed once on a later test period. At the chosen thresholds an analyst would find fraud in 89\% of ULB alerts, 62\% of IEEE-CIS alerts and all Xente alerts, while catching 47--76\% of fraud. Clustering and regression add explainable signals rather than better scores.
+
+Four insights stand out. Accuracy should never be reported alone for fraud. Testing on later data is essential, because performance moves between periods. History and client-level features are the most valuable additions. Synthetic datasets can badly overstate performance.
+
+The results have limits. The real datasets are old, partly anonymised (ULB) and small in fraud count (Xente), and thresholds drift with fraud patterns. Future work, mostly in Assignment~3, is to serve the final models in the web application through the existing prediction script, turn each result's main factors and expected-amount gap into plain-language explanations, add Low/Medium/High risk bands, set thresholds by the cost of missed fraud against review time, and retrain as new data arrives. For fraud analysts, the project's contribution is a reproducible, leakage-free comparison across seven datasets that shows which models to trust and how far.
+
+% =================================================================== references
+\clearpage
+\renewcommand{\refname}{Bibliography}
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[atwine(2019)]{atwine2019}
+atwine (2019) \emph{Xente challenge} [dataset]. Kaggle. Available at: \url{https://www.kaggle.com/datasets/atwine/xente-challenge} (Accessed: 4 November 2026).
+
+\bibitem[Bolton and Hand(2002)]{bolton2002}
+Bolton, R.J. and Hand, D.J. (2002) `Statistical fraud detection: a review', \emph{Statistical Science}, 17(3), pp.~235--255.
+
+\bibitem[Breiman(2001)]{breiman2001}
+Breiman, L. (2001) `Random forests', \emph{Machine Learning}, 45(1), pp.~5--32.
+
+\bibitem[Chawla et~al.(2002)Chawla, Bowyer, Hall and Kegelmeyer]{chawla2002}
+Chawla, N.V., Bowyer, K.W., Hall, L.O. and Kegelmeyer, W.P. (2002) `SMOTE: synthetic minority over-sampling technique', \emph{Journal of Artificial Intelligence Research}, 16, pp.~321--357.
+
+\bibitem[Chen and Guestrin(2016)]{chen2016}
+Chen, T. and Guestrin, C. (2016) `XGBoost: a scalable tree boosting system', in \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}. San Francisco: ACM, pp.~785--794.
+
+\bibitem[Dal~Pozzolo et~al.(2015)Dal~Pozzolo, Caelen, Johnson and Bontempi]{dalpozzolo2015}
+Dal Pozzolo, A., Caelen, O., Johnson, R.A. and Bontempi, G. (2015) `Calibrating probability with undersampling for unbalanced classification', in \emph{2015 IEEE Symposium Series on Computational Intelligence}. Cape Town: IEEE, pp.~159--166.
+
+\bibitem[Dal~Pozzolo et~al.(2018)Dal~Pozzolo, Boracchi, Caelen, Alippi and Bontempi]{dalpozzolo2018}
+Dal Pozzolo, A., Boracchi, G., Caelen, O., Alippi, C. and Bontempi, G. (2018) `Credit card fraud detection: a realistic modeling and a novel learning strategy', \emph{IEEE Transactions on Neural Networks and Learning Systems}, 29(8), pp.~3784--3797.
+
+\bibitem[Deotte(2019)]{deotte2019a}
+Deotte, C. (2019) `1st place solution -- part 1', \emph{IEEE-CIS Fraud Detection} [Kaggle discussion], 4 October. Available at: \url{https://www.kaggle.com/competitions/ieee-fraud-detection/discussion/111284} (Accessed: 5 November 2026).
+
+\bibitem[Deotte and Yakovlev(2019)]{deotte2019b}
+Deotte, C. and Yakovlev, K. (2019) `1st place solution -- part 2', \emph{IEEE-CIS Fraud Detection} [Kaggle discussion], 4 October. Available at: \url{https://www.kaggle.com/competitions/ieee-fraud-detection/discussion/111308} (Accessed: 5 November 2026).
+
+\bibitem[Hunter(2007)]{hunter2007}
+Hunter, J.D. (2007) `Matplotlib: a 2D graphics environment', \emph{Computing in Science \& Engineering}, 9(3), pp.~90--95.
+
+\bibitem[IEEE Computational Intelligence Society and Vesta Corporation(2019)]{ieeecis2019}
+IEEE Computational Intelligence Society and Vesta Corporation (2019) \emph{IEEE-CIS Fraud Detection} [competition dataset]. Kaggle. Available at: \url{https://www.kaggle.com/competitions/ieee-fraud-detection} (Accessed: 4 November 2026).
+
+\bibitem[Jesus et~al.(2022)Jesus, Pombal, Alves, Cruz, Saleiro, Ribeiro, Gama and Bizarro]{jesus2022}
+Jesus, S., Pombal, J., Alves, D., Cruz, A., Saleiro, P., Ribeiro, R.P., Gama, J. and Bizarro, P. (2022) `Turning the tables: biased, imbalanced, dynamic tabular datasets for ML evaluation', in \emph{Advances in Neural Information Processing Systems 35: Datasets and Benchmarks Track}.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye and Liu]{ke2017}
+Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q. and Liu, T.-Y. (2017) `LightGBM: a highly efficient gradient boosting decision tree', in \emph{Advances in Neural Information Processing Systems 30}, pp.~3146--3154.
+
+\bibitem[Liu et~al.(2008)Liu, Ting and Zhou]{liu2008}
+Liu, F.T., Ting, K.M. and Zhou, Z.-H. (2008) `Isolation forest', in \emph{2008 Eighth IEEE International Conference on Data Mining}. Pisa: IEEE, pp.~413--422.
+
+\bibitem[Lloyd(1982)]{lloyd1982}
+Lloyd, S. (1982) `Least squares quantization in PCM', \emph{IEEE Transactions on Information Theory}, 28(2), pp.~129--137.
+
+\bibitem[Lopez-Rojas and Axelsson(2014)]{lopezrojas2014}
+Lopez-Rojas, E.A. and Axelsson, S. (2014) `BankSim: a bank payments simulator for fraud detection research', in \emph{Proceedings of the 26th European Modeling and Simulation Symposium}. Bordeaux, pp.~144--152.
+
+\bibitem[Lopez-Rojas et~al.(2016)Lopez-Rojas, Elmir and Axelsson]{lopezrojas2016}
+Lopez-Rojas, E.A., Elmir, A. and Axelsson, S. (2016) `PaySim: a financial mobile money simulator for fraud detection', in \emph{Proceedings of the 28th European Modeling and Simulation Symposium}. Larnaca, pp.~249--255.
+
+\bibitem[Machine Learning Group -- ULB(2018)]{ulb2018}
+Machine Learning Group -- ULB (2018) \emph{Credit card fraud detection} [dataset]. Kaggle. Available at: \url{https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud} (Accessed: 4 November 2026).
+
+\bibitem[McKinney(2010)]{mckinney2010}
+McKinney, W. (2010) `Data structures for statistical computing in Python', in \emph{Proceedings of the 9th Python in Science Conference}. Austin, pp.~56--61.
+
+\bibitem[Pedregosa et~al.(2011)]{pedregosa2011}
+Pedregosa, F. \emph{et al.} (2011) `Scikit-learn: machine learning in Python', \emph{Journal of Machine Learning Research}, 12, pp.~2825--2830.
+
+\bibitem[Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush and Gulin]{prokhorenkova2018}
+Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A.V. and Gulin, A. (2018) `CatBoost: unbiased boosting with categorical features', in \emph{Advances in Neural Information Processing Systems 31}, pp.~6638--6648.
+
+\bibitem[Rousseeuw(1987)]{rousseeuw1987}
+Rousseeuw, P.J. (1987) `Silhouettes: a graphical aid to the interpretation and validation of cluster analysis', \emph{Journal of Computational and Applied Mathematics}, 20, pp.~53--65.
+
+\bibitem[Saito and Rehmsmeier(2015)]{saito2015}
+Saito, T. and Rehmsmeier, M. (2015) `The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets', \emph{PLoS ONE}, 10(3), e0118432.
+
+\bibitem[Shenoy(2020)]{shenoy2020}
+Shenoy, K. (2020) \emph{Credit card transactions fraud detection dataset} [dataset, generated with B. Harris's Sparkov data generator]. Kaggle. Available at: \url{https://www.kaggle.com/datasets/kartik2112/fraud-detection} (Accessed: 4 November 2026).
+
+\bibitem[Xente(2019)]{xente2019}
+Xente (2019) \emph{Xente Fraud Detection Challenge} [competition dataset]. Zindi. Available at: \url{https://zindi.africa/competitions/xente-fraud-detection-challenge} (Accessed: 4 November 2026).
+
+\bibitem[Zindi(2019)]{zindi2019}
+Zindi (2019) \emph{Meet the winners of the Xente Fraud Detection Challenge} [blog post]. Available at: \url{https://zindi.africa/learn/meet-the-winners-of-the-xente-fraud-detection-challenge} (Accessed: 5 November 2026).
+
+\end{thebibliography}
+
+% =================================================================== appendix
+\clearpage
+\appendix
+\section{Use of Generative AI}
+\emph{[Group to confirm before submission.]} With our tutor's permission, the group used Claude (Anthropic), a generative AI assistant, to help write and test the Python code, run the experiments, produce the charts and draft this report. Every result was produced by code that the group can run and inspect, the numbers in all tables are generated from the logged runs, and the group reviewed and takes responsibility for all content.
+
+\section{Results on the Synthetic Benchmark Datasets}
+\begin{table}[H]\centering\small
+\caption{Test results on the synthetic datasets ($\dagger$ = best F1).}\label{tab:synthetic}
+\input{tables/results_synthetic.tex}
+\end{table}
+
+\section{Reproducing the Results}
+The README in the code archive gives full instructions, including the IEEE-CIS and Xente final models. In short, from the \texttt{FraudLens-ML} folder:
+\begin{verbatim}
+conda env create -f environment.yml && conda activate fraudlens
+python -m pip install -r requirements.txt
+python training_model/run_benchmark.py        # 6 models x 7 datasets
+python training_model/expected_amount.py      # regression
+python evaluation/select_final_models.py      # final model per dataset
+python training_model/predict.py --dataset xente --input evaluation/sample_inputs/xente.csv
+\end{verbatim}
+
+\end{document}

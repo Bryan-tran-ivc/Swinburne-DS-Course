@@ -1,0 +1,21 @@
+{
+ "id": "huytran2509/rmit-sgs-bunbohue367-c1-rembert",
+ "title": "RMIT_SGS_bunbohue367_C1_rembert",
+ "code_file": "rmit-sgs-bunbohue367-c1-rembert.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "keywords": [],
+ "dataset_sources": [],
+ "kernel_sources": [],
+ "competition_sources": [
+  "rmit-hackathon-2026"
+ ],
+ "model_sources": [
+  "aisuko/rembert/Transformers/default/1"
+ ],
+ "machine_shape": "NvidiaTeslaT4"
+}

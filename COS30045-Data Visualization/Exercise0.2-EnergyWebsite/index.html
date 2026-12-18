@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Appliance Energy Consumption</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav">
+        <div class="nav__container">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/img/logo.png" alt="Energy Logo">
+                <span class="nav__logo-text">EnergyAU</span>
+            </a>
+
+            <button class="nav__toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav__links">
+                <li><a href="index.html" class="nav__link nav__link--active">Home</a></li>
+                <li><a href="televisions.html" class="nav__link">Televisions</a></li>
+                <li><a href="about.html" class="nav__link">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="hero">
+            <div class="hero__content">
+                <h1 class="hero__title">Understanding Appliance Energy Consumption in Australia</h1>
+                <p class="hero__subtitle">
+                    Explore how everyday household appliances impact your energy bills and the environment. 
+                    Use our interactive calculator to estimate your energy costs.
+                </p>
+                <a href="#calculator" class="hero__cta">⚡ Explore Calculator</a>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURE CARDS ==================== -->
+        <section class="section">
+            <h2 class="section__title">Why Track Energy Usage?</h2>
+            <div class="section__divider"></div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-card__icon">⏱️</div>
+                    <h3 class="feature-card__title">Daily Usage</h3>
+                    <p class="feature-card__text">
+                        Monitor how much energy your appliances consume each day. 
+                        Small changes in daily habits can lead to significant savings.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card__icon">💰</div>
+                    <h3 class="feature-card__title">Monthly Cost</h3>
+                    <p class="feature-card__text">
+                        Estimate your monthly electricity bill based on actual appliance usage. 
+                        The average Australian household spends over $1,500 per year on electricity.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card__icon">📊</div>
+                    <h3 class="feature-card__title">Annual Impact</h3>
+                    <p class="feature-card__text">
+                        Understand the long-term environmental and financial impact of your 
+                        energy consumption habits over a full year.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ENERGY CALCULATOR ==================== -->
+        <section class="section" id="calculator">
+            <h2 class="section__title">Energy Calculator</h2>
+            <div class="section__divider"></div>
+            <p class="section__subtitle">
+                Select an appliance, adjust the usage, and see real-time energy consumption and cost estimates.
+            </p>
+
+            <div class="calculator">
+                <div class="calculator__header">
+                    <h3>⚡ Interactive Appliance Energy Calculator</h3>
+                    <p>Calculate your appliance's energy consumption and estimated cost</p>
+                </div>
+
+                <div class="calculator__body">
+                    <!-- Inputs Column -->
+                    <div class="calculator__inputs">
+                        <div class="form-group">
+                            <label for="appliance-select">Appliance</label>
+                            <select id="appliance-select">
+                                <!-- Populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="watts-input">Power Usage (Watts)</label>
+                            <input type="number" id="watts-input" placeholder="e.g. 100" min="1" max="10000" step="1">
+                            <div class="error-msg" id="watts-error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hours-slider">Average Hours of Use Per Day</label>
+                            <div class="range-container">
+                                <input type="range" id="hours-slider" min="0.5" max="24" step="0.5" value="4">
+                                <span class="range-value" id="hours-value">4h</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price-input">Electricity Price (cents per kWh)</label>
+                            <input type="number" id="price-input" placeholder="e.g. 30" min="0.1" step="0.1" value="30">
+                            <div class="error-msg" id="price-error"></div>
+                        </div>
+
+                        <button class="btn-calculate" id="btn-calculate">
+                            Calculate Energy & Cost
+                        </button>
+                    </div>
+
+                    <!-- Results Column -->
+                    <div class="calculator__results">
+                        <!-- Placeholder (shown before calculation) -->
+                        <div class="results-placeholder" id="results-placeholder">
+                            <div class="results-placeholder__icon">⚡</div>
+                            <p><strong>Your results will appear here</strong></p>
+                            <p>Select an appliance and click "Calculate" to see your energy consumption breakdown.</p>
+                        </div>
+
+                        <!-- Active results (hidden until calculation) -->
+                        <div class="results-active" id="results-active">
+                            <!-- Energy stat cards -->
+                            <div class="stat-cards">
+                                <div class="stat-card">
+                                    <div class="stat-card__label">Daily</div>
+                                    <div class="stat-card__value" id="stat-daily">0</div>
+                                    <div class="stat-card__unit">kWh</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-card__label">Monthly</div>
+                                    <div class="stat-card__value" id="stat-monthly">0</div>
+                                    <div class="stat-card__unit">kWh</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-card__label">Yearly</div>
+                                    <div class="stat-card__value" id="stat-yearly">0</div>
+                                    <div class="stat-card__unit">kWh</div>
+                                </div>
+                            </div>
+
+                            <!-- Cost display -->
+                            <div class="cost-display">
+                                <div class="cost-item">
+                                    <div class="cost-item__label">Monthly Cost</div>
+                                    <div class="cost-item__value" id="cost-monthly">$0.00</div>
+                                </div>
+                                <div class="cost-item">
+                                    <div class="cost-item__label">Yearly Cost</div>
+                                    <div class="cost-item__value" id="cost-yearly">$0.00</div>
+                                </div>
+                            </div>
+
+                            <!-- Bar chart visualization -->
+                            <div class="chart-container">
+                                <h4>Consumption Comparison</h4>
+                                <div class="bar-chart">
+                                    <div class="bar">
+                                        <div class="bar__fill" id="bar-daily" style="height: 4px;"></div>
+                                        <span class="bar__label">Daily</span>
+                                    </div>
+                                    <div class="bar">
+                                        <div class="bar__fill" id="bar-monthly" style="height: 4px;"></div>
+                                        <span class="bar__label">Monthly</span>
+                                    </div>
+                                    <div class="bar">
+                                        <div class="bar__fill" id="bar-yearly" style="height: 4px;"></div>
+                                        <span class="bar__label">Yearly</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ACCORDION ==================== -->
+        <section class="section">
+            <h2 class="section__title">Frequently Asked Questions</h2>
+            <div class="section__divider"></div>
+
+            <div class="faq">
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span>What is appliance energy consumption?</span>
+                        <span class="faq__icon">▼</span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            Appliance energy consumption refers to the amount of electrical energy that a household 
+                            or commercial device uses over a period of time. It is typically measured in kilowatt-hours 
+                            (kWh). Each appliance has a power rating (measured in watts) that indicates how much 
+                            electricity it draws during operation. By tracking energy consumption, consumers can make 
+                            informed decisions about their usage habits and potential cost savings.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span>How is energy consumption calculated?</span>
+                        <span class="faq__icon">▼</span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            Energy consumption is calculated by multiplying the power rating of an appliance (in watts) 
+                            by the number of hours it is used, then dividing by 1,000 to convert to kilowatt-hours (kWh). 
+                            For example, a 100W appliance running for 10 hours uses 1 kWh of energy. To estimate the 
+                            cost, multiply the kWh by your electricity tariff rate (e.g., 30 cents per kWh in Australia).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span>What can I do to reduce my energy bills?</span>
+                        <span class="faq__icon">▼</span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            There are several effective strategies to reduce energy bills in Australia: switch to 
+                            energy-efficient appliances (look for high star ratings), turn off appliances at the wall 
+                            when not in use (standby power can account for up to 10% of your bill), use LED lighting 
+                            instead of incandescent or halogen bulbs, optimise your heating and cooling settings 
+                            (every degree of heating or cooling adds roughly 5–10% to energy use), and consider 
+                            installing solar panels to generate your own electricity.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span>How does Australia's energy consumption compare globally?</span>
+                        <span class="faq__icon">▼</span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            Australia has one of the highest per-capita electricity consumption rates in the world, 
+                            partly due to the widespread use of air conditioning, large home sizes, and historically 
+                            low energy prices. The average Australian household consumes approximately 18 kWh per day. 
+                            However, the country is rapidly increasing its renewable energy generation, with solar 
+                            energy being particularly popular due to the high levels of sunshine.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__question">
+                        <span>What is a star energy rating?</span>
+                        <span class="faq__icon">▼</span>
+                    </button>
+                    <div class="faq__answer">
+                        <div class="faq__answer-inner">
+                            The Energy Rating Label is a mandatory label on many household appliances sold in Australia 
+                            and New Zealand. It features a star rating (from 1 to 10 stars) — the more stars, the more 
+                            energy-efficient the appliance. The label also shows the estimated annual energy consumption 
+                            in kWh, allowing consumers to compare similar products and choose the most efficient option. 
+                            Products covered include refrigerators, washing machines, dryers, dishwashers, televisions, 
+                            air conditioners, and computer monitors.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p class="footer__text">&copy; 2026 Quang Huy Tran — COS30045 Data Visualisation</p>
+            <p class="footer__genai">GenAI tools (Antigravity/Gemini) were used to assist with code generation and design ideation for this project.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/calculator.js"></script>
+
+</body>
+</html>

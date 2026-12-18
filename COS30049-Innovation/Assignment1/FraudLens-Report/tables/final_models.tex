@@ -1,0 +1,14 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.6cm}rrrrrr@{}}
+\toprule
+Dataset & Final model & \shortstack[r]{Val.\\PR-AUC} & Accuracy & Precision & Recall & F1 & \shortstack[r]{Accuracy if\\nothing flagged} \\
+\midrule
+ULB & XGBoost & 0.777 & 0.9996 & 0.891 & 0.760 & 0.820 & 0.9987 \\
+IEEE-CIS & Boosted-tree blend with client features & 0.671 & 0.9720 & 0.624 & 0.469 & 0.536 & 0.9656 \\
+Xente & Tuned Random Forest & 0.459 & 0.9991 & 1.000 & 0.727 & 0.842 & 0.9966 \\
+\midrule
+PaySim & Random Forest & 1.000 & 1.0000 & 1.000 & 0.997 & 0.999 & 0.9925 \\
+Sparkov & XGBoost & 0.983 & 0.9994 & 0.944 & 0.910 & 0.927 & 0.9961 \\
+BankSim & XGBoost & 0.959 & 0.9977 & 0.918 & 0.861 & 0.889 & 0.9892 \\
+Bank Account Fraud & XGBoost & 0.187 & 0.9809 & 0.275 & 0.222 & 0.246 & 0.9860 \\
+\bottomrule
+\end{tabular}

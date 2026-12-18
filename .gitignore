@@ -1,0 +1,40 @@
+# OS / editor junk
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+
+# Dependencies, envs, build output
+node_modules/
+.venv/
+venv/
+dist/
+.env
+.env.*
+!.env.example
+
+# KNIME workspace state + temp engine
+.metadata/
+_knime_engine_tmp/
+
+# Large binaries: archives, videos, model weights, raw datasets
+*.zip
+*.tgz
+*.tar.gz
+*.mp4
+*.mov
+*.joblib
+*.pb
+*.bin
+*.npy
+*.dylib
+**/preprocessed_df/
+**/checkpoint/
+
+# Separate git repos already on GitHub
+COS30045-Data Visualization/COS30045-QuangHuy-106212636-*/
+COS30045-Data Visualization/COS30045-MienTayDuo-Project-Design-Book-and-Website/
+COS30049-Innovation/Assignment2/cos30049-1-sept2026-assignment-1-group-1/
+
+# Logs / backups
+*.log
+*.old

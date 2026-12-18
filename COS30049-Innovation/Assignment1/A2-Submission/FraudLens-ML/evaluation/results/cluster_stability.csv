@@ -1,0 +1,8 @@
+dataset,k,seed_a,seed_b,adjusted_rand_index,rows_compared
+ULB,3,42,7,0.8673,100000
+IEEE-CIS,3,42,7,0.9923,100000
+Xente,3,42,7,0.9998,57397
+PaySim,5,42,7,0.9968,100000
+Sparkov,10,42,7,0.5703,100000
+BankSim,6,42,7,0.5100,100000
+Bank Account Fraud,10,42,7,0.6234,100000

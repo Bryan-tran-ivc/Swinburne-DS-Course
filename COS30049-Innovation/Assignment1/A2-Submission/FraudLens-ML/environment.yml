@@ -1,0 +1,15 @@
+# Conda environment for FraudLens-ML (tested on macOS, Apple silicon).
+#   conda env create -f environment.yml
+#   conda activate fraudlens
+#   python -m pip install -r requirements.txt   # re-check that every package is inside the environment
+name: fraudlens
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - pip
+  - llvm-openmp      # OpenMP runtime for multi-core training
+  - lightgbm=4.7.0   # from conda-forge, so it links to the environment's own OpenMP runtime
+  - xgboost=3.4.1    # same reason
+  - pip:
+      - -r requirements.txt   # every other package, at the exact versions used for the results

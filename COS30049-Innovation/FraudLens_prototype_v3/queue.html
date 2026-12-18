@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue · FraudLens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><path d="M24 4L8 10V22C8 32 15 40 24 44Z" fill="currentColor"/><path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="6.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M28.8 26.8L33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="logo-dark" viewBox="0 0 48 48"><path d="M24 4L8 10V22C8 32 15 40 24 44Z" fill="currentColor"/><path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="6.5" fill="#16191d" stroke="currentColor" stroke-width="3.5"/><path d="M28.8 26.8L33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M43 0.5L44.4 3.6L47.5 5L44.4 6.4L43 9.5L41.6 6.4L38.5 5L41.6 3.6Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top"><div class="top__in">
+  <a class="brand" href="index.html"><svg width="32" height="32"><use href="#logo"/></svg><span>Fraud<b>Lens</b></span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="check.html">Check a payment</a>
+    <a href="queue.html" aria-current="page">Review queue</a>
+    <a href="#">Live monitor</a>
+    <a href="#">Models</a>
+  </nav>
+  <div class="top__right">
+    <a class="help-btn" href="index.html#how"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" stroke-linecap="round"/></svg><span>How it works</span></a>
+    <a class="btn btn-primary btn-sm" href="check.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg><span>Check a payment</span></a>
+    <div class="avatar" title="Alex Rivera · Analyst">AR</div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Review queue</h1>
+      <p>Payments that reached the review line. Pick one from the list, read why it was flagged, then choose what happens to it.</p>
+    </div>
+    <button class="btn btn-line btn-sm" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Download this list</button>
+  </div>
+
+  <div class="tip" role="note">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>
+    <p>The list is sorted with the <b>highest risk at the top</b>. Click a row to see the details on the right. Your choice is saved straight away.</p>
+    <button type="button">Got it</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Needs your review<span class="count">3</span></button>
+      <button role="tab" aria-selected="false">Done today<span class="count" style="color:var(--muted)">34</span></button>
+      <button role="tab" aria-selected="false">Everything</button>
+    </div>
+    <label class="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4" stroke-linecap="round"/></svg><input placeholder="Search by result number or note"></label>
+  </div>
+
+  <div class="grid split">
+    <section class="card">
+      <div class="card__head"><div><h2>Waiting for a decision</h2><p class="sub">3 payments · highest risk first</p></div>
+        <div class="input" style="height:38px;width:auto"><select aria-label="Payment type"><option>All payment types</option><option>Mobile wallet</option><option>Credit card · Europe</option><option>Online checkout</option></select></div></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Risk</th><th>Payment</th><th class="r">Amount</th><th>Why it was flagged</th></tr></thead>
+        <tbody>
+          <tr class="row is-open"><td><span class="chip chip-high">High</span></td><td><div class="main">Result 9</div><div class="small">Mobile wallet · 3:14 am</div></td><td class="r"><div class="main num">UGX 4,850,000</div><div class="small num">≈ $1,320</div></td><td>Much larger than usual, sent in the middle of the night</td></tr>
+          <tr class="row"><td><span class="chip chip-high">High</span></td><td><div class="main">Result 7</div><div class="small">Online checkout · 2:40 am</div></td><td class="r"><div class="main num">$1,920.00</div></td><td>Shipping country differs from the card’s country</td></tr>
+          <tr class="row"><td><span class="chip chip-med">Medium</span></td><td><div class="main">Result 8</div><div class="small">Credit card · Europe · yesterday</div></td><td class="r"><div class="main num">€640.00</div></td><td>Several small payments within a few minutes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-foot" style="margin-top:24px"><span>Showing 3 of 3</span><span>That’s everything waiting. Nice work.</span></div>
+    </section>
+
+    <aside class="card">
+      <div class="card__head">
+        <div><h2 style="font-size:22px">Result 9</h2><p class="sub">Mobile wallet · today 3:14 am · checked by the Tuned Random Forest model</p></div>
+        <span class="chip chip-high">High risk</span>
+      </div>
+
+      <div class="dl" style="padding:16px;background:var(--soft);border-radius:10px">
+        <div><span>Amount</span><b class="num">UGX 4,850,000</b></div>
+        <div><span>Risk score</span><b class="num">91% <span style="color:var(--muted);font-weight:400">· review line 58%</span></b></div>
+        <div><span>What it was for</span><b>Transfer to another person</b></div>
+        <div><span>Provider</span><b>Provider 3</b></div>
+      </div>
+
+      <h3 style="font-size:16px;margin:20px 0 8px">Why it was flagged</h3>
+      <div class="reasons">
+        <div class="reason"><span class="n">1</span><p><span class="up">Unusually large.</span> About 15 times what this account normally sends.</p></div>
+        <div class="reason"><span class="n">2</span><p><span class="up">Odd time.</span> Sent at 3:14 am, outside the customer’s normal hours.</p></div>
+      </div>
+
+      <h3 style="font-size:16px;margin:22px 0 8px">What do you want to do?</h3>
+      <div class="decide">
+        <button class="option is-fraud" type="button"><span class="oi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12" stroke-linecap="round"/></svg></span><span><b>Confirm fraud</b><span>You are sure this payment is fraud.</span></span></button>
+        <button class="option is-fine" type="button"><span class="oi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Clear — it’s fine</b><span>You checked and the payment is genuine.</span></span></button>
+        <button class="option is-ask" type="button"><span class="oi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Escalate</b><span>Not sure. Pass it to a senior colleague.</span></span></button>
+      </div>
+      <div class="small-label"><label for="note">Note</label><span>Optional · 0 / 500</span></div>
+      <textarea id="note" placeholder="For example: called the customer, they did not make this transfer."></textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="button" style="flex:1">Save decision</button>
+        <a class="btn btn-line" href="result.html">Open full result</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot"><div class="foot__in">
+  <p>A flag means “someone should look at this”. It never means “this is fraud”. The decision stays with the person reviewing the payment.</p>
+  <p>FraudLens · Demonstration environment, no real customer data.</p>
+</div></footer>
+<button class="lens-fab" type="button"><svg width="26" height="26"><use href="#logo-dark"/></svg><span>Ask Lens</span></button>
+</body>
+</html>

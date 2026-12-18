@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <config key="rules">
+            <entry key="array-size" type="xint" value="5"/>
+            <entry key="0" type="xstring" value="// Southern-hemisphere seasons from the month name"/>
+            <entry key="1" type="xstring" value="$Month$ IN (&quot;December&quot;, &quot;January&quot;, &quot;February&quot;) =&gt; &quot;Summer&quot;"/>
+            <entry key="2" type="xstring" value="$Month$ IN (&quot;March&quot;, &quot;April&quot;, &quot;May&quot;) =&gt; &quot;Autumn&quot;"/>
+            <entry key="3" type="xstring" value="$Month$ IN (&quot;June&quot;, &quot;July&quot;, &quot;August&quot;) =&gt; &quot;Winter&quot;"/>
+            <entry key="4" type="xstring" value="TRUE =&gt; &quot;Spring&quot;"/>
+        </config>
+        <entry key="new-column-name" type="xstring" value="season"/>
+        <entry key="replace-column-name" type="xstring" value=""/>
+        <entry key="append-column" type="xboolean" value="true"/>
+        <entry key="disallowLongOutputForCompatibility" type="xboolean" value="false"/>
+    </config>
+    <config key="variables"/>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.base.node.rules.engine.RuleEngineNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Rule Engine"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Java Snippet Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.jsnippets"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.12.0.v202606171353"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Javasnippet"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.javasnippet.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.12.0.v202606171353"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Rule Engine"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.data.DataTableSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            <entry key="port_object_summary" type="xstring" value="Rows: 86140, Cols: 14"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" value="2c5cc4fe-8529-488c-bd6d-33ab25ea2b84"/>
+    </config>
+</config>

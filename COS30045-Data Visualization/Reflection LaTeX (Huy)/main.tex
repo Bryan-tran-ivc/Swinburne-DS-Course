@@ -1,0 +1,445 @@
+% COS30045 Project Reflection (individual) -- Tran Quang Huy
+% Build on Overleaf with pdfLaTeX. Layout follows my COS10022 Assignment 2 report.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2cm,right=2cm,headheight=14pt]{geometry}
+\usepackage{graphicx,subcaption,booktabs,tabularx,array,xcolor,float,tikz}
+\usepackage{fancyhdr}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{linkteal}{HTML}{2A7A9B}
+\usepackage{xurl} % long links wrap at any character instead of running off the page
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=linkteal,citecolor=navy]{hyperref}
+\urlstyle{same}
+\graphicspath{{figures/}}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=colon}
+\captionsetup[sub]{font=small,labelfont={color=navy}}
+\captionsetup[table]{position=top}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{COS30045 \textbar{} Project Reflection}
+\fancyhead[R]{Tran Quang Huy \textbar{} 106212636}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Annotated screenshots: a numbered marker at (x, y), given as fractions of the image's width and height
+% measured from its bottom-left corner. The caption explains each number.
+\definecolor{note}{HTML}{1F3A5F}
+\tikzset{mk/.style={circle,fill=white,fill opacity=0.92,text opacity=1,text=note,font=\sffamily\scriptsize,
+  inner sep=0pt,minimum size=3.6mm,draw=note,line width=0.45pt}}
+\newenvironment{annotated}[2][\linewidth]
+  {\begin{tikzpicture}\node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=#1]{#2}};
+   \begin{scope}[x={(img.south east)},y={(img.north west)}]}
+  {\end{scope}\end{tikzpicture}}
+\newcommand{\mk}[3]{\node[mk] at (#1,#2) {#3};}
+
+% figures stay exactly where they are in the text: after the paragraph that introduces them, never inside one
+\usepackage{float}
+\begin{document}
+
+% ---------------------------------------------------------------- Title page
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+\includegraphics[width=4.2cm]{swinburne-logo.png}\par
+\vspace{1.6cm}
+{\large COS30045 Data Visualisation}\par\vspace{0.4cm}
+\vspace{2.2cm}
+{\LARGE\bfseries Project Reflection (individual)}\par\vspace{0.5cm}
+{\Large Reflection on my design, data and programming work}\par\vspace{0.4cm}
+{\large Pedestrian road injuries and hospital bed days in Australia}\par
+\vspace{2.2cm}
+{\large\bfseries Submission Details}\par\vspace{0.4cm}
+\begin{tabular}{@{}p{3.6cm}p{8.6cm}@{}}
+\toprule
+\textbf{Student name} & Tran Quang Huy \\
+\textbf{Student ID} & 106212636 \\
+\textbf{Team} & MienTayDuo (with Chung Hien Thong) \\
+\textbf{Tutor} & Dr.\ Chiem Tri Quang \\
+\textbf{Unit} & COS30045 Data Visualisation \\
+\textbf{Due date} & Friday, 4 December 2026 \\
+\textbf{Website} & \url{https://mercury.swin.edu.au/cos30045/s106212636/MienTayDuo/} \\
+\textbf{Word count} & 2,467 (Introduction to Conclusions; excluding figures, captions, references and the appendix) \\
+\bottomrule
+\end{tabular}\par
+\vfill
+Swinburne University of Technology\par\vspace{0.2cm}
+Ho Chi Minh City campus\par
+\vspace*{1.5cm}
+\end{titlepage}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------------- Introduction
+\section*{Introduction}
+
+Chung Hien Thong and I built ``Few cases, long stays'', an eight-page D3 website about pedestrian road injuries in
+Australia. Pedestrians are a small share of road-injury admissions, but they take up a large share of hospital beds,
+because each one stays in hospital almost twice as long. Thong and I built the KNIME workflow that turns the BITRE and
+ABS files into the seven CSV files the website loads. I built parts 6--8 and refined the other parts. On the website I
+designed and coded chart E (Winter), chart F (Young pedestrians), the beds-freed calculator, and the Winter, Young,
+What can be done and About pages. Outside the code, Thong and I had regular meetings on Teams to choose the insights and
+stories, and we made the weekly stand-up slides and wrote the Design Book together. I presented Stand-up~2 and led the
+Week~12 revisions after the tutor's Stand-up~3 feedback. My commits are listed in Appendix~\ref{app:evidence}.
+
+In October I critiqued the government's dashboard for the same BITRE data. Some faults I pointed out there came back in
+my own work, so I use that critique to show how my thinking changed once I had to build instead of judge.
+
+% ---------------------------------------------------------------- 1 Visualisation design
+\section{Visualisation design}
+
+\subsection*{Choosing charts for the Winter story}
+
+The Winter story asks one question: do pedestrian admissions go up in winter when other road injuries do not? In
+Brehmer and Munzner's (2013) terms, the reader has to identify a pattern and compare two series. Twelve monthly points
+were too noisy to show the pattern, so I grouped the months into southern-hemisphere seasons.
+
+The harder part was comparing pedestrians with all road injuries. Pedestrians are only about 6\% of admissions, so on
+one count axis their line would sit flat at the bottom. A second y-axis would let me make any pattern look as big as I
+liked, which felt dishonest. So I used a seasonal index, where 100 is each series' own average season
+(Figure~\ref{fig:winter}a). Both lines then share one scale, and the claim is shown by position, the channel Munzner
+(2014) ranks highest for comparison: winter is 112.2 for pedestrians and 95.3 for all road injuries. The cost is that an
+index hides the real counts and does not start at zero. I accepted that because the question is about the shape of the
+year, not its size, and I marked the average with a dashed line.
+
+An average can hide one unusual year, so I added a second view, a year-by-season heatmap of the pedestrian share
+(Figure~\ref{fig:winter}b). It lets readers check the average for themselves: the winter share was higher than summer
+in all 11 years. I kept the heatmap as the checking view, not the main one, because colour lightness is a weaker
+channel than position, and I wrote the value in every cell.
+
+Figure~\ref{fig:alt} shows the versions I moved away from. Bars made the shape of the year harder to follow, and a
+dumbbell only compared winter with summer.
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}
+\begin{annotated}{site-chart-e-cycle.png}
+  \mk{0.655}{0.40}{1}\mk{0.21}{0.315}{2}\mk{0.016}{0.505}{3}\mk{0.28}{0.67}{4}
+\end{annotated}\caption{Average seasons view}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}
+\begin{annotated}{site-chart-e-heatmap.png}
+  \mk{0.455}{0.435}{5}\mk{0.66}{0.31}{6}\draw[->,note,line width=0.45pt](0.645,0.31)--(0.49,0.31);\mk{0.51}{0.665}{7}\mk{0.64}{0.405}{8}
+\end{annotated}\caption{Year-by-year heatmap}\end{subfigure}
+\caption{Chart E, the Winter story. (1) Winter is the only season emphasised; the other seasons are faded.
+(2) The dashed line at 100 replaces a zero baseline, which an index does not have. (3) The reading box states the
+insight as a sentence, after the tutor's first comment that our insights were not stated clearly. (4) The toggle moves
+from the summary to the check. (5) Winter column. (6) Mid-blue cells, where the labels once fell to 3.4:1 contrast.
+(7) Year slider and Play. (8) The selected year is outlined so it is not shown by colour alone.}\label{fig:winter}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{annotated}[0.92\linewidth]{fig07-seasons}
+  \mk{0.34}{0.81}{1}\mk{0.96}{0.83}{2}
+\end{annotated}
+\caption{Exploratory versions of chart E in the Design Book, the alternatives I moved away from. (1) The seasonal index
+as paired bars: exact values, but the shape of the year is harder to follow. (2) Winter against summer as a dumbbell:
+clear for two seasons, silent about autumn and spring.}\label{fig:alt}
+\end{figure}
+
+\subsection*{From squares to pictograms: acting on the tutor's feedback}
+
+For the Young pedestrians story (chart F) and the 62 beds on Home, I first used waffle charts made of squares
+(Figures~\ref{fig:beforeafter}a and~\ref{fig:beds}a). I picked squares because they are precise: one square is one
+percent, and readers can count them. At Stand-up~3 the tutor told us to use a bed symbol instead so readers would
+understand straight away. When I went through the site page by page after the stand-up, I could see why. A blue
+square and an orange square look the same, and readers had to check the legend to learn that one meant twenty people
+and the other meant a bed.
+
+I redrew both as pictograms, people for admissions and beds for bed days (Figures~\ref{fig:beforeafter}b
+and~\ref{fig:beds}b). Haroz et al.\ (2015) found that pictographs can help memory
+and engagement without hurting accuracy when each icon is one unit. This changed my own earlier opinion. In the
+critique I wrote that the dashboard's sex pictograms ``use space without improving numerical comparison''. I now think
+it depends on whether the icon is the thing being counted or just decoration next to a number, and here each bed is
+one bed. I also changed chart F's layout. With eight separate waffles, readers had to jump between grids to compare
+ages, so I put each age group in a row of 100 people on one shared baseline, with a dashed line at the all-ages value
+(5.9\%). The 17.4\% for children aged 0--7 now shows as a row three times longer.
+
+Pictograms have costs too. They take more space, so chart F's rows are tight on a phone, and an icon cannot be split,
+so I rounded to whole people and beds and kept the exact numbers in the labels.
+
+\begin{figure}[H]\centering
+\begin{subfigure}[b]{0.43\linewidth}
+\begin{annotated}{old-fig-18.png}
+  \mk{0.11}{0.45}{1}\mk{0.76}{0.61}{2}\mk{0.91}{0.49}{3}
+\end{annotated}\caption{Before (Stand-up 3)}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.55\linewidth}
+\begin{annotated}{site-chart-f-people.png}
+  \mk{0.32}{0.515}{4}\mk{0.205}{0.233}{5}\mk{0.035}{0.68}{6}\mk{0.018}{0.575}{7}
+\end{annotated}\caption{After (Week 12)}\end{subfigure}
+\caption{Chart F before and after. (1) Eight separate waffles: comparing ages means jumping between grids. (2) The meaning
+of a square is only in the legend. (3) All ages is a separate grid. (4) Each age group is a row of 100 people on one
+baseline; ages 0--7 are emphasised. (5) The all-ages value is a dashed line every row can be compared with. (6) The
+reader's own age group, chosen on Home, is emphasised too. (7) The insight in plain words: about 17 in 100.}
+\label{fig:beforeafter}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\begin{subfigure}[b]{0.49\linewidth}
+\begin{annotated}{old-fig-12.png}
+  \mk{0.105}{0.594}{1}\mk{0.43}{0.594}{2}\mk{0.515}{0.31}{3}
+\end{annotated}\caption{Before}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\linewidth}
+\begin{annotated}{site-home-ward.png}
+  \mk{0.345}{0.58}{4}\mk{0.96}{0.57}{5}\mk{0.64}{0.44}{6}\mk{0.645}{0.225}{7}
+\end{annotated}\caption{After}\end{subfigure}
+\caption{The 62 beds on Home and in the calculator. (1)--(3) Squares for people, beds and the calculator's ward look
+alike. (4) Each figure is 20 pedestrian admissions. (5) Each bed is one bed filled every day of 2021. (6) Days in hospital
+stay as squares, because a day has no natural icon and a bar of days compares lengths. (7) The legend now repeats what
+the mark already shows.}\label{fig:beds}
+\end{figure}
+
+\subsection*{Emphasis, colour and accessibility}
+
+The tutor also asked us to emphasise the data readers should look at, drawing focus to the important part of the story (Week~7). I used pre-attentive processing (Ware 2013). In each of my charts only the data the
+story is about (winter, ages 0--7, the reader's own age group) is in full colour, and the rest is faded grey or light
+blue, so the eye goes there first. Colour also means the same thing across the whole site: orange is always bed days
+and blue is always cases, so once readers learn this on Home they can read every later chart. Position matters as
+well. I moved chart D's note ``2.1$\times$ as long as a car'' to just under the truck-or-bus row, because by the
+Gestalt law of proximity, one of Zuk et al.'s (2006) heuristics, readers link a label to the nearest mark.
+
+Testing surprised me. Axe-core reported zero violations on all eight pages, and I almost took that as proof. But
+axe-core cannot measure text inside SVG charts, so it only listed those labels for manual checking. When I measured
+them in the browser, the white labels on mid-blue heatmap cells were only 3.4:1, below the 4.5:1 that WCAG~2.1 asks for
+(W3C 2018). In my critique I could only say the dashboard's colours were ``possible barriers'' because I had not
+measured them. This time I measured, and I found a failure the tool had missed.
+
+\subsection*{Interaction and the reader}
+
+I tried to make each interaction answer a question that a practitioner or a member of the public would ask. The
+before-and-after slider at the end of each story (Figure~\ref{fig:slider}) answers ``what would the street look like
+if we acted?''. The calculator (Figure~\ref{fig:calc}) answers ``what if
+pedestrian bed days fell by 30\%?'', the national target for serious injuries, in a unit both groups understand:
+about 19 fewer beds a day. The heatmap's slider follows Shneiderman's (1996) mantra from Week~10: overview first,
+details on demand.
+
+Not every interaction was worth it. Play animates eleven years that the grid already shows at once, and one tester
+said there were too many buttons. The slider also failed at first. It started at 50\%, and because the two photos show
+different streets, the walker in Story~1 disappeared behind the divider. Each comparison now starts where both people
+can be seen (62\%, 66\%, 84\% and 55\%).
+
+\subsection*{What three readers showed me}
+
+In the last week three friends outside the unit answered eight questions using the live site. I thought the tick box that removes the bed days of patients who died was obvious, because it sat next
+to a legend I had designed. One friend gave up, another took more than three minutes, and Thong, who did the same
+questionnaire, was not sure. If readers have to look for a check, they will not use it, so the line without deaths is
+now always drawn. Two friends did not know where to start, so Home now shows the reading order, and one found the
+text tiring, which pushed us to one plain typeface and smaller titles. The mean SUS score was 69.2, just above the
+average of 68, but only one friend could state our main message in a sentence, so the headline needs repeating at the
+end as well as the start.
+
+\begin{figure}[H]\centering
+\begin{subfigure}[b]{0.52\linewidth}
+\begin{annotated}{site-slider-story1.jpg}
+  \mk{0.655}{0.665}{1}\mk{0.10}{0.914}{2}\mk{0.495}{0.111}{3}\mk{0.495}{0.025}{4}
+\end{annotated}\caption{Before/after slider (Story 1)}\label{fig:slider}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.46\linewidth}
+\begin{annotated}{site-calculator.png}
+  \mk{0.345}{0.70}{5}\mk{0.57}{0.555}{6}\mk{0.525}{0.155}{7}\mk{0.57}{0.045}{8}
+\end{annotated}\caption{Beds-freed calculator}\label{fig:calc}\end{subfigure}
+\caption{Two interactions I built. (1) The divider is dragged, or moved with the arrow keys. (2) Labels say which side is
+which. (3) The text says the photos are stock photos of two different streets, not necessarily in Australia. (4) Every photo is credited and linked. (5) Group and
+reduction. (6) The result as a sentence. (7) Freed beds are drawn as grey beds. (8) A caveat that the arithmetic is
+not a prediction.}
+\end{figure}
+
+% ---------------------------------------------------------------- 2 Data processing and programming
+\section{Data processing and programming}
+
+\subsection*{Building the KNIME workflow}
+
+Thong and I built the KNIME workflow together: 114 nodes in eight parts (Figures~\ref{fig:knime}
+and~\ref{fig:knime2}). Thong built parts 1--5, which clean the BITRE workbook, calculate the shares, check for
+duplicates and check the July 2015 change, and I refined them. I built parts 6--8, which prepare the data for the
+stories: seasons, vehicles, and ages with ABS population.
+
+The first problem was seasons, because the southern summer crosses the new year. I kept each season inside one
+calendar year, so every year has four complete seasons and the heatmap has no half-empty row. The cost is that summer
+is not one continuous period.
+
+The second problem was joining two datasets. ABS Table~59 gives population by single year of age, but BITRE uses
+seven age groups (0--7, 8--16, 17--25 and so on), which are not the usual five-year bands. I used seven Expression
+nodes to add the single years into BITRE's groups and an eighth to check that they add up to the June 2021 total of
+25,685,412. If an age at a boundary is counted twice or left out, only this total shows it.
+
+The most important lesson came from part 5. In my critique I had quoted the dictionary's note that coding changed in
+2015--16 as just one sentence among many. In part 5's monthly plot it turned into a jump from about 12,000 to about
+18,000 bed days in July 2015 while admissions stayed flat (Figure~\ref{fig:july}). It was a change in how stays were
+recorded, but it looked exactly like a change in injuries. So I started the vehicle analysis in part 7 from 2016, and
+built the seasonal averages in part 6 on admissions, which the change does not affect.
+
+Checking the pipeline was part of my job. At first the site loaded CSV files from an early extraction script. The
+numbers looked right, but I could not show how each one was made, so we switched the site to the KNIME outputs and
+compared every number on all eight pages, and none changed. Because Thong and I built every node ourselves, we can
+explain each rule in the workflow, and checks like the population total showed me that each part did what we meant.
+
+\begin{figure}[H]\centering
+\begin{annotated}{fig02-knime-screenshot.png}
+  \mk{0.105}{0.87}{1}\mk{0.225}{0.69}{2}\mk{0.49}{0.36}{3}\mk{0.83}{0.15}{4}
+\end{annotated}
+\caption{The executed workflow in KNIME 5.12 (screen capture), parts 1--6 in view; every node shows a green status
+light. (1) Keep traffic injuries: 86,140 rows. (2) Duplicate check: 86,140 keys for 86,140 rows. (3) Monthly bed days
+around July 2015. (4) Part 6, seasons.}\label{fig:knime}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{annotated}{knime-parts-6-8.png}
+  \mk{0.011}{0.94}{5}\mk{0.12}{0.875}{6}\mk{0.011}{0.682}{7}\mk{0.485}{0.69}{8}\mk{0.45}{0.37}{9}\mk{0.505}{0.435}{10}
+\end{annotated}
+\caption{The story parts 6--8 in KNIME 5.12 (screen capture). (5) Month to season (southern hemisphere). (6) Keep
+2011--2019, before COVID-19 changed travel. (7) Pedestrians from 2016, after the bed-day change. (8) Drop vehicle groups
+with fewer than 20 cases. (9) Join ABS population to BITRE age groups. (10) Check total 25,685,412.}\label{fig:knime2}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{annotated}[0.85\linewidth]{fig01-monthly-2014-2016}
+  \mk{0.235}{0.62}{1}\mk{0.735}{0.78}{2}
+\end{annotated}
+\caption{Monthly bed days and admissions, 2014--2016, from KNIME part 5. (1) Bed days jump by about half in July 2015.
+(2) Admissions do not, so the jump is a change in counting, not in injuries.}\label{fig:july}
+\end{figure}
+
+\subsection*{Programming the charts in D3}
+
+My hardest coding problem was one I had criticised in October: the dashboard ``shrank the whole canvas'' in a narrow
+window. Our first version did the same thing and scaled each chart to fit its container. When we tested at 375, 768
+and 1,280 pixels, the text on a phone shrank to about a quarter of its size, and making the text bigger only made the
+labels collide sooner, because text inside an SVG scales with the drawing.
+
+What worked was redrawing each chart at its container's real width. A ResizeObserver redraws a chart whenever its own
+container changes size, not only when the window does. Below a breakpoint the layout changes as well as the size: the
+calculator's ward goes from 14 beds per row to 8, so each bed is still big enough to recognise. Our test script
+checked that no chart text was under 12 pixels on any page.
+
+The heatmap contrast failure also taught me to code the actual requirement. Instead of using a fixed lightness
+threshold, each label now picks white or black, whichever has the higher WCAG contrast with its cell.
+
+% ---------------------------------------------------------------- 3 Working as a team
+\section{Working as a team}
+
+Thong and I met often outside the stand-ups to choose the insights. After Stand-up~1, when the tutor said our story
+had no solutions and the insights were unclear, we tested each possible story against the data. We dropped a
+speed-limit response because no chart supported it, and settled on a big picture and four stories, each ending with a
+response. After Stand-up~2 we worked the way the tutor suggested, each on our own branch,
+merging into dev and then main. I merged pull requests 14--16, and the shared stylesheet was where our work overlapped
+most.
+
+% ---------------------------------------------------------------- 4 Use of generative AI
+\section{Use of generative AI}
+
+I used Codex and Claude to check figures against the raw data and to draft code for my tasks on the Miro board.
+In Week~12, I used Claude Code to turn my revisions into code. AI was fast, but I could not fully trust it. Its first
+versions were too complicated for readers to follow our insights and stories, so I simplified them. The decisions were
+mine, and I tested every change. Claude Code also helped me score the usability questionnaires from my peers, suggest
+improvements to our website and add comments on my KNIME workflow nodes.
+
+% ---------------------------------------------------------------- Conclusions
+\section*{Conclusions and learning}
+
+This unit changed how I see data. I used to think of it as numbers to display, and now I see it as evidence that
+should lead a particular reader to a response.
+
+\subsection*{What I learned}
+
+Finding an insight is much harder than drawing a chart. Most of my time went into reading the data and its
+dictionary, where the July 2015 break would otherwise have looked like a real trend. The tutor's first comment, that
+our insights were unclear, was right, and it took many meetings with Thong before each story said one thing the data
+could support. It was also the most rewarding part, because a finding like 5.9\% of admissions but 11.4\% of bed days
+is something readers remember.
+
+Choosing the right chart decides what readers see first. The seasonal index showed the shape of the year that the raw
+counts hid, the rows of people let readers compare ages on one baseline, and a bed drawn as a bed was understood before
+anyone read the legend. Each time, the right chart showed what readers needed to see, and the wrong one hid it, even
+with correct numbers.
+
+Accessibility was the lesson I least expected. When I built websites before, I hardly thought about people who use a
+keyboard, a screen reader or larger text. Our site is for the public, so those readers are part of our audience, and a
+story about road safety should reach as many people as possible. I now measure contrast instead of judging it by eye,
+give every chart a data table and keyboard access, and test with people as well as tools. Zero axe-core violations
+still hid a real contrast failure, and our readers missed a control that no tool flagged. In Munzner's (2014) nested
+model (Week~9) the reader is the last level to check, and I checked it too late.
+
+\subsection*{What I would do differently}
+
+I would build a rough version of every chart before Stand-up~2 so the tutor could react to it, and I would test with
+readers, including a road-safety practitioner, as soon as one story worked instead of in the last week. I would also
+choose the colour scale and the label contrast together before drawing, and agree on the folder structure and shared
+styles with Thong before either of us started building pages.
+
+% ---------------------------------------------------------------- References (Harvard)
+\section*{References}
+{\small\setlength{\parskip}{3pt}\raggedright
+\hangindent=1.5em Brehmer, M \& Munzner, T 2013, `A multi-level typology of abstract visualization tasks', \emph{IEEE
+Transactions on Visualization and Computer Graphics}, vol.~19, no.~12, pp.~2376--2385,
+\url{https://doi.org/10.1109/TVCG.2013.124}.
+
+\hangindent=1.5em Haroz, S, Kosara, R \& Franconeri, SL 2015, `ISOTYPE visualization: working memory, performance, and
+engagement with pictographs', in \emph{Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing
+Systems}, ACM, Seoul, pp.~1191--1200, \url{https://doi.org/10.1145/2702123.2702275}.
+
+\hangindent=1.5em Munzner, T 2014, \emph{Visualization analysis and design}, CRC Press, Boca Raton, FL,
+\url{https://doi.org/10.1201/b17511}.
+
+\hangindent=1.5em Shneiderman, B 1996, `The eyes have it: a task by data type taxonomy for information visualizations',
+in \emph{Proceedings 1996 IEEE Symposium on Visual Languages}, IEEE, Boulder, CO, pp.~336--343,
+\url{https://doi.org/10.1109/VL.1996.545307}.
+
+\hangindent=1.5em W3C 2018, \emph{Web content accessibility guidelines (WCAG) 2.1}, World Wide Web Consortium,
+\url{https://www.w3.org/TR/WCAG21/}.
+
+\hangindent=1.5em Ware, C 2013, \emph{Information visualization: perception for design}, 3rd edn, Morgan Kaufmann,
+Waltham, MA.
+
+\hangindent=1.5em Zuk, T, Schlesier, L, Neumann, P, Hancock, MS \& Carpendale, S 2006, `Heuristics for information
+visualization evaluation', in \emph{Proceedings of the 2006 AVI Workshop on Beyond Time and Errors: Novel Evaluation
+Methods for Information Visualization}, ACM, Venice, pp.~1--6, \url{https://doi.org/10.1145/1168149.1168162}.\par}
+
+% ---------------------------------------------------------------- Appendix
+\appendix
+\section{Evidence of my contributions}\label{app:evidence}
+Commits under my name in the team repository
+(\url{https://github.com/Bryan-tran-ivc/COS30045-MienTayDuo-Project-Design-Book-and-Website}): 27 of the 50 commits on
+the main branch, or 24 of 43 without merge commits (Table~\ref{tab:evidence}, Figures~\ref{fig:ghcommits}
+and~\ref{fig:ghcontrib}).
+
+\begin{table}[H]\centering\small
+\caption{My work in the repository, from the commit history.}\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}X@{}}
+\toprule
+\textbf{Date} & \textbf{Work} \\
+\midrule
+11 Nov & Created the repository (initial commit). \\
+26 Nov & Four-page prototype, 11 commits: page and accessibility styles (312 lines) and D3 for local charts; data for the
+seasonal and age charts; the charts with keyboard-accessible controls (141 lines); the Winter and Young pedestrians
+stories; the solutions and navigation pages; a page on data methods and limitations. \\
+26--27 Nov & Pull request 15, ``Huy's four-page prototype'', and pull request 16, ``Add winter, young, what-can-be-done and
+about pages to the site'' (526 lines): both opened and merged by me. Merged Thong's pull request 14 (his tasks and the
+shared design). \\
+29--30 Nov & Repository tidy, 5 commits: moved styles, scripts, fonts and D3 into an assets folder (31 files); grouped the
+chart scripts; moved the spec, page template and prototype out of the site's main folder; updated the README and spec. \\
+1--2 Dec & Week~12 revisions, 5 commits: bed and people pictograms, colour emphasis, and a ``What can be done'' section with
+before/after photos for each story (32 files, about 770 lines added); tidied styles and page text with accessibility fixes,
+including removing the AI comments from the code as the tutor asked; better photos for Story~2; heatmap label contrast
+and chart D note placement; the site logo as the browser-tab icon. \\
+3 Dec & Changes from the usability test and the review after it (27 files): one typeface (Figtree), smaller titles,
+the 62 beds level with the title, outline beds, people in rows, mint sections, the reading order on Home, and chart A
+without the tick box. Then a note on the four story pages and the About page that the photos are illustrative stock
+photos, not Australian streets (5 files). Both merged into dev and main. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{github-commits.png}
+\caption{My latest commits on the main branch, 29 November to 3 December. GitHub groups commits by UTC date, so the
+usability commit I made early on 3 December shows under 2 December.}\label{fig:ghcommits}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{github-contributors.png}
+\caption{GitHub contributors graph for the main branch, which leaves out merge commits: 24 commits are mine and 19 are
+Thong's.}\label{fig:ghcontrib}
+\end{figure}
+
+\end{document}

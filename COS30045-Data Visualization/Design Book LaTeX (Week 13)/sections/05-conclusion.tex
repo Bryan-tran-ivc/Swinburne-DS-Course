@@ -1,0 +1,73 @@
+% =====================================================================================================
+\section{Conclusion and Future Improvements}\label{sec:conclusion}
+% =====================================================================================================
+
+\paragraph{Key findings.} In 2021 pedestrians were 5.9\% of road-injury admissions in Australia but 11.4\% of the days
+those patients spent in hospital: about 62 hospital beds filled on an average day. The gap is present in every year from
+2011 to 2021, between 1.6 and 2.2 times, and it is not explained by the bed days of patients who died. Splitting bed
+days into cases and days per case shows where it comes from.
+\begin{itemize}
+  \item Stays are long because older pedestrians stay longest (people aged 75 and over use 236 bed days per
+        100,000 people, 2.7 times the all-ages rate, and within every adult age group pedestrians stay 1.7 to 2.7 times
+        longer than car drivers) and because heavier vehicles cause longer stays (22.0 days per case for trucks and
+        buses against 10.2 for cars).
+  \item Cases are many because pedestrian admissions rise every winter (12\% above an average season, and a
+        higher share than summer in all eleven years) and because walking is a large share of the road injuries of young
+        children (17.4\% at ages 0--7, three times the all-ages share).
+\end{itemize}
+Ranking road users by admissions alone therefore under-ranks pedestrians. Counting the time in care changes which
+groups look like priorities, and a 30\% cut in pedestrian bed days, in line with the national target for serious
+injuries, would free about 19 hospital beds every day.
+
+\paragraph{What the website achieves.} The site turns these findings into one story in eight pages: an author-driven
+opening that states the headline, two explanatory parts that follow the identity bed days = cases $\times$ days
+per case, and a response for each story drawn from road-safety research. Each chart opens in the state that shows its
+finding and emphasises the data the story is about; each control answers one question the reader is likely to ask next.
+Every number on the site comes from the KNIME workflow, and the site meets the WCAG~2.1 AA criteria we assessed.
+
+\paragraph{Lessons learnt.}
+\begin{itemize}
+  \item Reading the data dictionary before the data was worth the time. Without it, the July 2015 change in how bed days
+        were counted would have looked like a real trend. The dictionary told us which comparisons over time were fair
+        and which needed a break marked on the chart.
+  \item Every number needs one source. While the site loaded files written by a separate script, we could not show that
+        the published numbers came from the workflow. Once the KNIME outputs became the only data the site reads, every
+        number could be traced back, and a change in the workflow could no longer leave the site out of date.
+  \item A finding needs a response. The tutor's first comment, that our story offered no solution and its insights were
+        not clear, changed the whole structure: each story now states its finding as a sentence and ends with what can
+        be done. His later comments taught us the same about single charts: a bed drawn as a bed is read faster than a
+        square, and emphasising the key data helps more than adding another control.
+  \item Real readers found problems that our tests did not. The automated tests passed, but two of three readers could
+        not find the check on deaths in chart A. Evidence that the reader has to search for is easy to miss, so it now
+        sits on the chart itself.
+  \item Testing at the real width and measuring are better than guessing. Drawing the charts at phone width showed label
+        collisions that the desktop never showed, and measuring contrast inside the charts found heatmap labels that
+        looked readable but were not.
+\end{itemize}
+
+\paragraph{Limitations.} The data describe hospital use, not crash circumstances, so they show who, when and by what
+vehicle, but not why; the responses therefore come from the literature and are presented as measures to consider, not
+as effects the data prove. Rates are given for 2021 only, because counting changes affect earlier years. The photograph
+pairs show two different streets rather than one street before and after a change, and all the photographs are
+illustrative stock photos from several countries, not Australian streets. The usability test had
+three participants, all students rather than the practitioners who are the primary audience, so it shows where readers
+struggled but cannot show how often.
+
+\paragraph{Future improvements.}
+\begin{itemize}
+  \item Add the state and territory workbook, converting its suppressed ``n.p.'' cells, to check the gap in every
+        jurisdiction, with population rates so states of different sizes can be compared.
+  \item Extend the age rates to every year from 2011, marking the series breaks, to show whether the 75+ burden is
+        growing as that age group grows.
+  \item Replace the photograph pairs with true before-and-after photographs of the same Australian street, from a road
+        authority's published project evaluations.
+  \item Collapse the navigation into a menu button on phones, where it now takes a quarter of the first screen, and
+        check the site in Safari, the one major browser not yet used (the participants used Firefox, Chrome and Brave).
+  \item Test Home and one story page with a regular user of a screen reader (VoiceOver or NVDA), not only by inspecting the
+        markup.
+  \item Repeat the usability test with five new participants, including road-safety practitioners, the primary
+        audience, to check the changes from Section~\ref{sec:usability}, and ask the two parts of question 8
+        separately.
+  \item Fewer controls on a first visit: one participant felt there were too many buttons; secondary views could open
+        from a single ``More views'' control.
+\end{itemize}

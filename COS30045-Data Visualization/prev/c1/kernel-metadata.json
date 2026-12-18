@@ -1,0 +1,23 @@
+{
+  "id": "huytran2509/rmit-sgs-bunbohue367-c1",
+  "id_no": 140138751,
+  "title": "RMIT_SGS_bunbohue367_C1",
+  "code_file": "rmit-sgs-bunbohue367-c1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rmit-hackathon-2026"
+  ],
+  "model_sources": [
+    "aisuko/xlm-roberta-base/Transformers/default/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

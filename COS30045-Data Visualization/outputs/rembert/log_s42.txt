@@ -1,0 +1,37 @@
+[s42    0.0m] model dir: /kaggle/input/models/aisuko/rembert/transformers/default/1 Tesla T4
+[s42    0.2m] tokenized; len p50/p90: [ 70. 257.]
+Loading weights:   0%|          | 0/521 [00:00<?, ?it/s]Loading weights: 100%|██████████| 521/521 [00:00<00:00, 9382.99it/s]
+[transformers] [1mRemBertForSequenceClassification LOAD REPORT[0m from: /kaggle/input/models/aisuko/rembert/transformers/default/1
+Key               | Status  | 
+------------------+---------+-
+classifier.weight | MISSING | 
+classifier.bias   | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[s42    7.1m] gradient checkpointing on
+[s42    7.1m] ep0 step0/1575 loss 1.1138 nan=0
+[s42    9.6m] ep0 step300/1575 loss 0.6699 nan=0
+[s42   12.1m] ep0 step600/1575 loss 0.5088 nan=0
+[s42   14.6m] ep0 step900/1575 loss 0.4438 nan=0
+[s42   17.1m] ep0 step1200/1575 loss 0.3962 nan=0
+[s42   19.8m] ep0 step1500/1575 loss 0.3612 nan=0
+[s42   20.6m] epoch 0: VAL macro-F1 0.9464 (813s, nan=0)
+[s42   21.6m] saved best logits
+[s42   21.6m] ep1 step0/1575 loss 0.0190 nan=0
+[s42   24.1m] ep1 step300/1575 loss 0.1058 nan=0
+[s42   26.6m] ep1 step600/1575 loss 0.1042 nan=0
+[s42   29.2m] ep1 step900/1575 loss 0.1049 nan=0
+[s42   31.7m] ep1 step1200/1575 loss 0.1000 nan=0
+[s42   34.3m] ep1 step1500/1575 loss 0.0975 nan=0
+[s42   35.1m] epoch 1: VAL macro-F1 0.9753 (813s, nan=0)
+[s42   36.1m] saved best logits
+[s42   36.1m] ep2 step0/1575 loss 0.0003 nan=0
+[s42   38.7m] ep2 step300/1575 loss 0.0216 nan=0
+[s42   41.2m] ep2 step600/1575 loss 0.0233 nan=0
+[s42   43.7m] ep2 step900/1575 loss 0.0203 nan=0
+[s42   46.1m] ep2 step1200/1575 loss 0.0200 nan=0
+[s42   48.7m] ep2 step1500/1575 loss 0.0223 nan=0
+[s42   49.5m] epoch 2: VAL macro-F1 0.9790 (804s, nan=0)
+[s42   50.5m] saved best logits
+[s42   50.5m] done. best epoch 2 VAL macro-F1 0.9790

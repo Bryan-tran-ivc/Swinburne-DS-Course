@@ -1,0 +1,33 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Dataset & Model & Accuracy & Precision & Recall & F1 & PR-AUC \\
+\midrule
+PaySim & Logistic Regression & 0.9915 & 0.391 & 0.253 & 0.307 & 0.251 \\
+ & Random Forest $\dagger$ & 1.0000 & 1.000 & 0.997 & 0.999 & 1.000 \\
+ & XGBoost & 0.9989 & 0.989 & 0.866 & 0.923 & 0.990 \\
+ & KMeans distance & 0.8766 & 0.023 & 0.375 & 0.043 & 0.018 \\
+ & LightGBM & 0.9990 & 0.978 & 0.884 & 0.929 & 0.991 \\
+ & Isolation Forest & 0.8221 & 0.025 & 0.599 & 0.048 & 0.021 \\
+\midrule
+Sparkov & Logistic Regression & 0.9937 & 0.334 & 0.640 & 0.439 & 0.275 \\
+ & Random Forest & 0.9993 & 0.938 & 0.864 & 0.899 & 0.951 \\
+ & XGBoost & 0.9994 & 0.944 & 0.910 & 0.927 & 0.969 \\
+ & KMeans distance & 0.9919 & 0.182 & 0.313 & 0.230 & 0.093 \\
+ & LightGBM $\dagger$ & 0.9995 & 0.962 & 0.903 & 0.932 & 0.969 \\
+ & Isolation Forest & 0.9932 & 0.270 & 0.446 & 0.336 & 0.261 \\
+\midrule
+BankSim & Logistic Regression & 0.9960 & 0.844 & 0.767 & 0.804 & 0.879 \\
+ & Random Forest & 0.9972 & 0.901 & 0.832 & 0.865 & 0.941 \\
+ & XGBoost $\dagger$ & 0.9977 & 0.918 & 0.861 & 0.889 & 0.960 \\
+ & KMeans distance & 0.9854 & 0.361 & 0.460 & 0.405 & 0.295 \\
+ & LightGBM & 0.9977 & 0.934 & 0.846 & 0.887 & 0.959 \\
+ & Isolation Forest & 0.9879 & 0.453 & 0.577 & 0.508 & 0.490 \\
+\midrule
+Bank Account Fraud & Logistic Regression & 0.9797 & 0.232 & 0.195 & 0.212 & 0.153 \\
+ & Random Forest & 0.9799 & 0.210 & 0.156 & 0.179 & 0.124 \\
+ & XGBoost $\dagger$ & 0.9809 & 0.275 & 0.222 & 0.246 & 0.185 \\
+ & KMeans distance & 0.9430 & 0.031 & 0.100 & 0.047 & 0.019 \\
+ & LightGBM & 0.9731 & 0.198 & 0.300 & 0.238 & 0.170 \\
+ & Isolation Forest & 0.8467 & 0.018 & 0.184 & 0.033 & 0.017 \\
+\bottomrule
+\end{tabular}

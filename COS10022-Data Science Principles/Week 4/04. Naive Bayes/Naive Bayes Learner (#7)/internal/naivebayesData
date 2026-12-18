@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="naivebayesDataModel">
+    <entry key="ClassColumnName" type="xstring" value="y"/>
+    <config key="ClassColumnType">
+        <entry key="cell_class" type="xstring" value="org.knime.core.data.def.StringCell"/>
+        <entry key="is_null" type="xboolean" value="false"/>
+    </config>
+    <entry key="skipMissingVals" type="xboolean" value="false"/>
+    <entry key="Threshold" type="xdouble" value="1.0E-4"/>
+    <config key="SkippedAttributes">
+        <entry key="SkippedAttributesCounter" type="xint" value="0"/>
+    </config>
+    <config key="AttributeModelSection">
+        <entry key="AttributeModelCounter" type="xint" value="21"/>
+        <config key="AttributeModelData_0">
+            <entry key="attributeName" type="xstring" value="age"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="40.691173027394235"/>
+                    <entry key="sd" type="xdouble" value="8.897407158864686"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="40.9549929676512"/>
+                    <entry key="sd" type="xdouble" value="13.830724743426803"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_1">
+            <entry key="attributeName" type="xstring" value="job"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="12"/>
+                    <entry key="0" type="xstring" value="admin."/>
+                    <entry key="1" type="xstring" value="blue-collar"/>
+                    <entry key="2" type="xstring" value="student"/>
+                    <entry key="3" type="xstring" value="services"/>
+                    <entry key="4" type="xstring" value="technician"/>
+                    <entry key="5" type="xstring" value="self-employed"/>
+                    <entry key="6" type="xstring" value="housemaid"/>
+                    <entry key="7" type="xstring" value="management"/>
+                    <entry key="8" type="xstring" value="unemployed"/>
+                    <entry key="9" type="xstring" value="retired"/>
+                    <entry key="10" type="xstring" value="entrepreneur"/>
+                    <entry key="11" type="xstring" value="unknown"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="12"/>
+                        <entry key="0" type="xstring" value="admin."/>
+                        <entry key="1" type="xstring" value="student"/>
+                        <entry key="2" type="xstring" value="self-employed"/>
+                        <entry key="3" type="xstring" value="management"/>
+                        <entry key="4" type="xstring" value="housemaid"/>
+                        <entry key="5" type="xstring" value="technician"/>
+                        <entry key="6" type="xstring" value="retired"/>
+                        <entry key="7" type="xstring" value="services"/>
+                        <entry key="8" type="xstring" value="blue-collar"/>
+                        <entry key="9" type="xstring" value="unemployed"/>
+                        <entry key="10" type="xstring" value="entrepreneur"/>
+                        <entry key="11" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="12"/>
+                        <entry key="0" type="xlong" value="1241"/>
+                        <entry key="1" type="xlong" value="254"/>
+                        <entry key="2" type="xlong" value="135"/>
+                        <entry key="3" type="xlong" value="300"/>
+                        <entry key="4" type="xlong" value="96"/>
+                        <entry key="5" type="xlong" value="670"/>
+                        <entry key="6" type="xlong" value="395"/>
+                        <entry key="7" type="xlong" value="305"/>
+                        <entry key="8" type="xlong" value="600"/>
+                        <entry key="9" type="xlong" value="127"/>
+                        <entry key="10" type="xlong" value="110"/>
+                        <entry key="11" type="xlong" value="33"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="12"/>
+                        <entry key="0" type="xstring" value="admin."/>
+                        <entry key="1" type="xstring" value="management"/>
+                        <entry key="2" type="xstring" value="self-employed"/>
+                        <entry key="3" type="xstring" value="student"/>
+                        <entry key="4" type="xstring" value="housemaid"/>
+                        <entry key="5" type="xstring" value="technician"/>
+                        <entry key="6" type="xstring" value="retired"/>
+                        <entry key="7" type="xstring" value="services"/>
+                        <entry key="8" type="xstring" value="blue-collar"/>
+                        <entry key="9" type="xstring" value="unemployed"/>
+                        <entry key="10" type="xstring" value="entrepreneur"/>
+                        <entry key="11" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="12"/>
+                        <entry key="0" type="xlong" value="868"/>
+                        <entry key="1" type="xlong" value="323"/>
+                        <entry key="2" type="xlong" value="130"/>
+                        <entry key="3" type="xlong" value="41"/>
+                        <entry key="4" type="xlong" value="130"/>
+                        <entry key="5" type="xlong" value="576"/>
+                        <entry key="6" type="xlong" value="129"/>
+                        <entry key="7" type="xlong" value="496"/>
+                        <entry key="8" type="xlong" value="1272"/>
+                        <entry key="9" type="xlong" value="95"/>
+                        <entry key="10" type="xlong" value="155"/>
+                        <entry key="11" type="xlong" value="56"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_2">
+            <entry key="attributeName" type="xstring" value="marital"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="4"/>
+                    <entry key="0" type="xstring" value="married"/>
+                    <entry key="1" type="xstring" value="single"/>
+                    <entry key="2" type="xstring" value="divorced"/>
+                    <entry key="3" type="xstring" value="unknown"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="4"/>
+                        <entry key="0" type="xstring" value="single"/>
+                        <entry key="1" type="xstring" value="married"/>
+                        <entry key="2" type="xstring" value="divorced"/>
+                        <entry key="3" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="4"/>
+                        <entry key="0" type="xlong" value="1478"/>
+                        <entry key="1" type="xlong" value="2343"/>
+                        <entry key="2" type="xlong" value="434"/>
+                        <entry key="3" type="xlong" value="11"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="4"/>
+                        <entry key="0" type="xstring" value="single"/>
+                        <entry key="1" type="xstring" value="married"/>
+                        <entry key="2" type="xstring" value="divorced"/>
+                        <entry key="3" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="4"/>
+                        <entry key="0" type="xlong" value="861"/>
+                        <entry key="1" type="xlong" value="2912"/>
+                        <entry key="2" type="xlong" value="491"/>
+                        <entry key="3" type="xlong" value="7"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_3">
+            <entry key="attributeName" type="xstring" value="education"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="8"/>
+                    <entry key="0" type="xstring" value="university.degree"/>
+                    <entry key="1" type="xstring" value="basic.6y"/>
+                    <entry key="2" type="xstring" value="basic.4y"/>
+                    <entry key="3" type="xstring" value="high.school"/>
+                    <entry key="4" type="xstring" value="basic.9y"/>
+                    <entry key="5" type="xstring" value="unknown"/>
+                    <entry key="6" type="xstring" value="professional.course"/>
+                    <entry key="7" type="xstring" value="illiterate"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="8"/>
+                        <entry key="0" type="xstring" value="basic.6y"/>
+                        <entry key="1" type="xstring" value="basic.9y"/>
+                        <entry key="2" type="xstring" value="illiterate"/>
+                        <entry key="3" type="xstring" value="basic.4y"/>
+                        <entry key="4" type="xstring" value="university.degree"/>
+                        <entry key="5" type="xstring" value="high.school"/>
+                        <entry key="6" type="xstring" value="professional.course"/>
+                        <entry key="7" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="8"/>
+                        <entry key="0" type="xlong" value="175"/>
+                        <entry key="1" type="xlong" value="443"/>
+                        <entry key="2" type="xlong" value="3"/>
+                        <entry key="3" type="xlong" value="405"/>
+                        <entry key="4" type="xlong" value="1521"/>
+                        <entry key="5" type="xlong" value="945"/>
+                        <entry key="6" type="xlong" value="546"/>
+                        <entry key="7" type="xlong" value="228"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="7"/>
+                        <entry key="0" type="xstring" value="basic.6y"/>
+                        <entry key="1" type="xstring" value="basic.9y"/>
+                        <entry key="2" type="xstring" value="basic.4y"/>
+                        <entry key="3" type="xstring" value="university.degree"/>
+                        <entry key="4" type="xstring" value="high.school"/>
+                        <entry key="5" type="xstring" value="professional.course"/>
+                        <entry key="6" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="7"/>
+                        <entry key="0" type="xlong" value="319"/>
+                        <entry key="1" type="xlong" value="781"/>
+                        <entry key="2" type="xlong" value="582"/>
+                        <entry key="3" type="xlong" value="883"/>
+                        <entry key="4" type="xlong" value="985"/>
+                        <entry key="5" type="xlong" value="499"/>
+                        <entry key="6" type="xlong" value="222"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_4">
+            <entry key="attributeName" type="xstring" value="default"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="2"/>
+                    <entry key="0" type="xstring" value="no"/>
+                    <entry key="1" type="xstring" value="unknown"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xlong" value="3859"/>
+                        <entry key="1" type="xlong" value="407"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xlong" value="2890"/>
+                        <entry key="1" type="xlong" value="1381"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_5">
+            <entry key="attributeName" type="xstring" value="housing"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="3"/>
+                    <entry key="0" type="xstring" value="yes"/>
+                    <entry key="1" type="xstring" value="no"/>
+                    <entry key="2" type="xstring" value="unknown"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="yes"/>
+                        <entry key="2" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xlong" value="1867"/>
+                        <entry key="1" type="xlong" value="2300"/>
+                        <entry key="2" type="xlong" value="99"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="yes"/>
+                        <entry key="2" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xlong" value="2219"/>
+                        <entry key="1" type="xlong" value="1917"/>
+                        <entry key="2" type="xlong" value="135"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_6">
+            <entry key="attributeName" type="xstring" value="loan"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="3"/>
+                    <entry key="0" type="xstring" value="no"/>
+                    <entry key="1" type="xstring" value="yes"/>
+                    <entry key="2" type="xstring" value="unknown"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="yes"/>
+                        <entry key="2" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xlong" value="3532"/>
+                        <entry key="1" type="xlong" value="635"/>
+                        <entry key="2" type="xlong" value="99"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xstring" value="no"/>
+                        <entry key="1" type="xstring" value="yes"/>
+                        <entry key="2" type="xstring" value="unknown"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xlong" value="3537"/>
+                        <entry key="1" type="xlong" value="599"/>
+                        <entry key="2" type="xlong" value="135"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_7">
+            <entry key="attributeName" type="xstring" value="contact"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="2"/>
+                    <entry key="0" type="xstring" value="cellular"/>
+                    <entry key="1" type="xstring" value="telephone"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xstring" value="cellular"/>
+                        <entry key="1" type="xstring" value="telephone"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="2"/>
+                        <entry key="0" type="xlong" value="3545"/>
+                        <entry key="1" type="xlong" value="721"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xstring" value="telephone"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xlong" value="4271"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_8">
+            <entry key="attributeName" type="xstring" value="month"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="10"/>
+                    <entry key="0" type="xstring" value="aug"/>
+                    <entry key="1" type="xstring" value="may"/>
+                    <entry key="2" type="xstring" value="jun"/>
+                    <entry key="3" type="xstring" value="apr"/>
+                    <entry key="4" type="xstring" value="jul"/>
+                    <entry key="5" type="xstring" value="mar"/>
+                    <entry key="6" type="xstring" value="sep"/>
+                    <entry key="7" type="xstring" value="nov"/>
+                    <entry key="8" type="xstring" value="oct"/>
+                    <entry key="9" type="xstring" value="dec"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="10"/>
+                        <entry key="0" type="xstring" value="jul"/>
+                        <entry key="1" type="xstring" value="oct"/>
+                        <entry key="2" type="xstring" value="aug"/>
+                        <entry key="3" type="xstring" value="jun"/>
+                        <entry key="4" type="xstring" value="apr"/>
+                        <entry key="5" type="xstring" value="dec"/>
+                        <entry key="6" type="xstring" value="may"/>
+                        <entry key="7" type="xstring" value="nov"/>
+                        <entry key="8" type="xstring" value="mar"/>
+                        <entry key="9" type="xstring" value="sep"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="10"/>
+                        <entry key="0" type="xlong" value="601"/>
+                        <entry key="1" type="xlong" value="291"/>
+                        <entry key="2" type="xlong" value="609"/>
+                        <entry key="3" type="xlong" value="510"/>
+                        <entry key="4" type="xlong" value="488"/>
+                        <entry key="5" type="xlong" value="85"/>
+                        <entry key="6" type="xlong" value="803"/>
+                        <entry key="7" type="xlong" value="387"/>
+                        <entry key="8" type="xlong" value="256"/>
+                        <entry key="9" type="xlong" value="236"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xstring" value="may"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xlong" value="4271"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_9">
+            <entry key="attributeName" type="xstring" value="day_of_week"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="5"/>
+                    <entry key="0" type="xstring" value="fri"/>
+                    <entry key="1" type="xstring" value="tue"/>
+                    <entry key="2" type="xstring" value="wed"/>
+                    <entry key="3" type="xstring" value="mon"/>
+                    <entry key="4" type="xstring" value="thu"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="5"/>
+                        <entry key="0" type="xstring" value="thu"/>
+                        <entry key="1" type="xstring" value="tue"/>
+                        <entry key="2" type="xstring" value="wed"/>
+                        <entry key="3" type="xstring" value="fri"/>
+                        <entry key="4" type="xstring" value="mon"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="5"/>
+                        <entry key="0" type="xlong" value="956"/>
+                        <entry key="1" type="xlong" value="882"/>
+                        <entry key="2" type="xlong" value="879"/>
+                        <entry key="3" type="xlong" value="777"/>
+                        <entry key="4" type="xlong" value="772"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="5"/>
+                        <entry key="0" type="xstring" value="thu"/>
+                        <entry key="1" type="xstring" value="tue"/>
+                        <entry key="2" type="xstring" value="wed"/>
+                        <entry key="3" type="xstring" value="fri"/>
+                        <entry key="4" type="xstring" value="mon"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="5"/>
+                        <entry key="0" type="xlong" value="782"/>
+                        <entry key="1" type="xlong" value="1079"/>
+                        <entry key="2" type="xlong" value="861"/>
+                        <entry key="3" type="xlong" value="689"/>
+                        <entry key="4" type="xlong" value="860"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_10">
+            <entry key="attributeName" type="xstring" value="duration"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="248.6998361039574"/>
+                    <entry key="sd" type="xdouble" value="212.8682791303728"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="555.2564463197386"/>
+                    <entry key="sd" type="xdouble" value="401.21315721925765"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_11">
+            <entry key="attributeName" type="xstring" value="campaign"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="2.3385623975649734"/>
+                    <entry key="sd" type="xdouble" value="2.3629873707974536"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="2.055789967182377"/>
+                    <entry key="sd" type="xdouble" value="1.6728100756842696"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_12">
+            <entry key="attributeName" type="xstring" value="pdays"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="999.0"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="791.5890764181906"/>
+                    <entry key="sd" type="xdouble" value="403.7238939766066"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_13">
+            <entry key="attributeName" type="xstring" value="previous"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="0.0"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="0.49343647444913274"/>
+                    <entry key="sd" type="xdouble" value="0.8572586725835523"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_14">
+            <entry key="attributeName" type="xstring" value="poutcome"/>
+            <entry key="type" type="xstring" value="NominalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="maxNoOfAttrs" type="xlong" value="20"/>
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="attributeValues">
+                    <entry key="array-size" type="xint" value="3"/>
+                    <entry key="0" type="xstring" value="nonexistent"/>
+                    <entry key="1" type="xstring" value="success"/>
+                    <entry key="2" type="xstring" value="failure"/>
+                </config>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xstring" value="success"/>
+                        <entry key="1" type="xstring" value="failure"/>
+                        <entry key="2" type="xstring" value="nonexistent"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="3"/>
+                        <entry key="0" type="xlong" value="825"/>
+                        <entry key="1" type="xlong" value="561"/>
+                        <entry key="2" type="xlong" value="2880"/>
+                    </config>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <config key="attributeValues">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xstring" value="nonexistent"/>
+                    </config>
+                    <config key="attributeCounter">
+                        <entry key="array-size" type="xint" value="1"/>
+                        <entry key="0" type="xlong" value="4271"/>
+                    </config>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_15">
+            <entry key="attributeName" type="xstring" value="emp.var.rate"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="1.1"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="-1.2324660103141123"/>
+                    <entry key="sd" type="xdouble" value="1.6256569387271618"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_16">
+            <entry key="attributeName" type="xstring" value="cons.price.idx"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="93.994"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="93.35317744960142"/>
+                    <entry key="sd" type="xdouble" value="0.6768823577995459"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_17">
+            <entry key="attributeName" type="xstring" value="cons.conf.idx"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="-36.4"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="-39.78872480075"/>
+                    <entry key="sd" type="xdouble" value="6.1473254540080235"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_18">
+            <entry key="attributeName" type="xstring" value="euribor3m"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="4.857096464528201"/>
+                    <entry key="sd" type="xdouble" value="0.0015920070120923609"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="2.1274664791373707"/>
+                    <entry key="sd" type="xdouble" value="1.7441199424554874"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_19">
+            <entry key="attributeName" type="xstring" value="nr.employed"/>
+            <entry key="type" type="xstring" value="NumericalModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="noOfClasses" type="xlong" value="2"/>
+                <config key="classValueData_0">
+                    <entry key="classValue" type="xstring" value="no"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4271"/>
+                    <entry key="mean" type="xdouble" value="5191.0"/>
+                    <entry key="sd" type="xdouble" value="1.0E-4"/>
+                </config>
+                <config key="classValueData_1">
+                    <entry key="classValue" type="xstring" value="yes"/>
+                    <entry key="MissingValCounter" type="xlong" value="0"/>
+                    <entry key="noOfRows" type="xlong" value="4266"/>
+                    <entry key="mean" type="xdouble" value="5095.273019221768"/>
+                    <entry key="sd" type="xdouble" value="87.69453036090609"/>
+                </config>
+            </config>
+        </config>
+        <config key="AttributeModelData_20">
+            <entry key="attributeName" type="xstring" value="y"/>
+            <entry key="type" type="xstring" value="ClassModel"/>
+            <entry key="skipMissingVals" type="xboolean" value="false"/>
+            <entry key="numberOfMissingValues" type="xint" value="0"/>
+            <entry key="invalidCause" type="xstring" isnull="true" value=""/>
+            <config key="data">
+                <entry key="totalNoOfRecords" type="xlong" value="8537"/>
+                <entry key="maxNoOfClassValues" type="xlong" value="20"/>
+                <config key="classValues">
+                    <entry key="array-size" type="xint" value="2"/>
+                    <entry key="0" type="xstring" value="yes"/>
+                    <entry key="1" type="xstring" value="no"/>
+                </config>
+                <config key="classRecordCounter">
+                    <entry key="array-size" type="xint" value="2"/>
+                    <entry key="0" type="xlong" value="4266"/>
+                    <entry key="1" type="xlong" value="4271"/>
+                </config>
+            </config>
+        </config>
+    </config>
+</config>

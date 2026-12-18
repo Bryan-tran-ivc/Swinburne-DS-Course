@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="script" type="xstring" value="# Pedestrian admissions only (0 for every other road user)%%00010if($[&quot;Road user&quot;] = &quot;Pedestrian&quot;, $[&quot;Hospitalisations&quot;], 0)"/>
+        <entry key="columnOutputMode" type="xstring" value="APPEND"/>
+        <entry key="createdColumn" type="xstring" value="ped_admissions"/>
+        <entry key="replacedColumn" type="xstring" value=""/>
+        <entry key="languageVersion" type="xint" value="1"/>
+        <entry key="builtinFunctionsVersion" type="xint" value="1"/>
+        <entry key="builtinAggregationsVersion" type="xint" value="1"/>
+        <config key="additionalExpressions"/>
+    </config>
+    <config key="variables"/>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="CONFIGURED"/>
+    <config key="nodecontainer_message">
+        <entry key="type" type="xstring" value="WARNING"/>
+        <entry key="message" type="xstring" value=""/>
+        <entry key="issue" type="xstring" value="Unable to load file store handler for node &quot;Expression&quot;: Config for key &quot;filestores&quot; not found."/>
+    </config>
+    <entry key="factory" type="xstring" value="org.knime.base.expressions.node.row.mapper.ExpressionRowMapperNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Expression"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Base Expressions"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.base.expressions"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.12.0.v202606171353"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Expressions"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.base.expressions.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.12.0.v202606171353"/>
+    <config key="factory_settings"/>
+    <entry key="name" type="xstring" value="Expression"/>
+    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports">
+        <config key="port_1">
+            <entry key="index" type="xint" value="1"/>
+            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+        </config>
+    </config>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>

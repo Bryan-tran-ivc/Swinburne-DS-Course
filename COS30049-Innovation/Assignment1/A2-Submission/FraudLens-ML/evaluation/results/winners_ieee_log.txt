@@ -1,0 +1,23 @@
+IEEE-CIS as published: 263 features built in 3s
+    XGBoost done in 92s (best round 418)
+/Users/huytran/Swinburne/MAJOR/COS300490-Innovation/Assignment1/FraudLens-ML/.venv/lib/python3.14/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+    LightGBM done in 113s (best round 1121)
+    CatBoost done in 466s (best round 1436)
+  as published  XGBoost                            TEST acc 0.9710 prec 0.5890 rec 0.5244 F1 0.5548 PR-AUC 0.5801 | val PR-AUC 0.7042
+  as published  LightGBM                           TEST acc 0.9716 prec 0.6008 rec 0.5199 F1 0.5574 PR-AUC 0.5831 | val PR-AUC 0.7146
+  as published  CatBoost                           TEST acc 0.9705 prec 0.5799 rec 0.5153 F1 0.5457 PR-AUC 0.5715 | val PR-AUC 0.7102
+  as published  Blend (equal weights)              TEST acc 0.9714 prec 0.5936 rec 0.5384 F1 0.5646 PR-AUC 0.5926 | val PR-AUC 0.7233
+  as published  Blend + client averaging (final)   TEST acc 0.9690 prec 0.5591 rec 0.4641 F1 0.5072 PR-AUC 0.5278 | val PR-AUC 0.6448
+IEEE-CIS history only: 263 features built in 5s
+    XGBoost done in 122s (best round 607)
+/Users/huytran/Swinburne/MAJOR/COS300490-Innovation/Assignment1/FraudLens-ML/.venv/lib/python3.14/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+    LightGBM done in 123s (best round 1079)
+    CatBoost done in 417s (best round 1203)
+  history only  XGBoost                            TEST acc 0.9704 prec 0.5977 rec 0.4274 F1 0.4984 PR-AUC 0.5190 | val PR-AUC 0.6421
+  history only  LightGBM                           TEST acc 0.9660 prec 0.5067 rec 0.4779 F1 0.4918 PR-AUC 0.5198 | val PR-AUC 0.6410
+  history only  CatBoost                           TEST acc 0.9695 prec 0.5693 rec 0.4700 F1 0.5149 PR-AUC 0.5349 | val PR-AUC 0.6607
+  history only  Blend (equal weights)              TEST acc 0.9720 prec 0.6237 rec 0.4695 F1 0.5357 PR-AUC 0.5505 | val PR-AUC 0.6706
+  history only  Blend + client averaging (final)   TEST acc 0.9696 prec 0.5715 rec 0.4651 F1 0.5128 PR-AUC 0.5126 | val PR-AUC 0.6356
+exit 0

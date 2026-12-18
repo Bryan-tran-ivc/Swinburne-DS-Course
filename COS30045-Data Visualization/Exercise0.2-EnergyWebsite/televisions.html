@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Televisions — Appliance Energy Consumption</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav">
+        <div class="nav__container">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/img/logo.png" alt="Energy Logo">
+                <span class="nav__logo-text">EnergyAU</span>
+            </a>
+
+            <button class="nav__toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav__links">
+                <li><a href="index.html" class="nav__link">Home</a></li>
+                <li><a href="televisions.html" class="nav__link nav__link--active">Televisions</a></li>
+                <li><a href="about.html" class="nav__link">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== PAGE HEADER ==================== -->
+        <section class="page-header">
+            <h1>Television Energy Consumption Data</h1>
+            <p>Compare energy usage across different TV models, technologies, and screen sizes</p>
+        </section>
+
+        <!-- ==================== FILTER CONTROLS ==================== -->
+        <section class="section">
+            <div class="filter-bar">
+                <select id="filter-size" aria-label="Filter by screen size">
+                    <option value="all">All Screen Sizes</option>
+                    <option value="small">Small (&lt; 40")</option>
+                    <option value="medium">Medium (40"–60")</option>
+                    <option value="large">Large (&gt; 60")</option>
+                </select>
+
+                <select id="filter-tech" aria-label="Filter by technology">
+                    <option value="all">All Technologies</option>
+                    <option value="led">LED</option>
+                    <option value="oled">OLED</option>
+                    <option value="lcd">LCD</option>
+                    <option value="qled">QLED</option>
+                </select>
+
+                <select id="filter-brand" aria-label="Filter by brand">
+                    <option value="all">All Brands</option>
+                    <option value="samsung">Samsung</option>
+                    <option value="lg">LG</option>
+                    <option value="sony">Sony</option>
+                    <option value="tcl">TCL</option>
+                    <option value="hisense">Hisense</option>
+                </select>
+
+                <button class="btn-filter" id="btn-filter">Filter</button>
+            </div>
+
+            <!-- ==================== DATA VISUALISATION GRID ==================== -->
+            <div class="data-grid">
+                <!-- Bar Chart Area -->
+                <div class="data-card">
+                    <div class="data-card__header">
+                        📊 Energy Consumption by TV Model (Watts)
+                    </div>
+                    <div class="data-card__body">
+                        <div class="chart-placeholder" id="chart-bar-area">
+                            <div>
+                                <div class="chart-placeholder__icon">📊</div>
+                                <p><strong>Bar Chart — Energy by Model</strong></p>
+                                <p>This area is reserved for a D3.js bar chart visualisation.<br>
+                                It will compare power consumption (watts) across different TV models.</p>
+                                <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+                                    <em>Coming in Week 3–4 exercises with D3.js</em>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="data-card">
+                    <div class="data-card__header">
+                        📋 TV Model Specifications
+                    </div>
+                    <div class="data-card__body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Watts</th>
+                                    <th>kWh/yr</th>
+                                    <th>Cost/yr</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tv-table-body">
+                                <tr>
+                                    <td>Samsung QN65Q70</td>
+                                    <td>85W</td>
+                                    <td>124</td>
+                                    <td>$37.20</td>
+                                </tr>
+                                <tr>
+                                    <td>LG OLED65C2</td>
+                                    <td>120W</td>
+                                    <td>175</td>
+                                    <td>$52.56</td>
+                                </tr>
+                                <tr>
+                                    <td>Sony XR-55A80K</td>
+                                    <td>108W</td>
+                                    <td>158</td>
+                                    <td>$47.30</td>
+                                </tr>
+                                <tr>
+                                    <td>TCL 50S555</td>
+                                    <td>65W</td>
+                                    <td>95</td>
+                                    <td>$28.47</td>
+                                </tr>
+                                <tr>
+                                    <td>Hisense 58A7H</td>
+                                    <td>75W</td>
+                                    <td>109</td>
+                                    <td>$32.85</td>
+                                </tr>
+                                <tr>
+                                    <td>Samsung QN32Q60</td>
+                                    <td>42W</td>
+                                    <td>61</td>
+                                    <td>$18.40</td>
+                                </tr>
+                                <tr>
+                                    <td>LG 75QNED80</td>
+                                    <td>145W</td>
+                                    <td>212</td>
+                                    <td>$63.51</td>
+                                </tr>
+                                <tr>
+                                    <td>Sony XR-77A95K</td>
+                                    <td>180W</td>
+                                    <td>263</td>
+                                    <td>$78.84</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SECOND ROW: TREND CHART + CATEGORIES ==================== -->
+            <div class="data-grid">
+                <!-- Line Chart Area -->
+                <div class="data-card">
+                    <div class="data-card__header">
+                        📈 Energy Cost Trends Over Time (Annual $)
+                    </div>
+                    <div class="data-card__body">
+                        <div class="chart-placeholder" id="chart-line-area">
+                            <div>
+                                <div class="chart-placeholder__icon">📈</div>
+                                <p><strong>Line Chart — Cost Trends</strong></p>
+                                <p>This area is reserved for a D3.js line chart visualisation.<br>
+                                It will show how TV energy costs have trended from 2020 to 2025.</p>
+                                <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+                                    <em>Coming in Week 3–4 exercises with D3.js</em>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Cards -->
+                <div class="data-card">
+                    <div class="data-card__header">
+                        📐 Average Wattage by Screen Size
+                    </div>
+                    <div class="data-card__body">
+                        <div class="category-cards">
+                            <div class="category-card">
+                                <div class="category-card__label">Small TVs</div>
+                                <div class="category-card__title">&lt; 40"</div>
+                                <div class="category-card__value">42W</div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-card__label">Medium TVs</div>
+                                <div class="category-card__title">40"–60"</div>
+                                <div class="category-card__value">88W</div>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-card__label">Large TVs</div>
+                                <div class="category-card__title">&gt; 60"</div>
+                                <div class="category-card__value">148W</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p class="footer__text">&copy; 2026 Quang Huy Tran — COS30045 Data Visualisation</p>
+            <p class="footer__genai">GenAI tools (Antigravity/Gemini) were used to assist with code generation and design ideation for this project.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+% =====================================================================================================
+\section{Introduction}
+% =====================================================================================================
+
+\subsection{Background and Motivation}
+
+Road crashes are one of the main causes of injury hospitalisation in Australia. Deaths get most of the public
+attention, but non-fatal injuries put a larger and longer burden on patients, families and hospitals. The
+\emph{National Road Safety Strategy 2021--30} therefore commits governments to reducing serious injuries by at least
+30\% by 2030, not only deaths \refto{nrss}{(Australian Government, 2021)}.
+
+Most summaries of road injury count admissions. An admission count treats a one-night stay and a six-week stay as the
+same event. The Bureau of Infrastructure and Transport Research Economics (BITRE) also reports bed days, the days
+of admitted hospital care \refto{bitre-data}{(BITRE, 2023a)}. When we compared the two, we could see which road users need more hospital care than
+their number of admissions suggests. Pedestrians stand out: in 2021 they were 5.9\% of road-injury admissions but
+11.4\% of the days those patients spent in hospital. On an average day that year, 62 hospital beds in Australia were
+filled by people injured while walking (Section~\ref{sec:exploration}).
+
+Clinical research also suggests that age matters among pedestrians. At one United States trauma centre, older
+pedestrians struck by vehicles had higher mortality, more intensive-care admissions and more discharges to nursing
+facilities than younger ones, although their hospital stays were not significantly longer \refto{mcelroy}{(McElroy et al., 2013)}. We use that
+study only as context on health outcomes, not as evidence about bed days in Australia.
+
+\paragraph{Target audience.} The primary audience is road-safety and public-health practitioners: people in state road
+authorities, local councils and health departments who need a defensible comparison of where the hospital burden of
+road injury falls and where action could reduce it. The secondary audience is journalists and the interested public,
+who need one clear headline, a reason to care, and a way to see where they themselves fit (the website lets every
+reader mark their own age group).
+
+\paragraph{The problem the visualisation addresses.} Ranking road users by admissions alone under-ranks pedestrians,
+because it hides how long they stay. A practitioner who sets priorities from admission counts would see pedestrians
+as a small group (about one admission in seventeen) and could miss that they fill about one hospital bed in nine. Our
+visualisation makes this hidden burden visible, shows that it is not caused by deaths or by changes in counting,
+and splits it into parts that point to different responses.
+
+\paragraph{User tasks.} Using \refto{brehmer}{Brehmer and Munzner's (2013)} typology of abstract tasks, users will:
+\begin{itemize}
+  \item summarise the pedestrian gap between bed days and admissions over 2011--2021;
+  \item compare road-user groups, age groups and vehicles on shares, rates and days per case;
+  \item identify the groups and seasons with the highest burden, and their own age group within them;
+  \item verify that the gap is not caused by deaths or by changes in how cases and bed days are counted.
+\end{itemize}
+
+\subsection{Visualisation Purpose}
+
+The central question is: how much larger is the pedestrian share of hospital bed days than its share of
+road-injury admissions, and where does that extra burden come from? The website answers it as one story in three
+parts (Section~\ref{sec:website}):
+\begin{itemize}
+  \item The big picture (RQ1--RQ3): the gap exists in every year from 2011 to 2021 and is not caused by deaths.
+  \item Part A, why stays are long (RQ4--RQ5): older pedestrians, and pedestrians hit by heavier vehicles,
+        stay longest.
+  \item Part B, why there are many cases (RQ6--RQ7): pedestrian admissions rise every winter, and children and
+        young adults make up half of all cases.
+\end{itemize}
+The split follows a simple identity: bed days = number of cases $\times$ days per case. Part A explains the
+second term and Part B the first, so every story supports the same headline. Table~\ref{tab:rq} lists the research
+questions, the part of the story each supports, its task type and the data it needs.
+
+\begin{nearfloat}{table}
+\centering\small
+\caption{Research questions, the part of the story each supports, task types and the data each needs.}
+\label{tab:rq}
+\begin{tabularx}{\linewidth}{@{}L{1.0cm}L{1.7cm}YL{1.7cm}L{3.2cm}@{}}
+\toprule
+\textbf{RQ} & \textbf{Story part} & \textbf{Question} & \textbf{Task type} & \textbf{Data needed} \\
+\midrule
+RQ1 & Big picture & Is the pedestrian share of bed days larger than its share of admissions in every year, 2011--2021? & Summarise & Year, road user, admissions, bed days \\
+RQ2 & Big picture & Which road-user groups use more bed days than their admission count suggests? & Compare & Road user, admissions, bed days \\
+RQ3 & Big picture & Does the pedestrian gap remain when bed days of patients who died are removed? & Verify & Died cases, died bed days (2011--2020) \\
+RQ4 & A, story 1 & Relative to population, which age groups have the highest pedestrian admission and bed-day rates, and do pedestrians stay longer than drivers of the same age? & Identify; compare & Age group, road user, ABS population \\
+RQ5 & A, story 2 & How does the hospital stay of a pedestrian vary with the vehicle that hit them? & Compare & Counterparty, admissions, bed days (2016--2021) \\
+RQ6 & B, story 3 & Do pedestrian admissions follow a seasonal pattern that other road injuries do not? & Identify & Month, admissions (2011--2019) \\
+RQ7 & B, story 4 & Which age groups make up most pedestrian cases, and for which is walking the largest share of road injuries? & Identify & Age group, road user, admissions (2021) \\
+\bottomrule
+\end{tabularx}
+\end{nearfloat}
+
+\paragraph{Benefits and impact on decision-making.} The visualisation helps decision-makers in three ways.
+\begin{enumerate}
+  \item It shows that ranking road users by admissions alone under-ranks pedestrians, and it points to bed days, which
+        measure the hospital time an injury takes up, something an admission count cannot show.
+  \item It shows where the burden concentrates (older people, heavier vehicles, winter, children and young adults), so
+        that effort can be aimed at the groups and settings that fill the most beds.
+  \item Each story ends with practical responses drawn from road-safety research, each linked to its source, and the
+        calculator translates a target (the national 30\% reduction in serious injuries) into hospital beds freed each
+        day, a unit that practitioners and the public both understand.
+\end{enumerate}
+The data describe hospital use only. They show who, when and by what vehicle, but they cannot show why a group
+stays longer or prove that any response works. We take those claims from the cited literature, and the website says so.

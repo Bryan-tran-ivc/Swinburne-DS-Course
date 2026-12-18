@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Few cases, long stays — pedestrian road injuries in Australia</title>
+  <meta name="description" content="Hospitalised injuries from road crashes in Australia, 2011–2021. Pedestrians are a small share of admissions but a much larger share of hospital bed days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to story</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#hero">Few cases, long stays</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Story">
+        <a href="#hero">Headline</a>
+        <a href="#big-picture">Big picture</a>
+        <a href="#bridge">The split</a>
+        <a href="#part-a">Longer stays</a>
+        <a href="#part-b">More cases</a>
+        <a href="#what-can-be-done">What can be done</a>
+        <a href="#about">About the data</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="load-status" class="load-status" hidden>Loading data…</p>
+
+  <main id="main">
+    <header class="hero" id="hero">
+      <p class="kicker">Hospitalised road injuries in Australia · 2011–2021</p>
+      <h1>Few cases, long stays</h1>
+      <div class="hero-number">
+        <strong id="hero-beds">62</strong>
+        <span>hospital beds filled, on an average day in 2021, by people injured while walking</span>
+      </div>
+      <p class="lede" id="hero-share">In 2021 pedestrians were 5.9% of road-injury admissions but 11.4% of bed days.</p>
+      <p class="lede">Counting admissions treats a one-night stay and a six-week stay as the same event. Bed days show where the hospital burden actually falls.</p>
+    </header>
+
+    <section class="section" id="big-picture">
+      <article class="story story--chart-right">
+        <div class="copy">
+          <p class="kicker">The big picture · RQ1–RQ3</p>
+          <h2>The pedestrian gap is there in every year</h2>
+          <p>From 2011 to 2021, pedestrians’ share of bed days stayed between 1.6 and 2.2 times their share of admissions. The admission share fell slowly, from 8.1% to 5.9%.</p>
+          <p>The bed-day share peaks in 2016–2017, after a July 2015 change in how transfers and rehabilitation days are counted. That rise should not be read as a real trend. Hover a dashed line for the counting change.</p>
+          <p>Removing bed days of patients who died in care changes the pedestrian bed-day share by less than 0.1 percentage points in every year from 2011 to 2020. The death fields are blank in 2021, so that year cannot be checked.</p>
+          <div class="response">
+            <h4>What can be done</h4>
+            <p>Count bed days, not only cases, when setting road-safety priorities. A 30% cut in pedestrian bed days, in line with the national target for serious injuries, would free about 19 beds a day.</p>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="chart-head">
+            <div>
+              <h3>Pedestrian share of bed days stays above admissions</h3>
+              <p>Share of all traffic hospitalisations, Australia, 2011–2021</p>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <label>
+              <input type="checkbox" id="chart-a-deaths">
+              Remove bed days of deaths (2011–2020)
+            </label>
+          </div>
+          <div class="chart-legend"></div>
+          <div class="chart-frame" id="chart-a"></div>
+          <button class="text-btn" type="button" data-table="a" aria-expanded="false">Show data table</button>
+          <div class="data-table" id="table-a" hidden><table></table></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="bridge">
+      <p class="kicker">The split</p>
+      <h2>Bed days = number of cases × days per case</h2>
+      <div class="bridge">
+        <div>
+          <p>The extra burden has two sources. Older pedestrians, and pedestrians hit by heavier vehicles, stay longest. Winter, and children and young adults, add cases rather than days.</p>
+          <p>The chart shows that the age mix of cases is not the age mix of bed days. People under 40 are half of pedestrian admissions but only a third of pedestrian bed days.</p>
+        </div>
+        <div class="bridge-actions">
+          <a href="#part-a"><strong>Longer stays</strong><span>Part A · older people and heavier vehicles</span></a>
+          <a href="#part-b"><strong>More cases</strong><span>Part B · winter and younger pedestrians</span></a>
+        </div>
+      </div>
+      <div class="viz" style="margin-top:28px">
+        <div class="chart-head">
+          <div>
+            <h3>Younger people make the cases; older people make the bed days</h3>
+            <p>Share of pedestrian admissions and bed days by age group, 2021</p>
+          </div>
+        </div>
+        <div class="chart-legend"></div>
+        <div class="chart-frame" id="chart-b"></div>
+        <button class="text-btn" type="button" data-table="b" aria-expanded="false">Show data table</button>
+        <div class="data-table" id="table-b" hidden><table></table></div>
+      </div>
+    </section>
+
+    <div class="part-band part-a" id="part-a">
+      <div class="section">
+        <p class="kicker">Part A · why stays are long</p>
+        <p class="formula">Bed days = cases × <em>days per case</em></p>
+      </div>
+    </div>
+
+    <section class="section">
+      <article class="story story--chart-left">
+        <div class="viz">
+          <div class="chart-head">
+            <div>
+              <h3>People aged 75+ have 2.7 times the average bed-day rate</h3>
+              <p>Pedestrian rates per 100,000 people, Australia, 2021</p>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <div class="segmented" role="group" aria-label="Rate measure">
+              <button type="button" data-chart-c="admissionRate" aria-pressed="false">Admissions</button>
+              <button type="button" class="is-active" data-chart-c="bedDayRate" aria-pressed="true">Bed days</button>
+            </div>
+          </div>
+          <div class="chart-legend"></div>
+          <div class="chart-frame" id="chart-c"></div>
+          <button class="text-btn" type="button" data-table="c" aria-expanded="false">Show data table</button>
+          <div class="data-table" id="table-c" hidden><table></table></div>
+        </div>
+        <div class="copy">
+          <p class="kicker">Story 1 · RQ4</p>
+          <h3>Older pedestrians carry the heaviest burden</h3>
+          <p>Relative to population, people aged 75 and over have the highest pedestrian admission rate (14.7 per 100,000) and by far the highest bed-day rate: 236 bed days per 100,000, 2.7 times the all-ages rate of 89.</p>
+          <p>People aged 65 and over are 22.2% of pedestrian admissions but 36.2% of pedestrian bed days. Within every broad adult age group, pedestrians also use more bed days per case than car drivers.</p>
+          <div class="response">
+            <h4>What can be done</h4>
+            <p>Longer crossing times for slower walkers, and awareness for drivers and older people. The 75+ population is still growing, so the number of cases can stay high even if rates fall.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="story story--chart-right">
+        <div class="copy">
+          <p class="kicker">Story 2 · RQ5</p>
+          <h3>Trucks, buses and trains mean the longest stays</h3>
+          <p>Between 2016 and 2021, a pedestrian hit by a car, ute or van stayed 10.2 days per admission; one hit by a truck or bus stayed 22.0 days, and one hit by a train 26.3 days.</p>
+          <p>Trucks and buses caused 3.9% of pedestrian admissions but 8.0% of pedestrian bed days. Cars, utes and vans still cause 88% of pedestrian admissions. Use the drop-down to check that the pattern is not only an age effect. Combinations with fewer than 20 cases are not shown as bars.</p>
+          <div class="response">
+            <h4>What can be done</h4>
+            <p>Trucks with blind-spot systems, side underrun protection and automatic braking on city routes; lower speeds where people walk. These responses come from road-safety research, not from the hospital data.</p>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="chart-head">
+            <div>
+              <h3>Trucks, buses and trains mean the longest stays</h3>
+              <p>Bed days per pedestrian admission by vehicle, 2016–2021</p>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <label>
+              Age group
+              <select id="chart-d-age">
+                <option value="all">All ages</option>
+                <option value="0-7">0–7</option>
+                <option value="8-16">8–16</option>
+                <option value="17-25">17–25</option>
+                <option value="26-39">26–39</option>
+                <option value="40-64">40–64</option>
+                <option value="65-74">65–74</option>
+                <option value="75+">75+</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-legend"></div>
+          <div class="chart-frame" id="chart-d"></div>
+          <button class="text-btn" type="button" data-table="d" aria-expanded="false">Show data table</button>
+          <div class="data-table" id="table-d" hidden><table></table></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="part-band part-b" id="part-b">
+      <div class="section">
+        <p class="kicker">Part B · why there are many cases</p>
+        <p class="formula">Bed days = <em>cases</em> × days per case</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <article class="story story--chart-left">
+        <div class="viz">
+          <div class="chart-head">
+            <div>
+              <h3>Pedestrian admissions rise every winter</h3>
+              <p>Seasonal index, 2011–2019 (100 = average season). Year-by-year view uses pedestrian share of admissions.</p>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <div class="segmented" role="group" aria-label="Season view">
+              <button type="button" class="is-active" data-chart-e="average" aria-pressed="true">Average</button>
+              <button type="button" data-chart-e="year" aria-pressed="false">Year by year</button>
+            </div>
+          </div>
+          <div class="chart-legend"></div>
+          <div class="chart-frame" id="chart-e"></div>
+          <button class="text-btn" type="button" data-table="e" aria-expanded="false">Show data table</button>
+          <div class="data-table" id="table-e" hidden><table></table></div>
+        </div>
+        <div class="copy">
+          <p class="kicker">Story 3 · RQ6</p>
+          <h3>Winter adds cases, not longer stays</h3>
+          <p>Averaged over 2011–2019, pedestrian admissions in winter were 12% above the average season and summer admissions 13% below it. All road-injury admissions were slightly below average in winter.</p>
+          <p>Winter’s pedestrian share is above summer’s in all eleven years from 2011 to 2021. Winter cases are not more severe: 10.1 bed days per case in 2016–2019, against 11.3 in summer.</p>
+          <div class="response">
+            <h4>What can be done</h4>
+            <p>Lighting at crossings, and campaigns for drivers and pedestrians from autumn to winter. Season also brings school holidays and wet weather; the pattern is strong, not proof that darkness is the cause.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="story story--chart-right">
+        <div class="copy">
+          <p class="kicker">Story 4 · RQ7</p>
+          <h3>Children and young adults make up half of all cases</h3>
+          <p>People under 40 were 51.2% of pedestrian admissions in 2021 but only 34.1% of pedestrian bed days, because their stays are shorter.</p>
+          <p>For young children, walking is a large share of road risk: 17.4% of all road-injury admissions of children aged 0–7 were pedestrians, three times the all-ages share of 5.9%. Their stays are short (3.2 to 3.5 days), so this story is about the number of cases rather than bed days.</p>
+          <div class="response">
+            <h4>What can be done</h4>
+            <p>Awareness aimed at parents and at young adults’ phone use, combined with other measures. The hospital data show who is admitted, not why a crossing failed.</p>
+          </div>
+        </div>
+        <div class="viz">
+          <div class="chart-head">
+            <div>
+              <h3>Walking is a large share of road risk for young children</h3>
+              <p>Pedestrian share of each age group’s road-injury admissions, 2021</p>
+            </div>
+          </div>
+          <div class="chart-legend"></div>
+          <div class="chart-frame" id="chart-f"></div>
+          <button class="text-btn" type="button" data-table="f" aria-expanded="false">Show data table</button>
+          <div class="data-table" id="table-f" hidden><table></table></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="what-can-be-done">
+      <p class="kicker">Responses</p>
+      <h2>Where the burden concentrates, and what research suggests</h2>
+      <p>The BITRE data describe hospital use only. They show who, when and by what vehicle. The responses below come from the cited road-safety literature, not from a causal test in this dataset.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Count bed days</h3>
+          <p>Ranking road users by admissions alone under-ranks pedestrians. A 30% cut in pedestrian bed days would free about 19 beds a day.</p>
+        </article>
+        <article class="card">
+          <h3>Older people</h3>
+          <p>75+: 236 bed days per 100,000. Longer crossing times for slower walkers.</p>
+        </article>
+        <article class="card">
+          <h3>Heavier vehicles</h3>
+          <p>Trucks and buses: 22.0 bed days per case against 10.2 for cars. Safer freight vehicles and lower urban speeds.</p>
+        </article>
+        <article class="card">
+          <h3>Winter, children, young adults</h3>
+          <p>Lighting and seasonal campaigns; awareness for parents and for phone use among young adults.</p>
+        </article>
+      </div>
+      <p><a href="#big-picture">Back to the big picture</a></p>
+    </section>
+
+    <section class="section about" id="about">
+      <h2>About the data</h2>
+      <p>Source: Bureau of Infrastructure and Transport Research Economics (BITRE), Hospitalised injury, September 2023 edition, calendar years 2011–2021, from the AIHW National Hospital Morbidity Database. Population denominators: ABS Table 59, estimated resident population by single year of age at 30 June 2021.</p>
+      <p>A case is a hospital separation that meets BITRE’s inclusion rules. Bed days include transfers and changes in care type. Small cells (under 20 cases) are not drawn as bars. The First Nations workbook is not used. Remoteness is where the patient lives, not where the crash happened.</p>
+      <p>Three counting changes break the time series: Victoria in 2012, national bed-day rules in July 2015, and New South Wales in June 2017. The vehicle analysis starts in 2016. Season averages use 2011–2019, before COVID-19 restrictions.</p>
+      <p>Team MienTayDuo: Tran Quang Huy (106212636) and Chung Hien Thong (106212681). COS30045 Data Visualisation, Swinburne University of Technology / Swinburne Vietnam. Tutor: Dr. Chiem Tri Quang.</p>
+      <p>Generative AI (Claude in Cursor) was used to implement this website from the team’s Stand-up 2 design book, KNIME workflow outputs and slides. Both students are responsible for the content and the figures.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section">
+      <p>Data: BITRE 2023; ABS 2026. Colour rule: blue = admissions, orange = bed days, grey = comparison group.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

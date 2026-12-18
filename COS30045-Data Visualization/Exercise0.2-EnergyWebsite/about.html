@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Appliance Energy Consumption</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav">
+        <div class="nav__container">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/img/logo.png" alt="Energy Logo">
+                <span class="nav__logo-text">EnergyAU</span>
+            </a>
+
+            <button class="nav__toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav__links">
+                <li><a href="index.html" class="nav__link">Home</a></li>
+                <li><a href="televisions.html" class="nav__link">Televisions</a></li>
+                <li><a href="about.html" class="nav__link nav__link--active">About Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== PAGE HEADER ==================== -->
+        <section class="page-header">
+            <h1>About This Project</h1>
+            <p>A COS30045 Data Visualisation Project at Swinburne University of Technology</p>
+        </section>
+
+        <!-- ==================== PROFILE & GOALS ==================== -->
+        <section class="section">
+            <div class="about-grid">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-card__avatar">👤</div>
+                    <div class="profile-card__info">
+                        <h3>Quang Huy Tran</h3>
+                        <p class="student-id">Student ID: 106212636</p>
+                        <p>
+                            I'm a student at Swinburne University of Technology, studying Data Visualisation 
+                            as part of my coursework. I'm passionate about turning raw data into meaningful, 
+                            interactive visual stories that help people make better decisions — particularly 
+                            in the area of energy consumption and sustainability.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project Goals -->
+                <div class="goals-card">
+                    <h3>Project Goals</h3>
+                    <ul class="goals-list">
+                        <li>Visualise Australian household appliance energy data to reveal consumption patterns</li>
+                        <li>Raise awareness about energy efficiency and its environmental impact</li>
+                        <li>Build foundational web development skills using HTML, CSS, and JavaScript</li>
+                        <li>Develop interactive data visualisations using the D3.js library</li>
+                        <li>Practice data processing, transformation, and storytelling through charts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ==================== TECHNOLOGIES USED ==================== -->
+            <h2 class="section__title">Technologies Used</h2>
+            <div class="section__divider"></div>
+
+            <div class="tech-stack">
+                <div class="tech-badge">
+                    <div class="tech-badge__icon">🌐</div>
+                    <div class="tech-badge__name">HTML5</div>
+                </div>
+                <div class="tech-badge">
+                    <div class="tech-badge__icon">🎨</div>
+                    <div class="tech-badge__name">CSS3</div>
+                </div>
+                <div class="tech-badge">
+                    <div class="tech-badge__icon">⚙️</div>
+                    <div class="tech-badge__name">JavaScript</div>
+                </div>
+                <div class="tech-badge">
+                    <div class="tech-badge__icon">📊</div>
+                    <div class="tech-badge__name">D3.js</div>
+                </div>
+            </div>
+
+            <!-- ==================== DATA SOURCES ==================== -->
+            <div class="data-sources">
+                <h3>Data Sources</h3>
+                <p>References to relevant Australian energy data sources:</p>
+                <ul>
+                    <li>
+                        <a href="https://www.energyrating.gov.au/" target="_blank" rel="noopener">
+                            Energy Rating — Australian Government
+                        </a>
+                        — Appliance energy star ratings and consumption data
+                    </li>
+                    <li>
+                        <a href="https://www.aer.gov.au/" target="_blank" rel="noopener">
+                            Australian Energy Regulator (AER)
+                        </a>
+                        — Energy market data and consumer information
+                    </li>
+                    <li>
+                        <a href="https://www.energy.gov.au/" target="_blank" rel="noopener">
+                            Department of Climate Change, Energy, the Environment and Water
+                        </a>
+                        — National energy statistics and policies
+                    </li>
+                    <li>
+                        <a href="https://www.abs.gov.au/" target="_blank" rel="noopener">
+                            Australian Bureau of Statistics (ABS)
+                        </a>
+                        — Household energy consumption surveys
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ==================== GENAI ACKNOWLEDGEMENT ==================== -->
+            <div class="genai-ack">
+                <h3>🤖 Generative AI Acknowledgement</h3>
+                <p>
+                    Generative AI tools (specifically Google Gemini via Antigravity) were used in the 
+                    development of this website. AI was used to assist with:
+                </p>
+                <ul style="margin-top: 0.75rem; padding-left: 1.5rem; list-style: disc; color: var(--primary-brown);">
+                    <li>UI/UX design ideation and layout planning</li>
+                    <li>CSS styling and responsive design patterns</li>
+                    <li>JavaScript logic scaffolding for the energy calculator and FAQ accordion</li>
+                    <li>Content generation for placeholder text and FAQ answers</li>
+                </ul>
+                <p style="margin-top: 0.75rem;">
+                    All AI-generated code was reviewed, understood, and adapted by the developer. The 
+                    developer takes full responsibility for the final implementation and can explain all 
+                    code and design decisions.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p class="footer__text">&copy; 2026 Quang Huy Tran — COS30045 Data Visualisation</p>
+            <p class="footer__genai">GenAI tools (Antigravity/Gemini) were used to assist with code generation and design ideation for this project.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

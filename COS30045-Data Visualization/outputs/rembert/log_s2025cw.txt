@@ -1,0 +1,37 @@
+[s2025cw    0.0m] model dir: /kaggle/input/models/aisuko/rembert/transformers/default/1 Tesla T4
+[s2025cw    0.2m] tokenized; len p50/p90: [ 70. 257.]
+Loading weights:   0%|          | 0/521 [00:00<?, ?it/s]Loading weights: 100%|██████████| 521/521 [00:00<00:00, 10452.46it/s]
+[transformers] [1mRemBertForSequenceClassification LOAD REPORT[0m from: /kaggle/input/models/aisuko/rembert/transformers/default/1
+Key               | Status  | 
+------------------+---------+-
+classifier.bias   | MISSING | 
+classifier.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[s2025cw    7.1m] gradient checkpointing on
+[s2025cw    7.1m] ep0 step0/1575 loss 0.9235 nan=0
+[s2025cw    9.5m] ep0 step300/1575 loss 0.7918 nan=0
+[s2025cw   11.9m] ep0 step600/1575 loss 0.6125 nan=0
+[s2025cw   14.4m] ep0 step900/1575 loss 0.5143 nan=0
+[s2025cw   16.9m] ep0 step1200/1575 loss 0.4494 nan=0
+[s2025cw   19.3m] ep0 step1500/1575 loss 0.4097 nan=0
+[s2025cw   20.0m] epoch 0: VAL macro-F1 0.9344 (778s, nan=0)
+[s2025cw   20.9m] saved best logits
+[s2025cw   20.9m] ep1 step0/1575 loss 0.5009 nan=0
+[s2025cw   23.4m] ep1 step300/1575 loss 0.1298 nan=0
+[s2025cw   25.8m] ep1 step600/1575 loss 0.1333 nan=0
+[s2025cw   28.2m] ep1 step900/1575 loss 0.1282 nan=0
+[s2025cw   30.7m] ep1 step1200/1575 loss 0.1199 nan=0
+[s2025cw   33.0m] ep1 step1500/1575 loss 0.1132 nan=0
+[s2025cw   33.9m] epoch 1: VAL macro-F1 0.9614 (780s, nan=0)
+[s2025cw   34.8m] saved best logits
+[s2025cw   34.8m] ep2 step0/1575 loss 0.0001 nan=0
+[s2025cw   37.2m] ep2 step300/1575 loss 0.0132 nan=0
+[s2025cw   39.5m] ep2 step600/1575 loss 0.0243 nan=0
+[s2025cw   42.0m] ep2 step900/1575 loss 0.0240 nan=0
+[s2025cw   44.3m] ep2 step1200/1575 loss 0.0207 nan=0
+[s2025cw   46.9m] ep2 step1500/1575 loss 0.0205 nan=0
+[s2025cw   47.7m] epoch 2: VAL macro-F1 0.9812 (775s, nan=0)
+[s2025cw   48.6m] saved best logits
+[s2025cw   48.6m] done. best epoch 2 VAL macro-F1 0.9812
