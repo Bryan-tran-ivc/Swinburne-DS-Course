@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Secrets: database passwords and other local settings (backend/.env.example is the committed template)
+.env
+.env.*
+!.env.example
+# Run-time files (an old SQLite database from before PostgreSQL, uploads)
+backend/var/
+backend/ml/checkpoint/catboost_info/
+# Node
+node_modules/
+dist/
+# Editors and operating systems
+.DS_Store
+.vscode/

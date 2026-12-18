@@ -1,0 +1,129 @@
+{
+ "built_utc": "2026-11-10T02:42:38+00:00",
+ "build_seconds": 95,
+ "seed": 42,
+ "source": "Assignment2/FraudLens-ML",
+ "source_commit": "55968ef",
+ "files": {
+  "catalog.json": {
+   "sha256": "0044dd42c4fd96e5fee61ce9b396e3fc53e7be3728edbb74358a8316cbf2129d",
+   "bytes": 58792
+  },
+  "cluster_profiles.json": {
+   "sha256": "b1b3c63394e68081fc45ac845078fb9ab7679a825042c6b3dc7444492b34a516",
+   "bytes": 9020
+  },
+  "replay/baf.csv": {
+   "sha256": "acb2db412212816367790bf664dd99496e348dfec92f14112a46f2c1afb65c9a",
+   "bytes": 466911
+  },
+  "replay/banksim.csv": {
+   "sha256": "2635af675658e9749b2fd5d230044791105bd4f4b2dce17c2c0adc970cb3d98c",
+   "bytes": 282321
+  },
+  "replay/ieee_cis.csv": {
+   "sha256": "aa4e3a8135f423812e0bb332761c2f96c431458656e738933107352260478638",
+   "bytes": 4031138
+  },
+  "replay/ieee_cis__optimized.csv": {
+   "sha256": "fdc124e3311b25081927a96395d276fbd3a9efdde1bfde95335a981e2b965271",
+   "bytes": 3224657
+  },
+  "replay/sparkov.csv": {
+   "sha256": "5bfcf1e05c570e02383a2a0104aa6f7aa6b3761626ebc498bbc366dabf033a20",
+   "bytes": 333928
+  },
+  "replay/ulb.csv": {
+   "sha256": "7fea0cc8cb38009e3e12db70deb8674902e8b87545e42d4ef6dede222add12c7",
+   "bytes": 1627520
+  },
+  "replay/xente.csv": {
+   "sha256": "493129e98fdcf71b080ea36a4490368dd04ae81d272b1d28ce69cc7452d96ec2",
+   "bytes": 363912
+  },
+  "replay/xente__optimized.csv": {
+   "sha256": "e62dfc23ba2b7bfe9d1bd01024c2512db69dd4a3a1f9813d9a09466d5f4255fb",
+   "bytes": 219974
+  },
+  "samples/baf.csv": {
+   "sha256": "cfb6055ec544e3b80577a834c0359fb51ee0eb973934ee30c0831dab8f9773d7",
+   "bytes": 9699
+  },
+  "samples/banksim.csv": {
+   "sha256": "084d97b290cecf7da2e6dc030e3dac2cbe3eaca90974579c2a2306ef5c2958e3",
+   "bytes": 5535
+  },
+  "samples/ieee_cis.csv": {
+   "sha256": "e2e73e9a9253d201b66c4c7d1633d7cde55c511e3b86eea2c3a19fce9ada7fcc",
+   "bytes": 81847
+  },
+  "samples/ieee_cis__optimized.csv": {
+   "sha256": "aef596026da31b1062d6c85ae334d9d336f1522b9592c54d661582f3e014fe02",
+   "bytes": 65475
+  },
+  "samples/sparkov.csv": {
+   "sha256": "a17921ff39d10a85666937eae6f5e7ca1d4ba4c59c9c1bfea09ecda0e75c7ae7",
+   "bytes": 6608
+  },
+  "samples/ulb.csv": {
+   "sha256": "ba51341eecd8fdf6e2deaf6c730a031932dbe972cacca6f636cfb5cf4fb51fb0",
+   "bytes": 32263
+  },
+  "samples/xente.csv": {
+   "sha256": "eedad99677a4dbbcaa8e6da48bef23dda2c07e381bdbcd336fe47130fed0d63c",
+   "bytes": 7240
+  },
+  "samples/xente__optimized.csv": {
+   "sha256": "d739116745ca71658bb8d732372d1ace432d0b53b7fbf756f5ed9881cfe5f215",
+   "bytes": 4417
+  },
+  "schema/baf.json": {
+   "sha256": "fc0edbca4a99f602a4ec73370801c62e18c38fce9677d52de933e1cd10eeca68",
+   "bytes": 13188
+  },
+  "schema/banksim.json": {
+   "sha256": "eae3d22631a07eeb05566972d1a63c8223302f7da792b1da5a74d3fdbe957f91",
+   "bytes": 7127
+  },
+  "schema/ieee_cis.json": {
+   "sha256": "b8e79dd96418aec0a8731d604da4bfbedcbdebd2c517ea1f3be825e32cb1398d",
+   "bytes": 41189
+  },
+  "schema/sparkov.json": {
+   "sha256": "d805bdfeeb1e669696cd56df680aaf563e2053e7198d262b6f129f7e6be82d0f",
+   "bytes": 7182
+  },
+  "schema/ulb.json": {
+   "sha256": "ef89ff7a86af3bcee6f844a485d52f8c17e74e963d00244d7ed7a1f18e47cf51",
+   "bytes": 11976
+  },
+  "schema/xente.json": {
+   "sha256": "85b70471049f5c9dbfe403805c02a4f51fd0676e4a3120b5efba844a9fd26e4e",
+   "bytes": 7905
+  },
+  "validation_scores/baf.npz": {
+   "sha256": "37c0137cb46b03307d97b575c36eea5ab1a043494fe4ce79854ce2668404cbb2",
+   "bytes": 2369971
+  },
+  "validation_scores/banksim.npz": {
+   "sha256": "f20718d2ab72ce709441f9990785b44d0a8b29d5d9635d21ff89f1c4362a046b",
+   "bytes": 2586352
+  },
+  "validation_scores/ieee_cis.npz": {
+   "sha256": "eb4d40d4e58ceeb91ed4dbcc09e4b4472824fa30c9ab29e581b6e82180f93bf3",
+   "bytes": 4238388
+  },
+  "validation_scores/sparkov.npz": {
+   "sha256": "65d5ec1bd6db943f903c3daa9a5fcae100ec307784e608eebf5472b2500bf3dc",
+   "bytes": 5658799
+  },
+  "validation_scores/ulb.npz": {
+   "sha256": "b348d1027a17dac6e848b155e59765cab61f675713d7e6139e7f1caddf2a5833",
+   "bytes": 1033393
+  },
+  "validation_scores/xente.npz": {
+   "sha256": "fabf984a547786b877b6c6db9362b4525605af8e8606a03fe3f5d40863f2452c",
+   "bytes": 399712
+  }
+ }
+}

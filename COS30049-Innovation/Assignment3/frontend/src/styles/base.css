@@ -1,0 +1,75 @@
+/*
+ * base.css - reset, element defaults, typography, focus style and layout helpers.
+ * Component-specific styles live in components.css; the app shell in layout.css.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Never allow sideways scrolling of the whole page; wide content scrolls inside its own box. */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { margin: 0 0 var(--space-3); line-height: 1.18; }
+h1 { font-size: var(--text-2xl); font-weight: 615; letter-spacing: -.055em; line-height: 1.05; }
+h2 { font-size: var(--text-xl); font-weight: 640; letter-spacing: -.028em; }
+h3 { font-size: var(--text-lg); font-weight: 630; letter-spacing: -.015em; }
+h4 { font-size: var(--text-md); font-weight: 630; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd { font-family: var(--font-mono); font-size: .88em; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page { width: 100%; max-width: var(--page-max); margin: 0 auto; padding: clamp(1.65rem, 3.3vw, 3rem) var(--gutter) var(--space-7); }
+.page-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: clamp(1.35rem, 2.5vw, 2.1rem); padding-bottom: 1.3rem; border-bottom: 1px solid var(--color-border); }
+.page-header__copy { min-width: 0; flex: 1 1 22rem; }
+.page-header h1 { margin-bottom: .45rem; text-wrap: balance; }
+.page-header__back { display: inline-flex; align-items: center; gap: .3rem; margin-bottom: .65rem; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent); text-decoration: none; }
+.page-header__back:hover { text-decoration: underline; }
+.page-header__description { color: var(--color-muted); font-size: 1.1rem; line-height: 1.45; max-width: 65ch; margin: 0; }
+.page-header__actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+@media (max-width: 559px) { .page-header__description { font-size: 1rem; } }
+
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.page > .stack { gap: var(--space-5); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+.grid-kpi { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.grid-kpi > * { min-width: 0; }
+@media (max-width: 580px) { .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; } }
+
+/* Two or three panels side by side on wide screens, stacked below 900 px. */
+.layout-2 { display: grid; gap: var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.layout-3 { display: grid; gap: var(--space-5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.layout-main-side { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+@media (max-width: 899px) {
+  .layout-2, .layout-3, .layout-main-side { grid-template-columns: minmax(0, 1fr); }
+}
+
+.muted { color: var(--color-muted); }
+.text-sm { font-size: var(--text-sm); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* A link that leads somewhere else in the app: inline text and a directional icon. */
+.link-arrow { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--weight-semibold); }
+.link-arrow .icon { color: var(--color-accent); transition: transform var(--transition); }
+.link-arrow:hover .icon { transform: translateX(3px); }
+
+/* Scroll reveal (useReveal): content fades up the first time it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { transition: opacity 220ms ease-out min(var(--delay, 0ms), 80ms), translate 220ms ease-out min(var(--delay, 0ms), 80ms); }
+  .reveal:not(.is-visible) { opacity: 0; translate: 0 1.25rem; }
+}
+
+.auth-checking { min-height: 100dvh; display: grid; place-items: center; background: var(--color-bg); }

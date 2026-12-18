@@ -1,0 +1,24 @@
+.guide-page { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(17rem, .85fr); gap: var(--space-5); align-content: start; }
+.guide-page .page-header { grid-column: 1 / -1; margin-bottom: 0; }
+.guide-directory, .guide-questions { align-self: start; padding: clamp(1rem, 2.3vw, 1.65rem); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-panel); box-shadow: var(--shadow-panel); }
+@media (max-width: 1050px) { .guide-page { grid-template-columns: minmax(0, 1fr); } }
+.guide-page h2 { font-size: var(--text-xl); margin-bottom: 1rem; }
+.guide-tasks { display: grid; }
+.guide-task { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .8rem; padding: .9rem .25rem; border-block-end: 1px solid var(--color-border); text-decoration: none; }
+.guide-task:first-child { padding: 1rem; margin-bottom: .3rem; background: var(--color-accent-soft); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.guide-task:last-child { border-block-end: 0; }
+.guide-task:is(:hover,:focus-visible) .guide-task__copy strong { color: var(--color-accent-dark); text-decoration: underline; text-underline-offset: .18em; }
+.guide-task__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; background: var(--color-accent-soft); color: var(--color-accent); border-radius: var(--radius-sm); }
+.guide-task:first-child .guide-task__icon { color: var(--color-on-accent); background: var(--color-accent); }
+.guide-task__copy { display: grid; gap: .13rem; }
+.guide-task__copy strong { font-size: var(--text-md); }
+.guide-task__copy > span { color: var(--color-ink-soft); font-size: var(--text-sm); }
+.guide-task > .icon { color: var(--color-accent); }
+.guide-questions details p { margin: 0; color: var(--color-ink-soft); }
+.guide-questions details { border-bottom: 1px solid var(--color-border); }
+.guide-questions details:first-of-type { border-top: 1px solid var(--color-border); }
+.guide-questions summary { list-style: none; cursor: pointer; min-height: 3.65rem; padding: .85rem .25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.guide-questions summary::-webkit-details-marker { display: none; }
+.guide-questions details[open] summary, .guide-questions summary:is(:hover, :focus-visible) { color: var(--color-accent-dark); }
+.guide-questions details[open] summary .icon { transform: rotate(180deg); }
+.guide-questions details p { max-width: 71ch; padding: 0 .25rem 1.15rem; }

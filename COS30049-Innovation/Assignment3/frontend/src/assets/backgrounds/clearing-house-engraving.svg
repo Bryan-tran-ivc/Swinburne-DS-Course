@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" stroke="#403a37" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="column">
+      <path d="M-9 0H9v3H-9zm2 4H7l-2 4H-5zM-5 8l-2 58H7L5 8m-12 58h14v3H-7zm-2 3H9v3H-9z" stroke-width="1.35"/>
+      <path d="m-3 11-1 52m4-52v52m3-52 1 52" stroke-width=".8"/>
+    </g>
+    <g id="front-window">
+      <path d="M0 39V15A12 12 0 0 1 24 15v24ZM3 36V15a9 9 0 0 1 18 0v21Zm0-21h18M12 6v30m-9-12h18"/>
+      <path d="M-2 40h28v3H-2zM4 10l4 3m12-3-4 3" stroke-width=".85"/>
+    </g>
+    <g id="side-window">
+      <path d="M0 40V11a6 8 0 0 1 12 0v29zm-1 2h14M2 13h8M6 6v31m-4-11h8"/>
+      <path d="M3 7v5m5-5v5" stroke-width=".65"/>
+    </g>
+  </defs>
+  <g transform="translate(6 3) skewY(1.5)">
+    <!-- Receding wing, its pilasters and arched upper lights. -->
+    <path d="m123 12 89-10 117 32-93 24m-24-55 93 28m-91-25 76 22m-67-17 53 16" stroke-width="1.25"/>
+    <g transform="translate(232 57) skewY(-14)">
+      <path d="M0 0h98v5H0m96 0v5H0m92 0v80H0m92-4h5v6H0" stroke-width="1.6"/>
+      <path d="M2 14h88m-87 6h87M3 73h87M3 77h87M3 82h87" stroke-width=".8"/>
+      <use href="#side-window" x="9" y="25"/><use href="#side-window" x="32" y="25"/>
+      <use href="#side-window" x="55" y="25"/><use href="#side-window" x="75" y="25"/>
+      <path d="M4 12v58m22-47v47m23-47v47m22-47v47m18-58v58m-82 5v3m16-3v3m17-3v3m16-3v3m16-3v3m16-3v3"/>
+      <path d="m3 3 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2m6 2 2-2" stroke-width=".7"/>
+    </g>
+    <!-- Pediment, dentils and a fan carved above the entrance. -->
+    <path d="M13 57 123 12l116 45-1 4H14ZM23 55l100-39 103 39Zm12-2 88-32 88 32Z" stroke-width="1.6"/>
+    <path d="M21 49 123 8l110 43m-21-6L125 11M15 61h222v5H15zm5 5h211v6H20z" stroke-width="1.4"/>
+    <path d="M101 50a22 16 0 0 1 44 0Zm6-1a16 11 0 0 1 32 0Zm16-15v5m-12-2 3 4m20-4-3 4m-25 3 4 2m30-2-4 2" stroke-width=".95"/>
+    <path d="M26 68h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4m5 0h4" stroke-width="1.7"/>
+    <!-- Recessed windows and the panelled double door. -->
+    <use href="#front-window" x="54" y="86"/><use href="#front-window" x="181" y="86"/>
+    <path d="M110 143v-37a19 19 0 0 1 38 0v37Zm4-1v-36a15 15 0 0 1 30 0v36Zm1-36h28m-14-15v15m-11-10 6 7m16-7-6 7m-5 3v36" stroke-width="1.25"/>
+    <path d="M116 110h10v13h-10zm16 0h9v13h-9zm-16 18h10v11h-10zm16 0h9v11h-9z" stroke-width=".8"/>
+    <path d="M47 78h37m20 0h51m21 0h35M47 135h36m94 0h35m-162 4h30m99 0h29" stroke-width=".85"/>
+    <use href="#column" x="35" y="72"/><use href="#column" x="94" y="72"/>
+    <use href="#column" x="164" y="72"/><use href="#column" x="222" y="72"/>
+    <!-- Shallow steps turn the corner beneath the colonnade. -->
+    <path d="M21 144h212l94-22v4l-94 23H21Zm-4 5h217l97-23v5l-97 23H17Zm-5 5h224l99-23v5l-99 23H12ZM7 159h231l101-24" stroke-width="1.5"/>
+    <path d="M8 164h108m11 0h70m15 0h27l93-22M2 168h44m20 1h26m108 0h30m30-5 23-6m18-4 41-10" stroke-width=".8"/>
+  </g>
+</svg>

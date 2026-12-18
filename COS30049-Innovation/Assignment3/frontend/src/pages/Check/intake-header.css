@@ -1,0 +1,8 @@
+/* Leave room for the working controls when the payment and batch pages open on a phone. */
+@media (max-width: 560px) {
+  .intake-page .page-header--hero {
+    gap: .85rem;
+    min-height: 0;
+    padding: 1rem;
+  }
+}

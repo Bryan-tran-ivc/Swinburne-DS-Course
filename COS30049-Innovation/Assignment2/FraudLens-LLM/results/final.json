@@ -1,0 +1,17 @@
+{
+  "steps": 2397,
+  "elapsed_seconds": 13321.56,
+  "completed": true,
+  "stop_reason": "completed",
+  "steps_per_second": 0.1799,
+  "peak_gpu_allocated_gb": 6.93,
+  "peak_gpu_allocated_gb_by_rank": [
+    6.93,
+    6.93
+  ],
+  "dev_loss": 0.7046439952869201,
+  "best_dev_loss": 0.7046439952869201,
+  "test_loss": 1.4174191344820535,
+  "test_loss_fraudlens": 3.2204096708467964,
+  "test_note": "Final test only after all epochs; do not tune on it."
+}

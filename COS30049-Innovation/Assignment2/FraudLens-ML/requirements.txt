@@ -1,0 +1,28 @@
+# Exact versions the results were produced with (on Python 3.14). Includes the packages these depend on.
+# They also install on Python 3.13, the version environment.yml uses so that FraudLens-LLM can share
+# the environment; ../FraudLens-LLM/requirements.txt and PyTorch 2.14.1 install beside them unchanged.
+catboost==1.2.10
+cloudpickle==3.1.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+graphviz==0.21
+joblib==1.6.0
+kiwisolver==1.5.1
+lightgbm==4.7.0
+matplotlib==3.11.2
+narwhals==2.28.0
+numpy==2.5.4
+packaging==26.3
+pandas==3.1.1
+pillow==13.0.0
+plotly==7.1.0
+pyarrow==26.0.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scikit-learn==1.9.1
+scipy==1.18.1
+six==1.17.0
+threadpoolctl==3.7.0
+tzdata==2026.6
+xgboost==3.4.1

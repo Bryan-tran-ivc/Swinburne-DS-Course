@@ -1,0 +1,58 @@
+
+
+.monitor-layout { align-items: start; }
+
+.monitor-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-panel-alt);
+}
+.monitor-status:has(.monitor-status__text--live) { background: var(--color-accent-soft); }
+.monitor-status:has(.monitor-status__text--error) { background: var(--color-error-bg); }
+.monitor-status__text { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: var(--weight-semibold); }
+.monitor-status__text--error { color: var(--color-error-text); }
+.monitor-progress { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.monitor-progress progress { flex: 1 1 200px; height: 12px; accent-color: var(--color-accent); }
+
+.live-table { min-width: 0; }
+.live-table__held {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-accent-soft);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+/* The table scrolls inside its own box, so 100 rows never make the page endless. */
+.live-table__scroll { max-height: 34rem; overflow-y: auto; border-radius: var(--radius-md); }
+.live-table__scroll .table-scroll { position: relative; border: 0; }
+/* The long "Known outcome (demonstration data)" heading wraps instead of being cut off in the narrow card. */
+.live-table__scroll .table th { white-space: normal; }
+.live-table__scroll .table th { position: sticky; top: 0; z-index: 1; }
+
+.latest-alert__score { margin: 0; }
+.latest-alert__text { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-accent-soft); }
+
+.tally-list { margin: 0; display: flex; flex-direction: column; }
+.tally-list__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.tally-list__row:last-child { border-bottom: 0; }
+.tally-list dt { font-weight: var(--weight-regular); }
+.tally-list dd { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-light); }
+.tally-list__hint { display: block; font-size: var(--text-xs); color: var(--color-muted); font-weight: var(--weight-regular); }
+
+/* Keep each cell on one line; the table scrolls sideways inside its own box instead. */
+.live-table .table td { white-space: nowrap; }
+
+.monitor-sample { padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-panel); }
+.monitor-sample[open] { padding-bottom: var(--space-4); }
+.monitor-sample summary { padding: 0.75rem 0; font-weight: 600; cursor: pointer; color: var(--color-ink-soft); }
+.monitor-sample p { margin: 0 0 var(--space-3); }
+.monitor-rates { display: flex; flex-wrap: wrap; margin: 0; gap: var(--space-3) var(--space-6); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-panel-alt); }
+.monitor-rates dt, .monitor-scale { font-size: var(--text-sm); color: var(--color-muted); }
+.monitor-rates dd { margin: 0; font-size: var(--text-lg); font-weight: 650; font-variant-numeric: tabular-nums; }
+.monitor-speed { display: inline-block; margin-left: var(--space-2); font-weight: 650; color: var(--color-ink-soft); }
+.monitor-scale { display: flex; justify-content: space-between; }
+.monitor-status__text--live { color: var(--color-accent-dark); }

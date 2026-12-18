@@ -1,0 +1,60 @@
+.risk-composition, .metric-range, .cutoff-ruler { min-width: 0; font-variant-numeric: tabular-nums; }
+.risk-composition__top, .cutoff-ruler label, .metric-range__values, .metric-range__axis { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.risk-composition__top { flex-wrap: wrap; align-items: center; }
+.risk-composition__top p { margin: 0; color: var(--color-muted); }
+.risk-composition__top strong, .cutoff-ruler label strong { font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.instrument-switch { display: inline-flex; gap: .15rem; padding: .15rem; border: 1px solid var(--color-border); background: var(--color-panel-alt); border-radius: var(--radius-sm); }
+.instrument-switch button { border: 0; border-radius: .27rem; padding: .35rem .65rem; min-height: 2rem; background: transparent; color: var(--color-ink-soft); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.instrument-switch button[aria-pressed=true] { color: var(--color-panel); background: var(--color-ink); }
+.risk-composition__strip { display: flex; height: 2rem; border-radius: .35rem; overflow: hidden; margin-block: .9rem; }
+.risk-composition .ink-low { background: var(--color-risk-low); }
+.risk-composition .ink-medium { background: repeating-linear-gradient(45deg, transparent 0 3px, var(--color-risk-medium-text) 3px 4px), var(--color-risk-medium); }
+.risk-composition .ink-high { background: radial-gradient(var(--color-risk-high-bg) .9px, transparent 1.2px) 0 0 / 5px 5px, var(--color-risk-high); }
+.risk-composition__key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: 0; }
+.risk-composition__key dt { display: flex; align-items: center; gap: .35rem; font-size: var(--text-sm); color: var(--color-ink-soft); }
+.risk-composition__key i { height: .65rem; width: .65rem; flex: none; border-radius: .12rem; }
+.risk-composition__key dd { font-weight: 600; font-size: var(--text-lg); margin: 0; }
+.metric-range__legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--color-ink-soft); font-size: var(--text-sm); }
+.metric-range__legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.metric-range__dot, .metric-range__square { display: inline-block; width: .75rem; height: .75rem; }
+.metric-range__dot { background: var(--color-panel); border: 2px solid var(--chart-1); border-radius: 50%; }
+.metric-range__square { background: var(--chart-3); border: 1px solid var(--color-panel); }
+.metric-range ul { display: grid; gap: .8rem; list-style: none; margin: .85rem 0 .55rem; padding: 0; }
+.metric-range__values { flex-wrap: wrap; font-size: var(--text-sm); }
+.metric-range__values b { font-weight: 400; color: var(--color-muted); }
+.metric-range__track { position: relative; height: 1rem; margin-inline: .45rem; background: linear-gradient(var(--color-border),var(--color-border)) center / 100% 1px no-repeat; }
+.metric-range__join { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--chart-3); }
+.metric-range__point { position: absolute; top: 50%; transform: translate(-50%,-50%); }
+.metric-range__point.metric-range__dot { width: .95rem; height: .95rem; }
+.metric-range__axis { color: var(--color-muted); font: .75rem var(--font-mono); }
+.cutoff-ruler label { font-weight: 600; }
+.cutoff-ruler__plot { position: relative; margin: .6rem .55rem 0; height: 3.25rem; border-block: 1px solid var(--color-border); background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 10%) bottom / 100% .4rem no-repeat; }
+.cutoff-ruler__zone { position: absolute; inset: 0 0 0 auto; background: var(--color-info-bg); border-left: 2px solid var(--color-ink); }
+.cutoff-ruler__plot i { position: absolute; top: 34%; height: 40%; width: 2px; background: var(--color-border-strong); transform: translateX(-50%); }
+.cutoff-ruler__plot i.is-flagged { background: var(--chart-3); }
+.cutoff-ruler input { display: block; width: 100%; min-height: 2rem; margin: 0; accent-color: var(--color-ink); }
+.cutoff-ruler p { font-size: var(--text-sm); margin: 0; color: var(--color-ink-soft); }
+.event-trace ol { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+.event-trace li { flex: 1 0 5rem; }
+.event-trace button { display: grid; position: relative; width: 100%; gap: .2rem; border: 0; background: transparent; padding: .4rem .35rem .6rem; color: var(--color-ink-soft); text-align: start; font: inherit; cursor: pointer; }
+.event-trace button:focus-visible { outline-offset: -3px; }
+.event-trace li:not(:last-child) button::before { content: ''; position: absolute; top: .86rem; left: calc(.35rem + .85rem); right: -.35rem; height: 1px; background: var(--color-border-strong); }
+.event-trace__pin { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--color-border-strong); margin-bottom: .48rem; }
+.event-trace button[aria-pressed=true] .event-trace__pin { border-color: var(--chart-3); background: var(--chart-3); box-shadow: inset 0 0 0 2px var(--color-panel); }
+.event-trace small { font-family: var(--font-mono); font-size: .75rem; }
+.event-trace__detail { border-top: 1px solid var(--color-border); padding-top: .75rem; }
+.event-trace__detail p { margin: 0; color: var(--color-ink-soft); }
+.score-strip { min-width: 0; }
+.score-strip label { font-weight: 600; }
+.score-strip__bars { display: flex; align-items: end; gap: clamp(2px,.32vw,5px); height: 5rem; margin: .75rem .45rem 0; border-bottom: 1px solid var(--color-border-strong); background: repeating-linear-gradient(0deg, transparent 0 calc(25% - 1px), var(--color-border) calc(25% - 1px) 25%); }
+.score-strip__bars span { flex: 1; background: var(--chart-2); border-radius: 2px 2px 0 0; }
+.score-strip__bars span.is-current { background: var(--color-ink); outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.score-strip input { display: block; width: 100%; margin: 0; min-height: 2rem; accent-color: var(--color-ink); }
+.score-strip__readout { font: .8rem var(--font-mono); color: var(--color-ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .score-strip__bars span { transition: height 220ms ease-out, background-color 160ms ease; }
+  .event-trace__detail p { animation: event-trace-in 220ms ease-out; }
+  @keyframes event-trace-in { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .risk-composition__strip span { transition: width 220ms ease; }
+  .metric-range__point, .metric-range__join { transition: left 260ms ease, width 260ms ease; }
+}

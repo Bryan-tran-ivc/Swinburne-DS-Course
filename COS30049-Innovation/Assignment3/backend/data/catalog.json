@@ -1,0 +1,2243 @@
+{
+ "version": 1,
+ "source": "Assignment2/FraudLens-ML",
+ "datasets": {
+  "ulb": {
+   "key": "ulb",
+   "name": "ULB card payments",
+   "kind": "real",
+   "input_mode": "form",
+   "entity": null,
+   "currency": null,
+   "tables": {
+    "benchmark": "ulb",
+    "optimized": null
+   },
+   "final_model": "xgboost",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9996,
+       "precision": 0.9268,
+       "recall": 0.6667,
+       "f1": 0.7755,
+       "pr_auc": 0.7615,
+       "roc_auc": 0.9721,
+       "tp": 38,
+       "fp": 3,
+       "fn": 19,
+       "tn": 56903,
+       "alerts": 41
+      },
+      "test": {
+       "accuracy": 0.9995,
+       "precision": 0.9615,
+       "recall": 0.6667,
+       "f1": 0.7874,
+       "pr_auc": 0.7485,
+       "roc_auc": 0.9834,
+       "tp": 50,
+       "fp": 2,
+       "fn": 25,
+       "tn": 56885,
+       "alerts": 52
+      }
+     },
+     "is_final": false,
+     "threshold": 0.9999930249195409,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.9999965124597705
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9997,
+       "precision": 0.9556,
+       "recall": 0.7544,
+       "f1": 0.8431,
+       "pr_auc": 0.7739,
+       "roc_auc": 0.957,
+       "tp": 43,
+       "fp": 2,
+       "fn": 14,
+       "tn": 56904,
+       "alerts": 45
+      },
+      "test": {
+       "accuracy": 0.9996,
+       "precision": 0.8906,
+       "recall": 0.76,
+       "f1": 0.8201,
+       "pr_auc": 0.8199,
+       "roc_auc": 0.959,
+       "tp": 57,
+       "fp": 7,
+       "fn": 18,
+       "tn": 56880,
+       "alerts": 64
+      }
+     },
+     "is_final": false,
+     "threshold": 0.3098160430307904,
+     "max_validation_score": 0.9899377822875977,
+     "high_threshold": 0.6549080215153953
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9997,
+       "precision": 0.9149,
+       "recall": 0.7544,
+       "f1": 0.8269,
+       "pr_auc": 0.7771,
+       "roc_auc": 0.9867,
+       "tp": 43,
+       "fp": 4,
+       "fn": 14,
+       "tn": 56902,
+       "alerts": 47
+      },
+      "test": {
+       "accuracy": 0.9996,
+       "precision": 0.8906,
+       "recall": 0.76,
+       "f1": 0.8201,
+       "pr_auc": 0.8107,
+       "roc_auc": 0.9828,
+       "tp": 57,
+       "fp": 7,
+       "fn": 18,
+       "tn": 56880,
+       "alerts": 64
+      }
+     },
+     "is_final": true,
+     "threshold": 0.725325882434845,
+     "max_validation_score": 0.9999855756759644,
+     "high_threshold": 0.8626629412174225
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9996,
+       "precision": 0.9091,
+       "recall": 0.7018,
+       "f1": 0.7921,
+       "pr_auc": 0.751,
+       "roc_auc": 0.968,
+       "tp": 40,
+       "fp": 4,
+       "fn": 17,
+       "tn": 56902,
+       "alerts": 44
+      },
+      "test": {
+       "accuracy": 0.9995,
+       "precision": 0.8462,
+       "recall": 0.7333,
+       "f1": 0.7857,
+       "pr_auc": 0.7943,
+       "roc_auc": 0.9709,
+       "tp": 55,
+       "fp": 10,
+       "fn": 20,
+       "tn": 56877,
+       "alerts": 65
+      }
+     },
+     "is_final": false,
+     "threshold": 0.9112627132367958,
+     "max_validation_score": 0.9999999403953552,
+     "high_threshold": 0.9556313566183978
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.986,
+       "precision": 0.0363,
+       "recall": 0.5088,
+       "f1": 0.0678,
+       "pr_auc": 0.0225,
+       "roc_auc": 0.9384,
+       "tp": 29,
+       "fp": 769,
+       "fn": 28,
+       "tn": 56137,
+       "alerts": 798
+      },
+      "test": {
+       "accuracy": 0.9898,
+       "precision": 0.061,
+       "recall": 0.4667,
+       "f1": 0.1079,
+       "pr_auc": 0.0477,
+       "roc_auc": 0.9499,
+       "tp": 35,
+       "fp": 539,
+       "fn": 40,
+       "tn": 56348,
+       "alerts": 574
+      }
+     },
+     "is_final": false,
+     "threshold": 3.5496201157942315,
+     "max_validation_score": 20.237380981445312,
+     "high_threshold": 11.893500548619773
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ulb/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9904,
+       "precision": 0.038,
+       "recall": 0.3509,
+       "f1": 0.0685,
+       "pr_auc": 0.024,
+       "roc_auc": 0.9346,
+       "tp": 20,
+       "fp": 507,
+       "fn": 37,
+       "tn": 56399,
+       "alerts": 527
+      },
+      "test": {
+       "accuracy": 0.9929,
+       "precision": 0.0633,
+       "recall": 0.32,
+       "f1": 0.1057,
+       "pr_auc": 0.0469,
+       "roc_auc": 0.9502,
+       "tp": 24,
+       "fp": 355,
+       "fn": 51,
+       "tn": 56532,
+       "alerts": 379
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5923440203548158,
+     "max_validation_score": 0.7473286390304565,
+     "high_threshold": 0.6698363296926362
+    }
+   ],
+   "facts": {
+    "train_rows": 170882,
+    "train_fraud_rate": 0.002106716915766435,
+    "validation_rows": 56963,
+    "validation_frauds": 57,
+    "validation_fraud_rate": 0.0010006495444411284,
+    "test_rows": 56962,
+    "test_frauds": 75,
+    "test_fraud_rate": 0.001316667251852112,
+    "split_rule": "time-ordered on 'Time': train < 120396.0, 120396.0 <= val < 145247.80000000002, test >= 145247.80000000002"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 75,
+    "legit_rows": 2925,
+    "true_test_fraud_rate": 0.001316667251852112,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  },
+  "ieee_cis": {
+   "key": "ieee_cis",
+   "name": "IEEE-CIS e-commerce",
+   "kind": "real",
+   "input_mode": "sample",
+   "entity": null,
+   "currency": null,
+   "tables": {
+    "benchmark": "ieee_cis",
+    "optimized": "ieee_cis_optimized"
+   },
+   "final_model": "boosted_blend",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9651,
+       "precision": 0.5752,
+       "recall": 0.4047,
+       "f1": 0.4751,
+       "pr_auc": 0.4755,
+       "roc_auc": 0.8705,
+       "tp": 1866,
+       "fp": 1378,
+       "fn": 2745,
+       "tn": 112119,
+       "alerts": 3244
+      },
+      "test": {
+       "accuracy": 0.9532,
+       "precision": 0.3308,
+       "recall": 0.3519,
+       "f1": 0.341,
+       "pr_auc": 0.2009,
+       "roc_auc": 0.8282,
+       "tp": 1430,
+       "fp": 2893,
+       "fn": 2634,
+       "tn": 111151,
+       "alerts": 4323
+      }
+     },
+     "is_final": false,
+     "threshold": 0.9002946360871782,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.9501473180435891
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9674,
+       "precision": 0.6082,
+       "recall": 0.4609,
+       "f1": 0.5244,
+       "pr_auc": 0.5292,
+       "roc_auc": 0.8996,
+       "tp": 2125,
+       "fp": 1369,
+       "fn": 2486,
+       "tn": 112128,
+       "alerts": 3494
+      },
+      "test": {
+       "accuracy": 0.9677,
+       "precision": 0.5425,
+       "recall": 0.3912,
+       "f1": 0.4546,
+       "pr_auc": 0.4466,
+       "roc_auc": 0.8581,
+       "tp": 1590,
+       "fp": 1341,
+       "fn": 2474,
+       "tn": 112703,
+       "alerts": 2931
+      }
+     },
+     "is_final": false,
+     "threshold": 0.2881675617988321,
+     "max_validation_score": 0.9999420642852783,
+     "high_threshold": 0.644083780899416
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9697,
+       "precision": 0.6353,
+       "recall": 0.524,
+       "f1": 0.5743,
+       "pr_auc": 0.5954,
+       "roc_auc": 0.9219,
+       "tp": 2416,
+       "fp": 1387,
+       "fn": 2195,
+       "tn": 112110,
+       "alerts": 3803
+      },
+      "test": {
+       "accuracy": 0.9664,
+       "precision": 0.5133,
+       "recall": 0.4323,
+       "f1": 0.4693,
+       "pr_auc": 0.4854,
+       "roc_auc": 0.8889,
+       "tp": 1757,
+       "fp": 1666,
+       "fn": 2307,
+       "tn": 112378,
+       "alerts": 3423
+      }
+     },
+     "is_final": false,
+     "threshold": 0.457381933927536,
+     "max_validation_score": 0.9993657469749451,
+     "high_threshold": 0.728690966963768
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9699,
+       "precision": 0.6329,
+       "recall": 0.5478,
+       "f1": 0.5873,
+       "pr_auc": 0.6113,
+       "roc_auc": 0.9271,
+       "tp": 2526,
+       "fp": 1465,
+       "fn": 2085,
+       "tn": 112032,
+       "alerts": 3991
+      },
+      "test": {
+       "accuracy": 0.9664,
+       "precision": 0.513,
+       "recall": 0.4606,
+       "f1": 0.4854,
+       "pr_auc": 0.5038,
+       "roc_auc": 0.8891,
+       "tp": 1872,
+       "fp": 1777,
+       "fn": 2192,
+       "tn": 112267,
+       "alerts": 3649
+      }
+     },
+     "is_final": false,
+     "threshold": 0.4202603098794597,
+     "max_validation_score": 0.9992515444755554,
+     "high_threshold": 0.7101301549397299
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9203,
+       "precision": 0.1907,
+       "recall": 0.3214,
+       "f1": 0.2394,
+       "pr_auc": 0.1278,
+       "roc_auc": 0.7164,
+       "tp": 1482,
+       "fp": 6288,
+       "fn": 3129,
+       "tn": 107209,
+       "alerts": 7770
+      },
+      "test": {
+       "accuracy": 0.9002,
+       "precision": 0.1163,
+       "recall": 0.2881,
+       "f1": 0.1657,
+       "pr_auc": 0.0771,
+       "roc_auc": 0.6877,
+       "tp": 1171,
+       "fp": 8899,
+       "fn": 2893,
+       "tn": 105145,
+       "alerts": 10070
+      }
+     },
+     "is_final": false,
+     "threshold": 2.4347705694516755,
+     "max_validation_score": 54.26827621459961,
+     "high_threshold": 28.351523392025644
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "ieee_cis/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9386,
+       "precision": 0.2693,
+       "recall": 0.334,
+       "f1": 0.2982,
+       "pr_auc": 0.2169,
+       "roc_auc": 0.7856,
+       "tp": 1540,
+       "fp": 4178,
+       "fn": 3071,
+       "tn": 109319,
+       "alerts": 5718
+      },
+      "test": {
+       "accuracy": 0.9272,
+       "precision": 0.1895,
+       "recall": 0.3408,
+       "f1": 0.2436,
+       "pr_auc": 0.124,
+       "roc_auc": 0.7747,
+       "tp": 1385,
+       "fp": 5924,
+       "fn": 2679,
+       "tn": 108120,
+       "alerts": 7309
+      }
+     },
+     "is_final": false,
+     "threshold": 0.4600342432867653,
+     "max_validation_score": 0.7428207397460938,
+     "high_threshold": 0.6014274915164295
+    },
+    {
+     "key": "boosted_blend",
+     "name": "Boosted-tree blend",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "optimized",
+     "source": "optimized_ieee_cis",
+     "checkpoint": "optimized_ieee_cis/boosted_blend.joblib",
+     "member": "Blend (equal weights)",
+     "description": "Average of XGBoost, LightGBM and CatBoost on client features built from earlier payments.",
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": null,
+       "pr_auc": 0.6706,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.972,
+       "precision": 0.6237,
+       "recall": 0.4695,
+       "f1": 0.5357,
+       "pr_auc": 0.5505,
+       "roc_auc": 0.9192,
+       "tp": 1908,
+       "fp": 1151,
+       "fn": 2156,
+       "tn": null,
+       "alerts": 3059
+      }
+     },
+     "is_final": true,
+     "threshold": 0.21953725073655636,
+     "max_validation_score": 0.9973185062408447,
+     "high_threshold": 0.6097686253682781
+    },
+    {
+     "key": "blend_xgboost",
+     "name": "XGBoost (client features)",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "optimized",
+     "source": "optimized_ieee_cis",
+     "checkpoint": "optimized_ieee_cis/boosted_blend.joblib",
+     "member": "XGBoost",
+     "description": "Blend member: XGBoost.",
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": null,
+       "pr_auc": 0.6421,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9704,
+       "precision": 0.5977,
+       "recall": 0.4274,
+       "f1": 0.4984,
+       "pr_auc": 0.519,
+       "roc_auc": 0.9104,
+       "tp": 1737,
+       "fp": 1169,
+       "fn": 2327,
+       "tn": null,
+       "alerts": 2906
+      }
+     },
+     "is_final": false,
+     "threshold": 0.15908777713775635,
+     "max_validation_score": 0.998405396938324,
+     "high_threshold": 0.5795438885688782
+    },
+    {
+     "key": "blend_lightgbm",
+     "name": "LightGBM (client features)",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "optimized",
+     "source": "optimized_ieee_cis",
+     "checkpoint": "optimized_ieee_cis/boosted_blend.joblib",
+     "member": "LightGBM",
+     "description": "Blend member: LightGBM.",
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": null,
+       "pr_auc": 0.641,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.966,
+       "precision": 0.5067,
+       "recall": 0.4779,
+       "f1": 0.4918,
+       "pr_auc": 0.5198,
+       "roc_auc": 0.9135,
+       "tp": 1942,
+       "fp": 1891,
+       "fn": 2122,
+       "tn": null,
+       "alerts": 3833
+      }
+     },
+     "is_final": false,
+     "threshold": 0.16526283073121015,
+     "max_validation_score": 0.9942748546600342,
+     "high_threshold": 0.582631415365605
+    },
+    {
+     "key": "blend_catboost",
+     "name": "CatBoost (client features)",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "optimized",
+     "source": "optimized_ieee_cis",
+     "checkpoint": "optimized_ieee_cis/boosted_blend.joblib",
+     "member": "CatBoost",
+     "description": "Blend member: CatBoost.",
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": null,
+       "pr_auc": 0.6607,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9695,
+       "precision": 0.5693,
+       "recall": 0.47,
+       "f1": 0.5149,
+       "pr_auc": 0.5349,
+       "roc_auc": 0.9061,
+       "tp": 1910,
+       "fp": 1445,
+       "fn": 2154,
+       "tn": null,
+       "alerts": 3355
+      }
+     },
+     "is_final": false,
+     "threshold": 0.24515287607856204,
+     "max_validation_score": 0.9999819993972778,
+     "high_threshold": 0.622576438039281
+    }
+   ],
+   "facts": {
+    "train_rows": 354324,
+    "train_fraud_rate": 0.03383344057980831,
+    "validation_rows": 118108,
+    "validation_frauds": 4611,
+    "validation_fraud_rate": 0.03904053916754157,
+    "test_rows": 118108,
+    "test_frauds": 4064,
+    "test_fraud_rate": 0.034409184813899145,
+    "split_rule": "time-ordered on 'TransactionDT': train < 8745782.399999999, 8745782.399999999 <= val < 12192853.600000001, test >= 12192853.600000001"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 150,
+    "legit_rows": 2850,
+    "true_test_fraud_rate": 0.034409184813899145,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  },
+  "xente": {
+   "key": "xente",
+   "name": "Xente mobile money",
+   "kind": "real",
+   "input_mode": "form",
+   "entity": {
+    "label": "account",
+    "field_prefix": "acct"
+   },
+   "currency": "UGX",
+   "tables": {
+    "benchmark": "xente",
+    "optimized": "xente_optimized"
+   },
+   "final_model": "tuned_random_forest",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9978,
+       "precision": 0.4286,
+       "recall": 0.5833,
+       "f1": 0.4941,
+       "pr_auc": 0.3582,
+       "roc_auc": 0.9644,
+       "tp": 21,
+       "fp": 28,
+       "fn": 15,
+       "tn": 19068,
+       "alerts": 49
+      },
+      "test": {
+       "accuracy": 0.9969,
+       "precision": 0.5238,
+       "recall": 1.0,
+       "f1": 0.6875,
+       "pr_auc": 0.8815,
+       "roc_auc": 0.9996,
+       "tp": 66,
+       "fp": 60,
+       "fn": 0,
+       "tn": 19007,
+       "alerts": 126
+      }
+     },
+     "is_final": false,
+     "threshold": 0.687951922416687,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.8439759612083435
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9988,
+       "precision": 0.8824,
+       "recall": 0.4167,
+       "f1": 0.566,
+       "pr_auc": 0.4082,
+       "roc_auc": 0.9322,
+       "tp": 15,
+       "fp": 2,
+       "fn": 21,
+       "tn": 19094,
+       "alerts": 17
+      },
+      "test": {
+       "accuracy": 0.9978,
+       "precision": 0.875,
+       "recall": 0.4242,
+       "f1": 0.5714,
+       "pr_auc": 0.8904,
+       "roc_auc": 0.9997,
+       "tp": 28,
+       "fp": 4,
+       "fn": 38,
+       "tn": 19063,
+       "alerts": 32
+      }
+     },
+     "is_final": false,
+     "threshold": 0.6738817527041409,
+     "max_validation_score": 0.9318379163742065,
+     "high_threshold": 0.8369408763520705
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9964,
+       "precision": 0.2895,
+       "recall": 0.6111,
+       "f1": 0.3929,
+       "pr_auc": 0.2756,
+       "roc_auc": 0.9716,
+       "tp": 22,
+       "fp": 54,
+       "fn": 14,
+       "tn": 19042,
+       "alerts": 76
+      },
+      "test": {
+       "accuracy": 0.9975,
+       "precision": 0.5841,
+       "recall": 1.0,
+       "f1": 0.7374,
+       "pr_auc": 0.6067,
+       "roc_auc": 0.9989,
+       "tp": 66,
+       "fp": 47,
+       "fn": 0,
+       "tn": 19020,
+       "alerts": 113
+      }
+     },
+     "is_final": false,
+     "threshold": 0.01313436683267355,
+     "max_validation_score": 0.998636782169342,
+     "high_threshold": 0.5065671834163368
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9988,
+       "precision": 1.0,
+       "recall": 0.3611,
+       "f1": 0.5306,
+       "pr_auc": 0.4195,
+       "roc_auc": 0.4739,
+       "tp": 13,
+       "fp": 0,
+       "fn": 23,
+       "tn": 19096,
+       "alerts": 13
+      },
+      "test": {
+       "accuracy": 0.9982,
+       "precision": 1.0,
+       "recall": 0.4848,
+       "f1": 0.6531,
+       "pr_auc": 0.9438,
+       "roc_auc": 0.9849,
+       "tp": 32,
+       "fp": 0,
+       "fn": 34,
+       "tn": 19067,
+       "alerts": 32
+      }
+     },
+     "is_final": false,
+     "threshold": 0.9961264817004464,
+     "max_validation_score": 0.9999730587005615,
+     "high_threshold": 0.9980632408502232
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9983,
+       "precision": 1.0,
+       "recall": 0.0833,
+       "f1": 0.1538,
+       "pr_auc": 0.1077,
+       "roc_auc": 0.9122,
+       "tp": 3,
+       "fp": 0,
+       "fn": 33,
+       "tn": 19096,
+       "alerts": 3
+      },
+      "test": {
+       "accuracy": 0.9968,
+       "precision": 0.8333,
+       "recall": 0.0758,
+       "f1": 0.1389,
+       "pr_auc": 0.2418,
+       "roc_auc": 0.9844,
+       "tp": 5,
+       "fp": 1,
+       "fn": 61,
+       "tn": 19066,
+       "alerts": 6
+      }
+     },
+     "is_final": false,
+     "threshold": 42.78518116261915,
+     "max_validation_score": 199.07174682617188,
+     "high_threshold": 120.92846399439551
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "xente/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9957,
+       "precision": 0.1493,
+       "recall": 0.2778,
+       "f1": 0.1942,
+       "pr_auc": 0.0873,
+       "roc_auc": 0.9438,
+       "tp": 10,
+       "fp": 57,
+       "fn": 26,
+       "tn": 19039,
+       "alerts": 67
+      },
+      "test": {
+       "accuracy": 0.994,
+       "precision": 0.3478,
+       "recall": 0.8485,
+       "f1": 0.4934,
+       "pr_auc": 0.5831,
+       "roc_auc": 0.9925,
+       "tp": 56,
+       "fp": 105,
+       "fn": 10,
+       "tn": 18962,
+       "alerts": 161
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5988732223655312,
+     "max_validation_score": 0.6854910850524902,
+     "high_threshold": 0.6421821537090107
+    },
+    {
+     "key": "tuned_random_forest",
+     "name": "Tuned Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "optimized",
+     "source": "optimized_xente",
+     "checkpoint": "optimized_xente/tuned_random_forest.joblib",
+     "member": "Random Forest (grid search)",
+     "description": "Grid-searched Random Forest on one-hot categories, Amount and Value.",
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": null,
+       "pr_auc": 0.4587,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9991,
+       "precision": 1.0,
+       "recall": 0.7273,
+       "f1": 0.8421,
+       "pr_auc": 0.9692,
+       "roc_auc": 0.9999,
+       "tp": 48,
+       "fp": 0,
+       "fn": 18,
+       "tn": null,
+       "alerts": 48
+      }
+     },
+     "is_final": true,
+     "threshold": 0.5823618114224562,
+     "max_validation_score": 0.9401361346244812,
+     "high_threshold": 0.7911809057112281
+    },
+    {
+     "key": "xgboost_with_amount_gap",
+     "name": "XGBoost + amount gap",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "amount_gap",
+     "checkpoint": "xente/xgboost_with_amount_gap.joblib",
+     "member": null,
+     "regressor": "expected_amount",
+     "description": "XGBoost with one more input: how far the amount is from the expected amount.",
+     "kept_in_assignment_2": false,
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": 0.4,
+       "pr_auc": 0.237,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9976,
+       "precision": 0.6163,
+       "recall": 0.803,
+       "f1": 0.6974,
+       "pr_auc": 0.6217,
+       "roc_auc": 0.9989,
+       "tp": 53,
+       "fp": 33,
+       "fn": 13,
+       "tn": 19034,
+       "alerts": null
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5895047783851624,
+     "max_validation_score": 0.9995319843292236,
+     "high_threshold": 0.7947523891925812
+    },
+    {
+     "key": "expected_amount",
+     "name": "Expected-amount regressor",
+     "family": "regression",
+     "score_kind": "money",
+     "table": "benchmark",
+     "source": "regressor",
+     "checkpoint": "xente/rf_regressor_expected_amount.joblib",
+     "member": null,
+     "description": "Random Forest that predicts the amount of a normal next payment from the history.",
+     "threshold": null,
+     "high_threshold": null,
+     "metrics": {
+      "validation": {
+       "rows": 19096,
+       "with_history": 0.9669,
+       "mae_log": 0.8515,
+       "rmse_log": 1.222,
+       "r2_log": 0.6478,
+       "mae_amount": 3674.1617,
+       "median_ae_amount": 498.3785,
+       "currency": "UGX"
+      },
+      "test": {
+       "rows": 19067,
+       "with_history": 0.9751,
+       "mae_log": 0.8001,
+       "rmse_log": 1.1468,
+       "r2_log": 0.6911,
+       "mae_amount": 4555.0,
+       "median_ae_amount": 519.0922,
+       "currency": "UGX"
+      }
+     },
+     "is_final": false
+    }
+   ],
+   "facts": {
+    "train_rows": 57397,
+    "train_fraud_rate": 0.0015854487168318902,
+    "validation_rows": 19132,
+    "validation_frauds": 36,
+    "validation_fraud_rate": 0.0018816642274722976,
+    "test_rows": 19133,
+    "test_frauds": 66,
+    "test_fraud_rate": 0.0034495374483876026,
+    "split_rule": "time-ordered on 't_sec': train < 4969830.4, 4969830.4 <= val < 6446597.8, test >= 6446597.8"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 66,
+    "legit_rows": 2934,
+    "true_test_fraud_rate": 0.0034495374483876026,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  },
+  "sparkov": {
+   "key": "sparkov",
+   "name": "Sparkov card payments",
+   "kind": "synthetic",
+   "input_mode": "form",
+   "entity": {
+    "label": "card",
+    "field_prefix": "card"
+   },
+   "currency": "USD",
+   "tables": {
+    "benchmark": "sparkov",
+    "optimized": null
+   },
+   "final_model": "xgboost",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9931,
+       "precision": 0.444,
+       "recall": 0.6313,
+       "f1": 0.5213,
+       "pr_auc": 0.3778,
+       "roc_auc": 0.9765,
+       "tp": 971,
+       "fp": 1216,
+       "fn": 567,
+       "tn": 256581,
+       "alerts": 2187
+      },
+      "test": {
+       "accuracy": 0.9937,
+       "precision": 0.3342,
+       "recall": 0.6396,
+       "f1": 0.439,
+       "pr_auc": 0.2748,
+       "roc_auc": 0.9763,
+       "tp": 1372,
+       "fp": 2733,
+       "fn": 773,
+       "tn": 550841,
+       "alerts": 4105
+      }
+     },
+     "is_final": false,
+     "threshold": 0.9890900254249573,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.9945450127124786
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9992,
+       "precision": 0.9631,
+       "recall": 0.8986,
+       "f1": 0.9297,
+       "pr_auc": 0.9712,
+       "roc_auc": 0.9976,
+       "tp": 1382,
+       "fp": 53,
+       "fn": 156,
+       "tn": 257744,
+       "alerts": 1435
+      },
+      "test": {
+       "accuracy": 0.9993,
+       "precision": 0.9378,
+       "recall": 0.8639,
+       "f1": 0.8993,
+       "pr_auc": 0.9511,
+       "roc_auc": 0.9951,
+       "tp": 1853,
+       "fp": 123,
+       "fn": 292,
+       "tn": 553451,
+       "alerts": 1976
+      }
+     },
+     "is_final": false,
+     "threshold": 0.4041843674155053,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.7020921837077527
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9994,
+       "precision": 0.9587,
+       "recall": 0.9369,
+       "f1": 0.9477,
+       "pr_auc": 0.9833,
+       "roc_auc": 0.9998,
+       "tp": 1441,
+       "fp": 62,
+       "fn": 97,
+       "tn": 257735,
+       "alerts": 1503
+      },
+      "test": {
+       "accuracy": 0.9994,
+       "precision": 0.9435,
+       "recall": 0.9105,
+       "f1": 0.9267,
+       "pr_auc": 0.9693,
+       "roc_auc": 0.9992,
+       "tp": 1953,
+       "fp": 117,
+       "fn": 192,
+       "tn": 553457,
+       "alerts": 2070
+      }
+     },
+     "is_final": true,
+     "threshold": 0.7277191281318665,
+     "max_validation_score": 0.9999699592590332,
+     "high_threshold": 0.8638595640659332
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9994,
+       "precision": 0.9683,
+       "recall": 0.933,
+       "f1": 0.9503,
+       "pr_auc": 0.9826,
+       "roc_auc": 0.9997,
+       "tp": 1435,
+       "fp": 47,
+       "fn": 103,
+       "tn": 257750,
+       "alerts": 1482
+      },
+      "test": {
+       "accuracy": 0.9995,
+       "precision": 0.9622,
+       "recall": 0.903,
+       "f1": 0.9317,
+       "pr_auc": 0.9693,
+       "roc_auc": 0.9993,
+       "tp": 1937,
+       "fp": 76,
+       "fn": 208,
+       "tn": 553498,
+       "alerts": 2013
+      }
+     },
+     "is_final": false,
+     "threshold": 0.7276496714422555,
+     "max_validation_score": 0.999995231628418,
+     "high_threshold": 0.8638248357211278
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.991,
+       "precision": 0.2826,
+       "recall": 0.3414,
+       "f1": 0.3092,
+       "pr_auc": 0.1651,
+       "roc_auc": 0.8181,
+       "tp": 525,
+       "fp": 1333,
+       "fn": 1013,
+       "tn": 256464,
+       "alerts": 1858
+      },
+      "test": {
+       "accuracy": 0.9919,
+       "precision": 0.1817,
+       "recall": 0.3133,
+       "f1": 0.23,
+       "pr_auc": 0.0934,
+       "roc_auc": 0.8017,
+       "tp": 672,
+       "fp": 3026,
+       "fn": 1473,
+       "tn": 550548,
+       "alerts": 3698
+      }
+     },
+     "is_final": false,
+     "threshold": 1.8286091876697939,
+     "max_validation_score": 10.815399169921875,
+     "high_threshold": 6.322004178795834
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "sparkov/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9939,
+       "precision": 0.4828,
+       "recall": 0.4376,
+       "f1": 0.4591,
+       "pr_auc": 0.4161,
+       "roc_auc": 0.9516,
+       "tp": 673,
+       "fp": 721,
+       "fn": 865,
+       "tn": 257076,
+       "alerts": 1394
+      },
+      "test": {
+       "accuracy": 0.9932,
+       "precision": 0.2699,
+       "recall": 0.4457,
+       "f1": 0.3362,
+       "pr_auc": 0.2608,
+       "roc_auc": 0.9364,
+       "tp": 956,
+       "fp": 2586,
+       "fn": 1189,
+       "tn": 550988,
+       "alerts": 3542
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5843110868536636,
+     "max_validation_score": 0.6606229543685913,
+     "high_threshold": 0.6224670206111275
+    },
+    {
+     "key": "xgboost_with_amount_gap",
+     "name": "XGBoost + amount gap",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "amount_gap",
+     "checkpoint": "sparkov/xgboost_with_amount_gap.joblib",
+     "member": null,
+     "regressor": "expected_amount",
+     "description": "XGBoost with one more input: how far the amount is from the expected amount.",
+     "kept_in_assignment_2": true,
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": 0.9481,
+       "pr_auc": 0.9835,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9995,
+       "precision": 0.9589,
+       "recall": 0.9026,
+       "f1": 0.9299,
+       "pr_auc": 0.9695,
+       "roc_auc": 0.9992,
+       "tp": 1936,
+       "fp": 83,
+       "fn": 209,
+       "tn": 553491,
+       "alerts": null
+      }
+     },
+     "is_final": false,
+     "threshold": 0.7859088778495789,
+     "max_validation_score": 0.9999700784683228,
+     "high_threshold": 0.8929544389247894
+    },
+    {
+     "key": "expected_amount",
+     "name": "Expected-amount regressor",
+     "family": "regression",
+     "score_kind": "money",
+     "table": "benchmark",
+     "source": "regressor",
+     "checkpoint": "sparkov/rf_regressor_expected_amount.joblib",
+     "member": null,
+     "description": "Random Forest that predicts the amount of a normal next payment from the history.",
+     "threshold": null,
+     "high_threshold": null,
+     "metrics": {
+      "validation": {
+       "rows": 257797,
+       "with_history": 1.0,
+       "mae_log": 0.6956,
+       "rmse_log": 1.0138,
+       "r2_log": 0.3714,
+       "mae_amount": 35.7945,
+       "median_ae_amount": 12.9411,
+       "currency": "USD"
+      },
+      "test": {
+       "rows": 553574,
+       "with_history": 1.0,
+       "mae_log": 0.6977,
+       "rmse_log": 1.015,
+       "r2_log": 0.3693,
+       "mae_amount": 35.9709,
+       "median_ae_amount": 12.9814,
+       "currency": "USD"
+      }
+     },
+     "is_final": false
+    }
+   ],
+   "facts": {
+    "train_rows": 1037340,
+    "train_fraud_rate": 0.005753176393467908,
+    "validation_rows": 259335,
+    "validation_frauds": 1538,
+    "validation_fraud_rate": 0.005930553145545337,
+    "test_rows": 555719,
+    "test_frauds": 2145,
+    "test_fraud_rate": 0.0038598644278853163,
+    "split_rule": "publisher split by date: fraudTrain.csv -> train (first 80% by time, to 2020-03-06 07:15:17) and val (to 2020-06-21 12:13:37); fraudTest.csv -> test (from 2020-06-21 12:14:25)"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 150,
+    "legit_rows": 2850,
+    "true_test_fraud_rate": 0.0038598644278853163,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  },
+  "banksim": {
+   "key": "banksim",
+   "name": "BankSim payments",
+   "kind": "synthetic",
+   "input_mode": "form",
+   "entity": {
+    "label": "customer",
+    "field_prefix": "cust"
+   },
+   "currency": "EUR",
+   "tables": {
+    "benchmark": "banksim",
+    "optimized": null
+   },
+   "final_model": "xgboost",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9956,
+       "precision": 0.8169,
+       "recall": 0.7773,
+       "f1": 0.7966,
+       "pr_auc": 0.8531,
+       "roc_auc": 0.9981,
+       "tp": 1026,
+       "fp": 230,
+       "fn": 294,
+       "tn": 117177,
+       "alerts": 1256
+      },
+      "test": {
+       "accuracy": 0.996,
+       "precision": 0.8442,
+       "recall": 0.7674,
+       "f1": 0.804,
+       "pr_auc": 0.8793,
+       "roc_auc": 0.9983,
+       "tp": 1013,
+       "fp": 187,
+       "fn": 307,
+       "tn": 120771,
+       "alerts": 1200
+      }
+     },
+     "is_final": false,
+     "threshold": 0.972271203994751,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.9861356019973755
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9971,
+       "precision": 0.8978,
+       "recall": 0.8318,
+       "f1": 0.8635,
+       "pr_auc": 0.9378,
+       "roc_auc": 0.9981,
+       "tp": 1098,
+       "fp": 125,
+       "fn": 222,
+       "tn": 117282,
+       "alerts": 1223
+      },
+      "test": {
+       "accuracy": 0.9972,
+       "precision": 0.9015,
+       "recall": 0.8318,
+       "f1": 0.8652,
+       "pr_auc": 0.9411,
+       "roc_auc": 0.9974,
+       "tp": 1098,
+       "fp": 120,
+       "fn": 222,
+       "tn": 120838,
+       "alerts": 1218
+      }
+     },
+     "is_final": false,
+     "threshold": 0.4368679456234984,
+     "max_validation_score": 1.0,
+     "high_threshold": 0.7184339728117493
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9976,
+       "precision": 0.9187,
+       "recall": 0.8644,
+       "f1": 0.8907,
+       "pr_auc": 0.9587,
+       "roc_auc": 0.9993,
+       "tp": 1141,
+       "fp": 101,
+       "fn": 179,
+       "tn": 117306,
+       "alerts": 1242
+      },
+      "test": {
+       "accuracy": 0.9977,
+       "precision": 0.9184,
+       "recall": 0.8614,
+       "f1": 0.889,
+       "pr_auc": 0.9603,
+       "roc_auc": 0.9993,
+       "tp": 1137,
+       "fp": 101,
+       "fn": 183,
+       "tn": 120857,
+       "alerts": 1238
+      }
+     },
+     "is_final": true,
+     "threshold": 0.7484362721443176,
+     "max_validation_score": 0.9999626874923706,
+     "high_threshold": 0.8742181360721588
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9977,
+       "precision": 0.9372,
+       "recall": 0.8485,
+       "f1": 0.8907,
+       "pr_auc": 0.9565,
+       "roc_auc": 0.9992,
+       "tp": 1120,
+       "fp": 75,
+       "fn": 200,
+       "tn": 117332,
+       "alerts": 1195
+      },
+      "test": {
+       "accuracy": 0.9977,
+       "precision": 0.9339,
+       "recall": 0.8455,
+       "f1": 0.8875,
+       "pr_auc": 0.9588,
+       "roc_auc": 0.9993,
+       "tp": 1116,
+       "fp": 79,
+       "fn": 204,
+       "tn": 120879,
+       "alerts": 1195
+      }
+     },
+     "is_final": false,
+     "threshold": 0.7887991303423597,
+     "max_validation_score": 0.9999678730964661,
+     "high_threshold": 0.8943995651711798
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9856,
+       "precision": 0.3701,
+       "recall": 0.4167,
+       "f1": 0.392,
+       "pr_auc": 0.2802,
+       "roc_auc": 0.8444,
+       "tp": 550,
+       "fp": 936,
+       "fn": 770,
+       "tn": 116471,
+       "alerts": 1486
+      },
+      "test": {
+       "accuracy": 0.9854,
+       "precision": 0.3613,
+       "recall": 0.4598,
+       "f1": 0.4047,
+       "pr_auc": 0.295,
+       "roc_auc": 0.8686,
+       "tp": 607,
+       "fp": 1073,
+       "fn": 713,
+       "tn": 119885,
+       "alerts": 1680
+      }
+     },
+     "is_final": false,
+     "threshold": 2.2405759097306834,
+     "max_validation_score": 22.04839515686035,
+     "high_threshold": 12.144485533295517
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "banksim/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9872,
+       "precision": 0.4467,
+       "recall": 0.628,
+       "f1": 0.522,
+       "pr_auc": 0.4952,
+       "roc_auc": 0.9823,
+       "tp": 829,
+       "fp": 1027,
+       "fn": 491,
+       "tn": 116380,
+       "alerts": 1856
+      },
+      "test": {
+       "accuracy": 0.9879,
+       "precision": 0.4533,
+       "recall": 0.5773,
+       "f1": 0.5078,
+       "pr_auc": 0.4897,
+       "roc_auc": 0.9823,
+       "tp": 762,
+       "fp": 919,
+       "fn": 558,
+       "tn": 120039,
+       "alerts": 1681
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5994305793008395,
+     "max_validation_score": 0.733967125415802,
+     "high_threshold": 0.6666988523583208
+    },
+    {
+     "key": "xgboost_with_amount_gap",
+     "name": "XGBoost + amount gap",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "amount_gap",
+     "checkpoint": "banksim/xgboost_with_amount_gap.joblib",
+     "member": null,
+     "regressor": "expected_amount",
+     "description": "XGBoost with one more input: how far the amount is from the expected amount.",
+     "kept_in_assignment_2": false,
+     "metrics": {
+      "validation": {
+       "accuracy": null,
+       "precision": null,
+       "recall": null,
+       "f1": 0.8884,
+       "pr_auc": 0.9565,
+       "roc_auc": null,
+       "tp": null,
+       "fp": null,
+       "fn": null,
+       "tn": null,
+       "alerts": null
+      },
+      "test": {
+       "accuracy": 0.9977,
+       "precision": 0.9211,
+       "recall": 0.8583,
+       "f1": 0.8886,
+       "pr_auc": 0.9603,
+       "roc_auc": 0.9993,
+       "tp": 1133,
+       "fp": 97,
+       "fn": 187,
+       "tn": 120861,
+       "alerts": null
+      }
+     },
+     "is_final": false,
+     "threshold": 0.7562053799629211,
+     "max_validation_score": 0.9999465942382812,
+     "high_threshold": 0.8781026899814606
+    },
+    {
+     "key": "expected_amount",
+     "name": "Expected-amount regressor",
+     "family": "regression",
+     "score_kind": "money",
+     "table": "benchmark",
+     "source": "regressor",
+     "checkpoint": "banksim/rf_regressor_expected_amount.joblib",
+     "member": null,
+     "description": "Random Forest that predicts the amount of a normal next payment from the history.",
+     "threshold": null,
+     "high_threshold": null,
+     "metrics": {
+      "validation": {
+       "rows": 117407,
+       "with_history": 1.0,
+       "mae_log": 0.6796,
+       "rmse_log": 0.8709,
+       "r2_log": 0.085,
+       "mae_amount": 17.8053,
+       "median_ae_amount": 13.388,
+       "currency": "EUR"
+      },
+      "test": {
+       "rows": 120958,
+       "with_history": 1.0,
+       "mae_log": 0.6808,
+       "rmse_log": 0.8721,
+       "r2_log": 0.0867,
+       "mae_amount": 17.8552,
+       "median_ae_amount": 13.4548,
+       "currency": "EUR"
+      }
+     },
+     "is_final": false
+    }
+   ],
+   "facts": {
+    "train_rows": 353638,
+    "train_fraud_rate": 0.012894541876155843,
+    "validation_rows": 118727,
+    "validation_frauds": 1320,
+    "validation_fraud_rate": 0.011117942843666562,
+    "test_rows": 122278,
+    "test_frauds": 1320,
+    "test_fraud_rate": 0.010795073520993147,
+    "split_rule": "time-ordered on 'step': train < 114.0, 114.0 <= val < 147.0, test >= 147.0"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 150,
+    "legit_rows": 2850,
+    "true_test_fraud_rate": 0.010795073520993147,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  },
+  "baf": {
+   "key": "baf",
+   "name": "Bank Account Fraud applications",
+   "kind": "synthetic",
+   "input_mode": "form",
+   "entity": null,
+   "currency": null,
+   "tables": {
+    "benchmark": "baf",
+    "optimized": null
+   },
+   "final_model": "xgboost",
+   "models": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/logistic_regression.joblib",
+     "member": null,
+     "description": "Baseline linear model on scaled numbers and one-hot categories.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.981,
+       "precision": 0.2235,
+       "recall": 0.2438,
+       "f1": 0.2332,
+       "pr_auc": 0.1498,
+       "roc_auc": 0.8767,
+       "tp": 344,
+       "fp": 1195,
+       "fn": 1067,
+       "tn": 116717,
+       "alerts": 1539
+      },
+      "test": {
+       "accuracy": 0.9797,
+       "precision": 0.2322,
+       "recall": 0.1946,
+       "f1": 0.2117,
+       "pr_auc": 0.1529,
+       "roc_auc": 0.8757,
+       "tp": 560,
+       "fp": 1852,
+       "fn": 2318,
+       "tn": 200281,
+       "alerts": 2412
+      }
+     },
+     "is_final": false,
+     "threshold": 0.8948331712233165,
+     "max_validation_score": 0.997175395488739,
+     "high_threshold": 0.9474165856116583
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/random_forest.joblib",
+     "member": null,
+     "description": "200 decision trees voting on the fraud probability.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9796,
+       "precision": 0.2045,
+       "recall": 0.2502,
+       "f1": 0.2251,
+       "pr_auc": 0.13,
+       "roc_auc": 0.8547,
+       "tp": 353,
+       "fp": 1373,
+       "fn": 1058,
+       "tn": 116539,
+       "alerts": 1726
+      },
+      "test": {
+       "accuracy": 0.9799,
+       "precision": 0.21,
+       "recall": 0.1557,
+       "f1": 0.1788,
+       "pr_auc": 0.1242,
+       "roc_auc": 0.8445,
+       "tp": 448,
+       "fp": 1685,
+       "fn": 2430,
+       "tn": 200448,
+       "alerts": 2133
+      }
+     },
+     "is_final": false,
+     "threshold": 0.09464274994078334,
+     "max_validation_score": 0.550915002822876,
+     "high_threshold": 0.5473213749703917
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/xgboost.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees (400 rounds).",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9839,
+       "precision": 0.2915,
+       "recall": 0.2502,
+       "f1": 0.2693,
+       "pr_auc": 0.1871,
+       "roc_auc": 0.8945,
+       "tp": 353,
+       "fp": 858,
+       "fn": 1058,
+       "tn": 117054,
+       "alerts": 1211
+      },
+      "test": {
+       "accuracy": 0.9809,
+       "precision": 0.2748,
+       "recall": 0.222,
+       "f1": 0.2456,
+       "pr_auc": 0.1853,
+       "roc_auc": 0.8897,
+       "tp": 639,
+       "fp": 1686,
+       "fn": 2239,
+       "tn": 200447,
+       "alerts": 2325
+      }
+     },
+     "is_final": true,
+     "threshold": 0.539797306060791,
+     "max_validation_score": 0.9669082760810852,
+     "high_threshold": 0.7698986530303955
+    },
+    {
+     "key": "lightgbm",
+     "name": "LightGBM",
+     "family": "classification",
+     "score_kind": "probability",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/lightgbm.joblib",
+     "member": null,
+     "description": "Gradient-boosted trees, leaf-wise growth.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9766,
+       "precision": 0.2003,
+       "recall": 0.326,
+       "f1": 0.2481,
+       "pr_auc": 0.17,
+       "roc_auc": 0.8916,
+       "tp": 460,
+       "fp": 1837,
+       "fn": 951,
+       "tn": 116075,
+       "alerts": 2297
+      },
+      "test": {
+       "accuracy": 0.9731,
+       "precision": 0.1975,
+       "recall": 0.2999,
+       "f1": 0.2381,
+       "pr_auc": 0.1701,
+       "roc_auc": 0.8868,
+       "tp": 863,
+       "fp": 3507,
+       "fn": 2015,
+       "tn": 198626,
+       "alerts": 4370
+      }
+     },
+     "is_final": false,
+     "threshold": 0.4215998471796313,
+     "max_validation_score": 0.9644435048103333,
+     "high_threshold": 0.7107999235898157
+    },
+    {
+     "key": "kmeans",
+     "name": "KMeans (distance score)",
+     "family": "clustering",
+     "score_kind": "distance",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/kmeans.joblib",
+     "member": null,
+     "description": "Unsupervised: distance to the nearest behaviour group, relative to that group's typical distance.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.9642,
+       "precision": 0.0398,
+       "recall": 0.0879,
+       "f1": 0.0548,
+       "pr_auc": 0.0167,
+       "roc_auc": 0.5323,
+       "tp": 124,
+       "fp": 2990,
+       "fn": 1287,
+       "tn": 114922,
+       "alerts": 3114
+      },
+      "test": {
+       "accuracy": 0.943,
+       "precision": 0.0308,
+       "recall": 0.1004,
+       "f1": 0.0472,
+       "pr_auc": 0.0189,
+       "roc_auc": 0.5568,
+       "tp": 289,
+       "fp": 9091,
+       "fn": 2589,
+       "tn": 193042,
+       "alerts": 9380
+      }
+     },
+     "is_final": false,
+     "threshold": 1.4770790501569233,
+     "max_validation_score": 3.0152409076690674,
+     "high_threshold": 2.2461599789129956
+    },
+    {
+     "key": "isolation_forest",
+     "name": "Isolation Forest",
+     "family": "anomaly",
+     "score_kind": "anomaly",
+     "table": "benchmark",
+     "source": "benchmark",
+     "checkpoint": "baf/isolation_forest.joblib",
+     "member": null,
+     "description": "Unsupervised: how easily a payment is isolated from the rest.",
+     "metrics": {
+      "validation": {
+       "accuracy": 0.8819,
+       "precision": 0.0154,
+       "recall": 0.1425,
+       "f1": 0.0277,
+       "pr_auc": 0.0132,
+       "roc_auc": 0.5212,
+       "tp": 201,
+       "fp": 12887,
+       "fn": 1210,
+       "tn": 105025,
+       "alerts": 13088
+      },
+      "test": {
+       "accuracy": 0.8467,
+       "precision": 0.0179,
+       "recall": 0.1842,
+       "f1": 0.0326,
+       "pr_auc": 0.0166,
+       "roc_auc": 0.5415,
+       "tp": 530,
+       "fp": 29070,
+       "fn": 2348,
+       "tn": 173063,
+       "alerts": 29600
+      }
+     },
+     "is_final": false,
+     "threshold": 0.5008034251665001,
+     "max_validation_score": 0.6219075322151184,
+     "high_threshold": 0.5613554786908093
+    }
+   ],
+   "facts": {
+    "train_rows": 675666,
+    "train_fraud_rate": 0.009975342846909568,
+    "validation_rows": 119323,
+    "validation_frauds": 1411,
+    "validation_fraud_rate": 0.01182504630289215,
+    "test_rows": 205011,
+    "test_frauds": 2878,
+    "test_fraud_rate": 0.014038271117159567,
+    "split_rule": "by application month: train months 0-4, val month 5, test months 6-7"
+   },
+   "replay": {
+    "rows": 3000,
+    "fraud_rows": 150,
+    "legit_rows": 2850,
+    "true_test_fraud_rate": 0.014038271117159567,
+    "note": "Fraud is over-represented in the replay for the demonstration."
+   },
+   "samples": {
+    "count": 60,
+    "fraud": 20
+   }
+  }
+ }
+}

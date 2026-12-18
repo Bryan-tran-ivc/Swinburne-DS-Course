@@ -1,0 +1,45 @@
+.shell :is(h1, h2, h3, .brand-logo) {
+  letter-spacing: normal;
+}
+.shell :is(.overview-heading h1, .page-header h1, .overview-start__content h2) {
+  font-weight: 625;
+  line-height: 1.16;
+}
+.shell :is(.kpi__value, .result-header__score, .result-cutoffs dd) {
+  font-weight: 575;
+  letter-spacing: normal;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.shell .btn--primary { box-shadow: var(--emboss); }
+.shell .btn--primary:active { box-shadow: inset 0 2px 3px #0003; transition-duration: var(--motion-press); }
+.shell .score-brush { min-width: 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.score-brush label { display: grid; gap: .2rem; font-variant-numeric: tabular-nums; }
+.score-brush input { width: 100%; min-height: 32px; accent-color: var(--color-accent); }
+.shell .result-return { background: var(--color-panel); padding-inline: .75rem; }
+.portfolio-label { display: flex; align-items: baseline; gap: .45rem; color: var(--color-muted); font-size: var(--text-xs); }
+.portfolio-label strong { color: var(--color-accent-dark); font-weight: 650; }
+.workspace-header > .portfolio-label { padding: .22rem var(--gutter) .3rem; border-top: 1px solid var(--color-border); }
+.workspace-header__inner > .portfolio-label { padding-inline-start: 1rem; border-inline-start: 1px solid var(--color-border); }
+.workspace-context { gap: .5rem; }
+.workspace-context .icon { color: var(--color-muted); }
+.workspace-context strong { font-weight: 650; }
+@media (min-height: 28.01rem) {
+  html:has(.workspace-header > .portfolio-label) { scroll-padding-top: calc(var(--header-height) + 2.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell .chart__plot { animation: ledger-chart-in var(--motion-entry) var(--ease-ledger); }
+  @keyframes ledger-chart-in { from { opacity: .65; } to { opacity: 1; } }
+}
+.shell .panel__title { text-wrap: balance; }
+@media (max-width: 1240px) {
+  .workspace-header__inner:has(.top-nav) { gap: .6rem; }
+  .workspace-header:has(.top-nav) .account-name { display: none; }
+}
+:root[data-density=compact] .table :is(th,td) { padding-block: .35rem; }
+:root[data-density=compact] .table tr { min-height: 32px; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+  .shell .risk-badge--lg { animation: ledger-stamp var(--motion-entry) var(--ease-ledger); }
+  @keyframes ledger-stamp { from { opacity: .4; transform: scale(1.035); } }
+}

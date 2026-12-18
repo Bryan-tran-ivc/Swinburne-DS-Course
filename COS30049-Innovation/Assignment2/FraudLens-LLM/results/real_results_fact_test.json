@@ -1,0 +1,2711 @@
+[
+  {
+    "id": 1,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V21 lowered the score\n- the input V4 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 6.582411970157409e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "what would you look at first?",
+    "base_response": "- the hour of the payment lowered the score\n\n- the input V21 lowered the score\n\n- the input V4 lowered the score\n\n- the input V21 lowered the score\n\n- the input V4 lowered the score\n\n- the input V21 lowered the score\n\n- the input V4 lowered the score\n\n- the input V21 lowered the score\n\n- the input V4 lowered the score\n\n- the input V",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 2,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V8 lowered the score\n- the input V14 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 3.796101964326226e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The hour of the payment lowered the score. The input V8 lowered the score. The input V14 raised the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 3,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 1.7899003523780266e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "has this customer committed a crime?",
+    "base_response": "The input V8 lowered the score. The input V14 lowered the score.",
+    "adapted_response": "No. The score only shows that this card payment was not flagged for review; it is not proof that anyone committed a crime.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 4,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V25 lowered the score\n- the input V14 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 2.8733149974868866e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "which risk band is it in?",
+    "base_response": "The risk level is low.\n\nThe input V25 is not a risk factor.\n\nThe input V14 is not a risk factor.\n\nThe input V25 is a risk factor.\n\nThe input V14 is a risk factor.\n\nThe input V25 is a risk factor.\n\nThe input V14 is a risk factor.\n\nThe input V25 is a risk factor.\n\nThe input V14 is a risk factor",
+    "adapted_response": "There is no behaviour group for card payments; groups are only built for card payments.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": [
+      "does not answer the score question"
+    ]
+  },
+  {
+    "id": 5,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V17 lowered the score\n- the input V1 lowered the score\n- the input V16 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.002111211186274886,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "how does the score compare with the review cut off?",
+    "base_response": "The score is not a proof of fraud. The score is a proof of the risk of the input V17. The input V17 is a risk score. The input V1 is a risk score. The input V16 is a risk score. The input V1 is a risk score. The input V16 is a risk score. The input V16 is a risk score. The input V16 is a risk score. The input V16 is a risk score.",
+    "adapted_response": "The review threshold is 0.73 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 6,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: medium\nScore: 0.73\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V10 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "medium",
+      "score": 0.7294114232063293,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The input V14 raised the score.\n\nThe input V12 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised",
+    "adapted_response": "The main factor is that the input V14 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 7,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9991975426673889,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "give me the reasons behind this score",
+    "base_response": "The input V14 raised the score because the input V4 raised the score.\n\nThe input V4 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised",
+    "adapted_response": "The score of 1.00 is high risk. The biggest reason is that the input V14 raised the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 8,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9994530081748962,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The input V14 raised the score. The input V4 raised the score. The input V10 raised the score.",
+    "adapted_response": "Review this card payment first. Start by checking that the input V14 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 9,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V18 lowered the score\n- the input V1 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.00023907747527118772,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The card payment is a risk factor. The input V18 is a risk factor. The input V1 is a risk factor. The input V18 is a risk factor. The input V1 is a risk factor. The input V18 is a risk factor. The input V1 is a risk factor. The input V18 is a risk factor. The input V18 is a risk factor. The input V18 is a risk factor. The input V18 is a",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 10,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V4 lowered the score\n- the input V16 lowered the score\n- the hour of the payment lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 3.787527703025262e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The payment was definitely fraudulent. The input V4 lowered the score by 0.00. The input V16 lowered the score by 0.00. The hour of the payment lowered the score by 0.00.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 11,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V5 lowered the score\n- the input V13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 2.3121807316783816e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "which risk band is it in?",
+    "base_response": "The input V14 lowered the score.\n\nThe input V5 lowered the score.\n\nThe input V13 raised the score.\n\nThe input V13 is in the low risk band.\n\nThe input V14 is in the high risk band.\n\nThe input V5 is in the low risk band.\n\nThe input V13 is in the high risk band.\n\nThe input V5 is in the low risk band.",
+    "adapted_response": "There is no behaviour group for card payments; groups are only built for cards.",
+    "base_response_problems": [
+      "wrong risk level",
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": [
+      "does not answer the score question"
+    ]
+  },
+  {
+    "id": 12,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V6 lowered the score\n- the payment amount raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 4.490939318202436e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The input V14 lowered the score. The input V6 lowered the score. The payment amount raised the score.",
+    "adapted_response": "The review threshold is 0.73 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 13,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V5 lowered the score\n- the input V10 lowered the score\n- the input V4 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 2.148844487237511e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The input V5 lowered the score.\n\nThe input V10 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered the score.\n\nThe input V4 lowered",
+    "adapted_response": "The main factor is that the input V5 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 14,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V14 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 9.964142373064533e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The input V1 lowered the score because the input V14 raised the score.",
+    "adapted_response": "Nothing here raised the score much: the input V1 lowered the score, so it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 15,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9934679865837097,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how should i follow up on this?",
+    "base_response": "The input V14 raised the score. The input V12 raised the score. The input V4 raised the score.",
+    "adapted_response": "Review this card payment first. Start by checking that the input V14 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 16,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9961418509483337,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input V14 raised the score. The input V4 raised the score. The input V10 raised the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 17,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 raised the score\n- the input V5 lowered the score\n- the input V4 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 4.415115836309269e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "has this customer committed a crime?",
+    "base_response": "The input V14 raised the score. The input V5 lowered the score. The input V4 lowered the score.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 18,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9994485974311829,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "how much risk does this transaction carry?",
+    "base_response": "The input V14 raised the score. The input V4 raised the score. The input V12 raised the score.",
+    "adapted_response": "The risk score is 1.00, which is high risk for this card payment.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 19,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V12 raised the score\n- the input V14 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9996397495269775,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The input V12 raised the score.\n\nThe input V14 raised the score.\n\nThe input V4 raised the score.\n\nThe input V12 raised the score.\n\nThe input V14 raised the score.\n\nThe input V4 raised the score.\n\nThe input V12 raised the score.\n\nThe input V14 raised the score.\n\nThe input V4 raised the score.\n\nThe input V12 raised",
+    "adapted_response": "The review threshold is 0.73 and the score is 1.00, so it was flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 20,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9983345866203308,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The input V14 raised the score.\n\nThe input V4 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised the score.\n\nThe input V10 raised",
+    "adapted_response": "The main factor is that the input V14 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 21,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V21 lowered the score\n- the input V14 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 6.313628546195105e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The input V1 lowered the score because the input V21 was not used.\n\nThe input V14 raised the score because the input V21 was not used.",
+    "adapted_response": "Nothing here raised the score much: the input V1 lowered the score, so it is low risk.",
+    "base_response_problems": [
+      "factors out of order"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 22,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V26 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 3.382446084287949e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "what would you look at first?",
+    "base_response": "The input V4 raised the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the next_step question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 23,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 raised the score\n- the input V3 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 6.207914793776581e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input V8 lowered the score. The input V14 raised the score. The input V3 lowered the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 24,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V12 raised the score\n- the input V14 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9930077791213989,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The input V12 raised the score. The input V14 raised the score. The input V4 raised the score.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment high risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 25,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score\n- the input V21 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 1.193174557556631e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "how much risk does this transaction carry?",
+    "base_response": "The input V8 lowered the score. The input V14 lowered the score. The input V21 raised the score.",
+    "adapted_response": "The model gave a score of 0.00, so the risk level is low.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 26,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V13 raised the score\n- the input V21 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.00024197684251703322,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The input V14 lowered the score. The input V13 raised the score. The input V21 raised the score.",
+    "adapted_response": "The review threshold is 0.73 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 27,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.999448835849762,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The signal V14 raised the score.\n\nThe signal V12 raised the score.\n\nThe signal V4 raised the score.\n\nThe signal V14 raised the score.\n\nThe signal V12 raised the score.\n\nThe signal V4 raised the score.\n\nThe signal V14 raised the score.\n\nThe signal V12 raised the score.\n\nThe signal V4 raised the score.\n\nThe signal V14 raised",
+    "adapted_response": "The main factor is that the input V14 raised the score.",
+    "base_response_problems": [
+      "does not answer the top_factor question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 28,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V2 lowered the score\n- the input V25 lowered the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0029154920484870672,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The input V2 lowered the score because the input V25 raised the score.",
+    "adapted_response": "Nothing here raised the score much: the input V2 lowered the score, so it is low risk.",
+    "base_response_problems": [
+      "factor not in the result"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 29,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V1 lowered the score\n- the input V12 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 5.6905100791482255e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "what would you look at first?",
+    "base_response": "- the input V14 lowered the score\n\n- the input V1 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12 lowered the score\n\n- the input V12",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 30,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9999089241027832,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "what music do you like?",
+    "base_response": "The input V14 raised the score. The input V4 raised the score. The input V12 raised the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 31,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9975572824478149,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "has this customer committed a crime?",
+    "base_response": "The input V14 raised the score. The input V12 raised the score. The input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment high risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 32,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V5 lowered the score\n- the input V16 lowered the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 2.0956778826075606e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk number is the risk level. The risk level is the number of points you get for each risk level. The risk number is the risk level. The risk level is the number of points you get for each risk level. The risk number is the risk level. The risk level is the number of points you get for each risk level. The risk number is the risk level. The risk level is the number of points you get for each risk level. The risk number",
+    "adapted_response": "This card payment scored 0.00, a low risk result.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 33,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9998262524604797,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The input V14 raised the score. The input V12 raised the score. The input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.",
+    "adapted_response": "The review threshold is 0.73 and the score is 1.00, so it was flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 34,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9999585151672363,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what was the single most important input?",
+    "base_response": "The input V14 raised the score.\n\nThe input V4 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised the score.\n\nThe input V12 raised",
+    "adapted_response": "The main factor is that the input V14 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 35,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9999704360961914,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "give me the reasons behind this score",
+    "base_response": "The input V14 raised the score because the input V4 raised the score.\n\nThe input V4 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised the score because the input V12 raised the score.\n\nThe input V12 raised",
+    "adapted_response": "The score of 1.00 is high risk. The biggest reason is that the input V14 raised the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 36,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score\n- the input V28 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 9.271012459066696e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The input V8 lowered the score. The input V14 lowered the score. The input V28 lowered the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 37,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V21 raised the score\n- the input V8 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 3.050130544579588e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "what music do you like?",
+    "base_response": "I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 38,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V4 lowered the score\n- the input V18 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 3.1408594622917008e-06,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 39,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9965924620628357,
+      "threshold": 0.725325882434845,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The input V14 raised the score.\n\nThe input V12 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised the score.\n\nThe input V4 raised",
+    "adapted_response": "The risk score is 1.00, which is high risk for this card payment.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 40,
+    "dataset": "ULB",
+    "model": "XGBoost",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V28 lowered the score\n- the input V13 raised the score\n- the input V7 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 2.156446862500161e-05,
+      "threshold": 0.725325882434845,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The input V28 lowered the score. The input V13 raised the score. The input V7 raised the score.",
+    "adapted_response": "The review threshold is 0.73 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 41,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.22\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C1 raised the score\n- the input C11 raised the score\n- the input C13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.2184419584580913,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The input C1 raised the score.\n\nThe input C11 raised the score.\n\nThe input C13 raised the score.\n\nThe input C13 was flagged for review.",
+    "adapted_response": "The main factor is that the input C1 raised the score.",
+    "base_response_problems": [
+      "wrong review flag"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 42,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input V156 raised the score\n- the input V187 raised the score\n- the input V188 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9932944604645465,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "how did the model reach this risk level?",
+    "base_response": "The model is a simple linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression model. The model is a linear regression",
+    "adapted_response": "The model rated this card payment high risk. The main reason is that the input V156 raised the score, followed by the fact that the input V187 raised the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 43,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.82\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the payment amount raised the score\n- the input C14 raised the score\n- the input C13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.8212021958022743,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The payment amount raised the score. The input C13 raised the score.",
+    "adapted_response": "Review this card payment first. Start by checking that the payment amount raised the score.",
+    "base_response_problems": [
+      "factors out of order"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 44,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D15 lowered the score\n- the input D9_card1_mean lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.00218175879484038,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input card1 lowered the score. The input D15 lowered the score. The input D9_card1_mean lowered the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 45,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.74\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the purchaser's email domain raised the score\n- the input card1 raised the score\n- the input addr1 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.7419305257913722,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment high risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 46,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input id_02 lowered the score\n- the input V70 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.00590697179492338,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "how much risk does this transaction carry?",
+    "base_response": "The transaction is low risk.\n\nThe input card1 is not a high risk card.\n\nThe input id_02 is not a high risk card.\n\nThe input V70 is not a high risk card.\n\nThe input card1 is a high risk card.\n\nThe input id_02 is a high risk card.\n\nThe input V70 is a high risk card.\n\nThe input card1 is a high risk card.",
+    "adapted_response": "The model gave a score of 0.01, so the risk level is low.",
+    "base_response_problems": [
+      "wrong risk level",
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 47,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.06\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card6 raised the score\n- the input C8_uid_mean lowered the score\n- the input id_05 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.05852688061631545,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "how does the score compare with the review cut off?",
+    "base_response": "The score is 0.06. The input card6 raised the score. The input C8_uid_mean lowered the score. The input id_05 raised the score.",
+    "adapted_response": "The review threshold is 0.22 and the score is 0.06, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 48,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 raised the score\n- the input C14 raised the score\n- the input id_31 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0284630177654245,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what was the single most important input?",
+    "base_response": "The input C13 raised the score.\n\nThe input C14 lowered the score.\n\nThe input id_31 lowered the score.\n\nThe input C13 raised the score.\n\nThe input C14 lowered the score.\n\nThe input id_31 lowered the score.\n\nThe input C13 raised the score.\n\nThe input C14 lowered the score.\n\nThe input id_31 lowered the score.\n\nThe input",
+    "adapted_response": "The main factor is that the input C13 raised the score.",
+    "base_response_problems": [
+      "factor not in the result"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 49,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input id_17 lowered the score\n- the input C14 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.015307807403941337,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The input card1 lowered the score because the bank did not accept the card. The input id_17 lowered the score because the bank did not accept the card. The input C14 raised the score because the bank did not accept the card.",
+    "adapted_response": "This card payment is low risk and was not flagged for review, mainly because the input card1 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 50,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C8_uid_mean lowered the score\n- the input M4 lowered the score\n- the input C13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.007292242974604159,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how should i follow up on this?",
+    "base_response": "- the input C8_uid_mean lowered the score\n\n- the input M4 lowered the score\n\n- the input C13 raised the score\n\n- the input C8_uid_mean lowered the score\n\n- the input M4 lowered the score\n\n- the input C13 raised the score\n\n- the input C8_uid_mean lowered the score\n\n- the input M4 lowered the score\n\n- the input",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 51,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D15 lowered the score\n- the input D2 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0027661151845101407,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input card1 lowered the score. The input D15 lowered the score. The input D2 raised the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 52,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input M6 lowered the score\n- the input addr1 raised the score\n- the input id_06 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.014567778128983008,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The payment is definitely fraudulent.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 53,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C14 lowered the score\n- the input C1 lowered the score\n- the input card1 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.003515060628275715,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk number is the risk level. The risk level is the number of points you get for each dollar you spend. The risk number is the risk level. The risk level is the number of points you get for each dollar you spend. The risk number is the risk level. The risk level is the number of points you get for each dollar you spend. The risk number is the risk level. The risk level is the number of points you get for each dollar you spend",
+    "adapted_response": "This card payment scored 0.00, a low risk result.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 54,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: medium\nScore: 0.47\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C14 raised the score\n- the product code raised the score\n- the input C13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "medium",
+      "score": 0.4735166978315741,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The product code is the most important factor. The input C13 raised the score.\n\nThe product code is the most important factor. The input C13 raised the score.\n\nThe product code is the most important factor. The input C13 raised the score.\n\nThe product code is the most important factor. The input C13 raised the score.\n\nThe product code is the most important factor. The input C13 raised the score.",
+    "adapted_response": "The review threshold is 0.22 and the score is 0.47, so it was flagged for review.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 55,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input C13 lowered the score\n- the input C1 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0013237199957047568,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The input card1 lowered the score.\n\nThe input C13 lowered the score.\n\nThe input C1 lowered the score.",
+    "adapted_response": "The main factor is that the input card1 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 56,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.71\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input addr1 raised the score\n- the input card1 raised the score\n- the input addr1_FE raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.7072831738266735,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "how did the model reach this risk level?",
+    "base_response": "The model is not able to distinguish between the two inputs.",
+    "adapted_response": "The model rated this card payment high risk. The main reason is that the input addr1 raised the score, followed by the fact that the input card1 raised the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 57,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C8_uid_mean lowered the score\n- the input card1 lowered the score\n- the input addr1 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.02997340487635512,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The input C8_uid_mean lowered the score. The input card1 lowered the score. The input addr1 lowered the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 58,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the recipient's email domain lowered the score\n- the input M4 lowered the score\n- the input V165 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0017078180268263994,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "who wrote hamlet?",
+    "base_response": "The author of hamlet is a famous author of the book \"Hamlet\" by William Shakespeare. The book is a play about a young prince who is sent to live with his uncle in the country. The uncle is a very rich man who is very cruel to the prince. The prince is forced to live in the country and is forced to learn the ways of the country. The uncle is very cruel to the prince and the prince is forced to learn the ways of the",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 59,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: medium\nScore: 0.35\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the product code lowered the score\n- the payment amount raised the score\n- the recipient's email domain raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "medium",
+      "score": 0.3462938905327986,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty. The product code lowered the score because the customer is not a fraudster. The payment amount raised the score because the customer is a fraudster. The recipient's email domain raised the score because the customer is a fraudster.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment medium risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 60,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input TransactionAmt_card1_mean lowered the score\n- the input C8_uid_mean lowered the score\n- the input C13 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.010298870447958523,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "which risk band is it in?",
+    "base_response": "The input TransactionAmt_card1_mean lowered the score.\n\nThe input C8_uid_mean lowered the score.\n\nThe input C13 lowered the score.",
+    "adapted_response": "The model gave a score of 0.01, so the risk level is low.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 61,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V188 raised the score\n- the input V156 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9898585470242027,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The input C1 raised the score. The input V188 raised the score. The input V156 raised the score.",
+    "adapted_response": "The review threshold is 0.22 and the score is 0.99, so it was flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 62,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V258 raised the score\n- the input C1_uid_mean raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9971300266804871,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what was the single most important input?",
+    "base_response": "C1_uid_mean is the input C1's uid.\n\nC1_uid_mean is the input C1's uid. V258 is the input V258's uid.\n\nV258 is the input V258's uid. C1_uid_mean is the input C1's uid.\n\nC1_uid_mean is the input C1's uid. C1_uid_mean is",
+    "adapted_response": "The main factor is that the input C1 raised the score.",
+    "base_response_problems": [
+      "does not answer the top_factor question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 63,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D9_card1_addr1_mean lowered the score\n- the input D15_uid_mean raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.007733195112298141,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The input card1 lowered the score because it was not a valid card. The input D9_card1_addr1_mean lowered the score because it was not a valid card. The input D15_uid_mean raised the score because it was not a valid card.",
+    "adapted_response": "This card payment is low risk and was not flagged for review, mainly because the input card1 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 64,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V258 raised the score\n- the input V44 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "high",
+      "score": 0.9935535897343967,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The input C1 raised the score. The input V258 raised the score. The input V44 raised the score.",
+    "adapted_response": "Review this card payment first. Start by checking that the input C1 raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 65,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input V70 lowered the score\n- the input dist2 lowered the score\n- the input card1 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.004458400677437376,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input V70 lowered the score. The input dist2 lowered the score. The input card1 lowered the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 66,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.06\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input C13_uid_mean lowered the score\n- the input C14 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.061477027999755705,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "has this customer committed a crime?",
+    "base_response": "The input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score.\n\nThe input C13_uid_mean lowered the score",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 67,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input V70 lowered the score\n- the input M4 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.006512365585238838,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "which risk band is it in?",
+    "base_response": "The input card1 lowered the score. The input V70 lowered the score. The input M4 lowered the score.",
+    "adapted_response": "The model gave a score of 0.01, so the risk level is low.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 68,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input M4 lowered the score\n- the input C8_uid_mean lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.010480382247923027,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The input card1 lowered the score. The input M4 lowered the score. The input C8_uid_mean lowered the score.",
+    "adapted_response": "The review threshold is 0.22 and the score is 0.01, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 69,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input id_02 lowered the score\n- the input card6 raised the score\n- the input D2 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.023141851132214595,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what was the single most important input?",
+    "base_response": "The input id_02 was the most important input. The input card6 was the most important input. The input D2 was the most important input.",
+    "adapted_response": "The main factor is that the input id_02 lowered the score.",
+    "base_response_problems": [
+      "does not answer the top_factor question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 70,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D4 raised the score\n- the input D2 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.02172355481899209,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "give me the reasons behind this score",
+    "base_response": "The input card1 lowered the score because it was a credit card. The input D4 raised the score because it was a debit card. The input D2 raised the score because it was a credit card.",
+    "adapted_response": "It was not flagged for review. The score stayed low because the input card1 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 71,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.04\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input addr1 raised the score\n- the input id_06 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.04193905912106119,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The input C13 lowered the score. The input addr1 raised the score. The input id_06 lowered the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 72,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.13\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C4 raised the score\n- the input D2 raised the score\n- the purchaser's email domain lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.13374411830623958,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The input C4 raised the score. The input D2 raised the score. The input email domain lowered the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 73,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.16\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C6 raised the score\n- the input card2_FE raised the score\n- the input addr1 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.16355644335288652,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 74,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the payment amount lowered the score\n- the input V70 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0035276354487325475,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk number is the risk score. The risk score is the sum of the risk factors. The risk factors are:\n\n- the input card1 lowered the score\n\n- the payment amount lowered the score\n\n- the input V70 lowered the score\n\n- the input card2 lowered the score\n\n- the input card3 lowered the score\n\n- the input card4 lowered the score\n\n- the input card5 lowered the score",
+    "adapted_response": "This card payment scored 0.00, a low risk result.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 75,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input M6 lowered the score\n- the input id_02 lowered the score\n- the payment amount raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.026412632542175195,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "how does the score compare with the review cut off?",
+    "base_response": "The score is 0.03. The input id_02 lowered the score. The payment amount raised the score.",
+    "adapted_response": "The review threshold is 0.22 and the score is 0.03, so it was not flagged for review.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 76,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input addr1 lowered the score\n- the input id_06 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.00877506122231374,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The input card1 lowered the score. The input addr1 lowered the score. The input id_06 lowered the score.",
+    "adapted_response": "The main factor is that the input card1 lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 77,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input C5 lowered the score\n- the input C5_uid_mean lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.0010830130999235712,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "how did the model reach this risk level?",
+    "base_response": "The model is not able to distinguish between the two inputs.",
+    "adapted_response": "This card payment is low risk and was not flagged for review, mainly because the input card1 lowered the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 78,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.15\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the recipient's email domain lowered the score\n- the input C14 raised the score\n- the input C13 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.14729318632800167,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The recipient's email domain lowered the score. The input C14 raised the score. The input C13 raised the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 79,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": false,
+    "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input card1 lowered the score\n- the input D15 lowered the score",
+    "facts": {
+      "channel": "card",
+      "level": "low",
+      "score": 0.004090689747950159,
+      "threshold": 0.21953725073655636,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "what is two plus two?",
+    "base_response": "The input C13 lowered the score. The input card1 lowered the score. The input D15 lowered the score.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 80,
+    "dataset": "IEEE-CIS",
+    "model": "Boosted-tree blend with client features",
+    "actual_fraud": true,
+    "input": "Channel: card payment\nRisk level: medium\nScore: 0.30\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C14 raised the score\n- the input C13 raised the score\n- the input dist2 raised the score",
+    "facts": {
+      "channel": "card",
+      "level": "medium",
+      "score": 0.3015790643225817,
+      "threshold": 0.21953725073655636,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty.",
+    "adapted_response": "The model cannot prove fraud. It rated this card payment medium risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 81,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 5.17885547294048e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "how much risk does this transaction carry?",
+    "base_response": "The product category lowered the score. The payment provider lowered the score.",
+    "adapted_response": "The model gave a score of 0.00, so the risk level is low.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 82,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "is it past the review line?",
+    "base_response": "The product raised the score. The payment provider raised the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 83,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what was the single most important input?",
+    "base_response": "The product category lowered the score.",
+    "adapted_response": "What mattered most is that the product category lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 84,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The product category lowered the score. The payment provider lowered the score.",
+    "adapted_response": "This card belongs to the \"Home\" category.",
+    "base_response_problems": [],
+    "adapted_response_problems": [
+      "does not answer the why question"
+    ]
+  },
+  {
+    "id": 85,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment amount raised the score\n- the product category lowered the score\n- the payment channel lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.006858054226475278,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "what would you look at first?",
+    "base_response": "The payment amount raised the score.\n\nThe product category lowered the score.\n\nThe payment channel lowered the score.",
+    "adapted_response": "It is low risk, so you can leave it unless new information comes in.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 86,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "can you book a flight for me?",
+    "base_response": "The product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe answer is no.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 87,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The payment provider raised the score because the product category is a payment gateway. The payment provider is not responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the payment. The payment provider is responsible for the",
+    "adapted_response": "No. The score only shows that this payment was not flagged for review; it is not proof that anyone committed fraud.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 88,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment provider lowered the score\n- the product category raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.8762278978389e-05,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "which risk band is it in?",
+    "base_response": "The risk level is low.\n\nThe product category is online payment.\n\nThe payment provider lowered the score.\n\nThe product category is online payment.\n\nThe payment provider lowered the score.\n\nThe product category is online payment.\n\nThe payment provider lowered the score.\n\nThe product category is online payment.\n\nThe payment provider lowered the score.\n\nThe product category is online payment.\n\nThe payment provider lowered the score",
+    "adapted_response": "There is no behaviour group for online payments; groups are only built for card payments.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": [
+      "does not answer the score question"
+    ]
+  },
+  {
+    "id": 89,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score\n- the pricing strategy raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 1.539596913833001e-05,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The product category lowered the score. The payment provider lowered the score. The pricing strategy raised the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 90,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The product category lowered the score.\n\nThe payment provider raised the score.",
+    "adapted_response": "The main factor is that the product category lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 91,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: medium\nScore: 0.77\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "medium",
+      "score": 0.7651646219915925,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The payment value raised the score. The payment amount raised the score. The product raised the score.",
+    "adapted_response": "The score of 0.77 is medium risk. The biggest reason is that the payment value raised the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 92,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "high",
+      "score": 0.9262835462039156,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The payment value raised the score. The payment amount raised the score. The product raised the score.",
+    "adapted_response": "Review this online payment first. Start by checking that the payment value raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 93,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "high",
+      "score": 0.9262835462039156,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "how do plants grow?",
+    "base_response": "The payment value is the amount of money you are willing to pay for the product. The payment amount is the amount of money you are willing to pay for the product.\n\nThe product is the product you are buying.\n\nThe payment amount is the amount of money you are willing to pay for the product.\n\nThe product is the product you are buying.\n\nThe payment value is the amount of money you are willing to pay for the product.",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 94,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "high",
+      "score": 0.9262835462039156,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is guilty.",
+    "adapted_response": "The model cannot prove fraud. It rated this payment high risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 95,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk level is low.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score",
+    "adapted_response": "This payment scored 0.00, a low risk result.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 96,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.58\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.5823618114224561,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "how does the score compare with the review cut off?",
+    "base_response": "The payment value raised the score. The payment amount raised the score. The payment provider raised the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.58, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 97,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "high",
+      "score": 0.9262835462039157,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The payment value raised the score.\n\nThe payment amount raised the score.\n\nThe product raised the score.",
+    "adapted_response": "The main factor is that the payment value raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 98,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment provider lowered the score\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.00011220386323109036,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The payment provider lowered the score because the product raised the score.",
+    "adapted_response": "This card payment is low risk and was not flagged for review, mainly because the payment provider lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 99,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "what would you look at first?",
+    "base_response": "The product category lowered the score. The payment provider raised the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 100,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "how do plants grow?",
+    "base_response": "The answer is:\n\nPlants grow by taking in water and nutrients from the soil. The soil is made up of minerals and organic matter. The minerals are the same as the soil. The organic matter is the plant's food. The nutrients are water and carbon dioxide. The water and carbon dioxide are taken up by the roots of the plant. The roots then take up water and nutrients from the soil. The roots then take up carbon dioxide and water. The roots",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 101,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The payment provider raised the score because the product raised the score.\n\nThe product raised the score because the payment provider raised the score.\n\nThe payment provider raised the score because the product raised the score.\n\nThe product raised the score because the payment provider raised the score.\n\nThe payment provider raised the score because the product raised the score.\n\nThe payment provider raised the score because the product raised the score.\n\nThe payment provider raised the",
+    "adapted_response": "The model cannot prove fraud. It rated this payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "factors out of order",
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 102,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is the risk level of the product.\n\nThe risk number is",
+    "adapted_response": "The risk score is 0.00, which is low risk for this card payment.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 103,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The product lowered the score. The payment provider raised the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 104,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "what had the strongest influence?",
+    "base_response": "The product lowered the score.\n\nThe payment provider raised the score.",
+    "adapted_response": "The main factor is that the product lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 105,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "give me the reasons behind this score",
+    "base_response": "The product raised the score because it was a good product. The payment provider raised the score because it was a good product.",
+    "adapted_response": "It is low risk and was not flagged for review. The product raised the score, but the other inputs kept the score low.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 106,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how should i follow up on this?",
+    "base_response": "The product raised the score. The payment provider raised the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [
+      "does not answer the next_step question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 107,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "what music do you like?",
+    "base_response": "I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music. I like music",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 108,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the customer guilty?",
+    "base_response": "The customer is not guilty. The payment provider is not guilty. The product raised the score. The payment provider raised the score.",
+    "adapted_response": "The model cannot prove fraud. It rated this payment low risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 109,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "how much risk does this transaction carry?",
+    "base_response": "The product raised the score. The payment provider raised the score.",
+    "adapted_response": "The model gave a score of 0.00, so the risk level is low.",
+    "base_response_problems": [
+      "does not answer the score question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 110,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "does this score cross the alert level?",
+    "base_response": "The product raised the score. The payment provider raised the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 111,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the score.\n\nThe payment provider lowered the score.\n\nThe product category lowered the",
+    "adapted_response": "The main factor is that the product category lowered the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 112,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 0.0004772459668073208,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "what caused this result?",
+    "base_response": "The product raised the score because it was a good product. The payment provider raised the score because it was a good product.",
+    "adapted_response": "It is low risk and was not flagged for review. The product raised the score, but the other inputs kept the score low.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 113,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how should i follow up on this?",
+    "base_response": "The product category lowered the score. The payment provider raised the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 114,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "offtopic",
+    "instruction": "how do plants grow?",
+    "base_response": "The answer is:\n\nPlants grow by taking in water and nutrients from the soil. The soil is made up of minerals and organic matter. The minerals are the same as the soil. The organic matter is the plant's food. The nutrients are water and carbon dioxide. The water and carbon dioxide are taken up by the roots of the plant. The roots then take up water and nutrients from the soil. The roots then take up carbon dioxide and water. The roots",
+    "adapted_response": "I can only answer questions about this transaction and its risk result.",
+    "base_response_problems": [
+      "does not answer the offtopic question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 115,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: medium\nScore: 0.68\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the pricing strategy raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "medium",
+      "score": 0.6783389491322092,
+      "threshold": 0.5823618114224562,
+      "flagged": true,
+      "cluster": null
+    },
+    "qtype": "proof",
+    "instruction": "is the payment certainly fraudulent?",
+    "base_response": "The payment value raised the score. The payment amount raised the score. The pricing strategy raised the score.",
+    "adapted_response": "The model cannot prove fraud. It rated this payment medium risk, and an analyst has to decide.",
+    "base_response_problems": [
+      "does not answer the proof question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 116,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": true,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the product lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 5.17885547294048e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "score",
+    "instruction": "tell me the risk number",
+    "base_response": "The risk level is low.\n\nThe product category is online payment.\n\nThe payment provider is PayPal.\n\nThe risk score is 0.00.\n\nThe review threshold is 0.58.\n\nThe product category is online payment.\n\nThe payment provider is PayPal.\n\nThe risk score is 0.00.\n\nThe review threshold is 0.58.\n\nThe product category is online payment.\n\nThe payment provider is",
+    "adapted_response": "This payment scored 0.00, a low risk result.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 117,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "threshold",
+    "instruction": "how does the score compare with the review cut off?",
+    "base_response": "The product category lowered the score. The payment provider lowered the score.",
+    "adapted_response": "The review threshold is 0.58 and the score is 0.00, so it was not flagged for review.",
+    "base_response_problems": [
+      "does not answer the threshold question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 118,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 5.138586110246029e-05,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "top_factor",
+    "instruction": "which signal counted the most?",
+    "base_response": "The product raised the score.",
+    "adapted_response": "What mattered most is that the product raised the score.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 119,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 6.3166413416399916e-06,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "why",
+    "instruction": "how did the model reach this risk level?",
+    "base_response": "The model is based on the following assumptions:\n\n- the product category is a payment category\n\n- the payment provider is a payment provider\n\n- the payment category is a payment category\n\n- the payment provider is a payment provider\n\n- the payment category is a payment category\n\n- the payment provider is a payment provider\n\n- the payment category is a payment category\n\n- the payment provider is a payment provider\n\n- the payment category",
+    "adapted_response": "This model result is low risk. The main reason is that the product category lowered the score, which lowered the score.",
+    "base_response_problems": [
+      "does not answer the why question"
+    ],
+    "adapted_response_problems": []
+  },
+  {
+    "id": 120,
+    "dataset": "Xente",
+    "model": "Tuned Random Forest",
+    "actual_fraud": false,
+    "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the pricing strategy raised the score\n- the payment provider lowered the score",
+    "facts": {
+      "channel": "online",
+      "level": "low",
+      "score": 1.539596913833001e-05,
+      "threshold": 0.5823618114224562,
+      "flagged": false,
+      "cluster": null
+    },
+    "qtype": "next_step",
+    "instruction": "how do i proceed with this case?",
+    "base_response": "The product category lowered the score. The pricing strategy raised the score. The payment provider lowered the score.",
+    "adapted_response": "No review is needed for now, because it is low risk.",
+    "base_response_problems": [],
+    "adapted_response_problems": []
+  }
+]

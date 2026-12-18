@@ -1,0 +1,18 @@
+# Conda environment for FraudLens. FraudLens-LLM (the chatbot) uses this same environment:
+# after creating it, add PyTorch and ../FraudLens-LLM/requirements.txt (see ../README.md).
+#   conda env create -f environment.yml
+#   conda activate fraudlens
+#   python -m pip install -r requirements.txt   # re-check that every package is inside the environment
+# Python 3.13 is the version both parts share. The results were produced on Python 3.14 (macOS,
+# Apple silicon); the same package versions on Python 3.13 reproduce the final models' test results.
+name: fraudlens
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - llvm-openmp      # OpenMP runtime for multi-core training
+  - lightgbm=4.7.0   # from conda-forge, so it links to the environment's own OpenMP runtime
+  - xgboost=3.4.1    # same reason
+  - pip:
+      - -r requirements.txt   # every other package, at the exact versions used for the results

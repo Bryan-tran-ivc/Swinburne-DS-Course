@@ -1,0 +1,11 @@
+# Extra packages of the OPTIONAL chatbot (see "Assistant" in README.md). The main app does not need them.
+# Install PyTorch first, from the right index (these lines are not pip requirements):
+#   NVIDIA GPU (CUDA 13.0):  pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#   no NVIDIA GPU (slow):    pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+# Then:  pip install -r requirements-assistant.txt
+# These are Assignment 2's chatbot packages (FraudLens-LLM/requirements.txt) without `datasets`, which is only
+# needed for training. numpy is already pinned in requirements.txt (2.5.4 satisfies this range).
+huggingface_hub>=0.30,<2
+numpy>=1.26,<3
+safetensors>=0.5,<1
+tiktoken>=0.9,<1

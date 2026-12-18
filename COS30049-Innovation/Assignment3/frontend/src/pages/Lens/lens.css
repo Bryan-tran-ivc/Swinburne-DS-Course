@@ -1,0 +1,22 @@
+.lens-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, .85fr); align-items: start; gap: var(--space-5); }
+.lens-conversation, .lens-details section { border: 1px solid var(--color-border); background: var(--color-panel); border-radius: var(--radius-md); box-shadow: var(--shadow-panel); }
+.lens-conversation { overflow: hidden; min-width: 0; }
+.lens-conversation__header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); background: var(--color-accent-soft); }
+.lens-layout h2 { margin: 0; font-size: var(--text-lg); }
+.lens-conversation .assistant { height: clamp(20rem, 46vh, 34rem); }
+.lens-availability-panel, .lens-recovery { padding: clamp(1.1rem, 3vw, 2.25rem); }
+.lens-availability-panel { display: grid; justify-items: start; gap: .8rem; }
+.lens-availability-panel__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-sm); color: var(--color-accent); background: var(--color-accent-soft); }
+.lens-availability-panel h3, .lens-availability-panel p { margin: 0; }
+.lens-availability-panel p { max-width: 50ch; color: var(--color-ink-soft); }
+.lens-case-score { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.lens-case-score > strong { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.lens-details .lens-case-title { color: var(--color-ink-soft); }
+.lens-details { display: grid; gap: var(--space-4); }
+.lens-details section { padding: 1.15rem 1.25rem; }
+.lens-details p { margin: .55rem 0 .9rem; color: var(--color-muted); }
+.lens-details a { color: var(--color-accent-dark); font-weight: 650; }
+.lens-state { display: inline-flex; align-items: center; gap: .5rem; margin-top: .65rem; }
+.lens-state::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: var(--color-muted); }
+.lens-state[data-online=true]::before { background: var(--color-accent); }
+@media (max-width: 780px) { .lens-layout { grid-template-columns: 1fr; } .lens-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); } }

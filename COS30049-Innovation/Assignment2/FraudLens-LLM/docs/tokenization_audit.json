@@ -1,0 +1,77 @@
+{
+  "train": {
+    "prepared": 12772,
+    "usable_512": 12772,
+    "fraudlens": {
+      "rows": 8000,
+      "prompt_max": 183,
+      "prompt_median": 158,
+      "answer_median": 20,
+      "answer_max": 50,
+      "answer_truncated_512": 0,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 8000
+    },
+    "banking": {
+      "rows": 4772,
+      "prompt_max": 136,
+      "prompt_median": 85,
+      "answer_median": 79,
+      "answer_max": 529,
+      "answer_truncated_512": 65,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 4707
+    },
+    "fraud_question_keywords": 798
+  },
+  "dev": {
+    "prepared": 939,
+    "usable_512": 939,
+    "fraudlens": {
+      "rows": 500,
+      "prompt_max": 179,
+      "prompt_median": 157,
+      "answer_median": 20,
+      "answer_max": 42,
+      "answer_truncated_512": 0,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 500
+    },
+    "banking": {
+      "rows": 439,
+      "prompt_max": 118,
+      "prompt_median": 84,
+      "answer_median": 132,
+      "answer_max": 517,
+      "answer_truncated_512": 6,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 433
+    },
+    "fraud_question_keywords": 55
+  },
+  "test": {
+    "prepared": 1428,
+    "usable_512": 1428,
+    "fraudlens": {
+      "rows": 1000,
+      "prompt_max": 176,
+      "prompt_median": 157,
+      "answer_median": 20,
+      "answer_max": 33,
+      "answer_truncated_512": 0,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 1000
+    },
+    "banking": {
+      "rows": 428,
+      "prompt_max": 122,
+      "prompt_median": 84,
+      "answer_median": 136,
+      "answer_max": 510,
+      "answer_truncated_512": 15,
+      "no_room_for_96_new_tokens": 0,
+      "eos_labels": 413
+    },
+    "fraud_question_keywords": 41
+  }
+}

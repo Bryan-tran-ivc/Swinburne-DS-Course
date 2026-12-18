@@ -1,0 +1,9 @@
+/* ModelComparison.css - spacing for the chart + table pair. */
+
+.comparison { display: flex; flex-direction: column; gap: var(--space-4); }
+.comparison__caption { margin: 0; color: var(--color-ink-soft); font-size: var(--text-sm); max-width: 75ch; }
+.comparison__final { margin-left: var(--space-1); }
+
+/* Region that receives focus when a comparison appears (used by the pages that show this component) */
+.focus-region:focus { outline: none; }
+.focus-region:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

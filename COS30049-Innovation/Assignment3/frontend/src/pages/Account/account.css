@@ -1,0 +1,57 @@
+.settings-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--space-5); align-items: start; }
+.settings-layout .account-preferences { grid-template-columns: 1fr; }
+@media (max-width: 800px) { .settings-layout { grid-template-columns: minmax(0,1fr); } }
+/* account.css - the account page: narrow password form, account table actions, and the new-account form. */
+
+.account-form { max-width: 28rem; }
+.account-actions { gap: var(--space-2); flex-wrap: wrap; }
+
+.account-new { border-top: 1px solid var(--color-border); padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.account-new__title { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.account-new__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); align-items: start; }
+
+.account-preferences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-5);
+  max-width: 39rem;
+}
+.preference-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.preference-choice legend { padding: 0; margin-bottom: var(--space-2); font-weight: var(--weight-semibold); }
+.preference-choice__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+  padding: .25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+.preference-choice__options label {
+  display: flex; justify-content: center; align-items: center; gap: .4rem;
+  min-height: var(--control-height); padding: .25rem; line-height: 1.2;
+  border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+  color: var(--color-ink-soft);
+}
+.preference-choice__options label:hover { color: var(--color-accent-dark); background: var(--color-panel-alt); }
+.preference-choice__options label:has(:checked) {
+  color: var(--color-accent-dark); background: var(--color-accent-soft); border-color: var(--color-border-strong); font-weight: var(--weight-semibold);
+}
+.preference-choice__options label:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+.preference-choice__options input { margin: 0; accent-color: var(--color-accent); }
+.preferences-warning { margin: var(--space-3) 0 0; color: var(--color-warning-text); }
+.account-record summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; cursor: pointer; list-style: none; }
+.account-record summary::-webkit-details-marker { display: none; }
+.account-record summary strong, .account-record summary small { display: block; overflow-wrap: anywhere; }
+.account-record summary small { margin-top: .15rem; color: var(--color-muted); font-size: var(--text-xs); }
+.account-record summary .icon { flex: none; color: var(--color-accent); }
+.account-record[open] summary .icon { transform: rotate(180deg); }
+.account-record dl { display: grid; gap: .4rem; margin: .65rem 0; }
+.account-record dl > div { display: grid; grid-template-columns: 5rem minmax(0,1fr); column-gap: .5rem; }
+.account-record dt { color: var(--color-muted); }
+.account-record dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 679px) {
+  .people-page .tabs__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .people-page .tabs__tab { white-space: normal; padding-inline: .3rem; min-height: 44px; line-height: 1.15; }
+  .people-page .account-new__fields { grid-template-columns: minmax(0,1fr); }
+}

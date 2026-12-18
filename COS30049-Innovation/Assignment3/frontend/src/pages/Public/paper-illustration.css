@@ -1,0 +1,42 @@
+.public-examples--about .photo-mosaic { overflow: visible; isolation: isolate; }
+.public-examples--about .photo-mosaic__surface { border-radius: inherit; }
+.payment-trails { pointer-events: none; }
+.payment-trails > g { color: var(--public-red); opacity: .31; stroke-width: 1; }
+.payment-trails > g[data-active] { opacity: .95; stroke-width: 1.9; }
+.payment-trails circle { fill: var(--public-paper); }
+.payment-trails [data-active] circle { fill: var(--public-red); stroke: var(--public-paper); stroke-width: 1.35; }
+
+.drafting-guides {
+  position: relative;
+  grid-area: art;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  pointer-events: none;
+}
+.drafting-guides__drawing {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #7a4a59;
+  /* Match the source photo's object-fit and object-position across crops. */
+  mask: url('../../assets/backgrounds/desk-tracing.svg') var(--photo-position) / cover no-repeat;
+}
+.drafting-guides svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--public-red);
+  opacity: .55;
+}
+.drafting-guides path { vector-effect: non-scaling-stroke; stroke-width: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .payment-trails > g { transition: opacity 150ms ease-out; }
+}
+@media print, (forced-colors: active) {
+  .payment-trails, .drafting-guides, .transaction-lens__watermark { display: none; }
+}

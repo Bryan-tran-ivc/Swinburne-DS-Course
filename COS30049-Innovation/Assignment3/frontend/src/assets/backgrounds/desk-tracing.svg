@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="none" stroke="black">
+  <!-- Registered to the two curves printed on drafting-desk.jpg. -->
+  <path d="M694 804C888 780 1000 657 1110 488S1281 280 1394 258" stroke-width="4"/>
+  <path d="M720 135C956 111 1156 326 1236 616" stroke-width="3" stroke-dasharray="11 7"/>
+  <g stroke-width="2.5">
+    <circle cx="694" cy="804" r="8"/><circle cx="1394" cy="258" r="8"/>
+    <path d="M709 135h22m-11-11v22M1225 616h22m-11-11v22"/>
+  </g>
+</svg>

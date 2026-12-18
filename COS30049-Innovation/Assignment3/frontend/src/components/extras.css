@@ -1,0 +1,110 @@
+/*
+ * extras.css - styles for Notice, Chip and the small helpers the advanced pages share
+ * (a toolbar row, a key-value list). Tokens only, no hard-coded colours.
+ */
+
+/* ---------- Notice ---------- */
+/* A note in the margin: a rule on the left and plain text. Only a caution gets a tint. */
+.notice-box {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  max-width: 78ch;
+}
+.notice-box--caution {
+  padding: var(--space-3) var(--space-4);
+  border-left-color: var(--color-risk-medium);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.notice-box--info {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-info-bg);
+  border-left-color: var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.notice-box__icon { display: none; }
+.notice-box--caution .notice-box__icon { display: block; margin-top: 2px; }
+.notice-box__body { min-width: 0; flex: 1; }
+.notice-box__title { margin: 0 0 2px; font-weight: var(--weight-semibold); color: var(--color-ink); }
+.notice-box--caution .notice-box__title { color: inherit; }
+.notice-box__text p { margin: 0 0 var(--space-2); }
+.notice-box__text p:last-child { margin-bottom: 0; }
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-panel);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.chip:hover { background: var(--color-ink-soft); }
+
+/* ---------- Toolbar: controls in a wrapping row ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.toolbar .field { min-width: 0; }
+.toolbar__grow { flex: 1 1 220px; }
+.toolbar__push { margin-left: auto; }
+@media (max-width: 559px) {
+  .toolbar > * { flex: 1 1 100%; }
+}
+
+/* ---------- Key-value list ---------- */
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3) var(--space-4); margin: 0; }
+.kv dt { font-size: var(--text-sm); color: var(--color-muted); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Range slider (threshold and monitor speed) ---------- */
+.range-input { width: 100%; min-height: var(--control-height); accent-color: var(--color-ink); cursor: pointer; }
+
+
+/* ---------- Table cell sub-line ---------- */
+/*
+ * A small muted line under the main text of a table cell (the model description on the Models page, the
+ * "x times the threshold" line on the Overview and the live monitor). It was defined in two page
+ * stylesheets; this is the only definition. This file is imported by Chip and Notice, which the Overview
+ * always loads, so the rule is in the one bundled sheet.
+ */
+.table-sub {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: var(--weight-regular);
+}
+/*
+ * A long description in a left-aligned cell (Models) wraps at 36 characters so it cannot stretch its column.
+ * Right-aligned cells (the score columns) keep the full cell width: a narrower block there would sit at
+ * the left edge of the cell instead of lining up with the numbers above it.
+ */
+td:not(.table__right) > .table-sub { max-width: 36ch; }
+.notice-box--caution { max-width: none; }
+
+/* ---------- Link list: icon, words, red arrow; hairlines between rows ---------- */
+.link-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
+.link-list li { border-bottom: 1px solid var(--color-border); }
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-1);
+  text-decoration: none;
+  font-weight: var(--weight-semibold);
+}
+.link-row:hover { background: var(--color-panel-alt); }
+.link-row:hover .link-row__label { text-decoration: underline; text-underline-offset: 3px; }
+.link-row__label { flex: 1; min-width: 0; }
+.link-row__arrow { color: var(--color-accent); transition: transform var(--transition); }
+.link-row:hover .link-row__arrow { transform: translateX(3px); }

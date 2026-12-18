@@ -1,0 +1,30 @@
+.team-cards { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: clamp(.8rem, 2vw, 1.65rem); padding: 0; margin: 0; }
+.team-cards > li { min-width: 0; }
+.team-cards img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; border-radius: var(--radius-md); background: var(--color-panel-alt); }
+.team-cards h3 { margin: .85rem 0 .2rem; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.2; }
+.team-cards p { margin: 0; color: var(--color-muted); line-height: 1.4; }
+.team-cards details { margin-top: .75rem; border-top: 1px solid var(--color-border); padding-block: .5rem; font-size: .94rem; }
+.team-cards summary { cursor: pointer; font-weight: 600; }
+.team-cards details ul { margin: .45rem 0 0; padding-left: 1.15rem; }
+.public-site .team-cards p { color: #475570; }
+.team-cards--directory { align-items: stretch; gap: clamp(.75rem, 1.4vw, 1.2rem); }
+.team-cards--directory > li { display: flex; flex-direction: column; overflow: hidden; background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-panel); }
+.team-cards--directory img { border-radius: 0; aspect-ratio: 1 / 1.05; }
+.team-cards--directory .team-cards__caption { padding: 1rem 1rem .85rem; flex: 1; }
+.team-cards--directory h3 { margin-top: 0; }
+.team-cards--directory details { margin: 0 1rem; padding: 0; }
+.team-cards--directory summary { display: flex; align-items: center; justify-content: space-between; gap: .25rem; min-height: 44px; list-style: none; color: var(--color-accent-dark); }
+.team-cards--directory summary::-webkit-details-marker { display: none; }
+.team-cards--directory summary > .icon { box-sizing: content-box; flex: none; padding: .3rem; border-radius: var(--radius-sm); color: var(--color-accent); background: var(--color-accent-soft); }
+.team-cards--directory summary:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
+.team-cards--directory details[open] .icon { transform: rotate(180deg); }
+.team-cards--directory summary:focus-visible { outline-offset: -3px; }
+.team-cards--directory details ul { margin: 0 0 1rem; }
+@media (max-width: 790px) { .team-cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 540px) {
+  .team-cards--directory { grid-template-columns: minmax(0,1fr); }
+  .team-cards--directory > li { display: grid; grid-template-columns: 5.3rem minmax(0,1fr); align-items: center; padding: .8rem; gap: .5rem .9rem; }
+  .team-cards--directory img { width: 5.3rem; aspect-ratio: 1; border-radius: var(--radius-sm); }
+  .team-cards--directory .team-cards__caption { padding: 0; }
+  .team-cards--directory details { grid-column: 1 / -1; margin: 0; }
+}

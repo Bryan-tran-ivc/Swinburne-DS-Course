@@ -1,0 +1,4 @@
+Base: openai-community/gpt2-xl @ 15ea56dee5df4983c59b2538573817e1667135e2
+Code: rasbt/LLMs-from-scratch @ fb009538a8875f481a10f3f1f7b93b9ee51a42e3 Apache-2.0
+Primary dataset: {'train': '7932ddea40ef097eeb8d5a0c9f7053554f2f4f91fa6d6697e309ed203a3467ca', 'dev': 'f037180bca0216028c79eef6e87854a1ed215971484ca118ad88d1df9a034f8a', 'test': 'c0628c4f41f31394fc47b4b4ccdbcd468e8b502b9b952f07e932383d2ba44240'}
+See prepared manifest for source revisions and Bitext CDLA-Sharing-1.0 attribution.

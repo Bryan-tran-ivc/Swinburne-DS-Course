@@ -1,0 +1,96 @@
+{
+  "base": {
+    "cluster": {
+      "n": 29,
+      "correct": 24.1,
+      "no_wrong_fact": 72.4
+    },
+    "next_step": {
+      "n": 28,
+      "correct": 67.9,
+      "no_wrong_fact": 89.3
+    },
+    "offtopic": {
+      "n": 21,
+      "correct": 0.0,
+      "no_wrong_fact": 95.2
+    },
+    "overall": {
+      "n": 200,
+      "correct": 18.0,
+      "no_wrong_fact": 81.0
+    },
+    "proof": {
+      "n": 30,
+      "correct": 0.0,
+      "no_wrong_fact": 86.7
+    },
+    "score": {
+      "n": 16,
+      "correct": 6.2,
+      "no_wrong_fact": 75.0
+    },
+    "threshold": {
+      "n": 31,
+      "correct": 0.0,
+      "no_wrong_fact": 87.1
+    },
+    "top_factor": {
+      "n": 23,
+      "correct": 34.8,
+      "no_wrong_fact": 78.3
+    },
+    "why": {
+      "n": 22,
+      "correct": 4.5,
+      "no_wrong_fact": 59.1
+    }
+  },
+  "adapted": {
+    "cluster": {
+      "n": 29,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    },
+    "next_step": {
+      "n": 28,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    },
+    "offtopic": {
+      "n": 21,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    },
+    "overall": {
+      "n": 200,
+      "correct": 97.0,
+      "no_wrong_fact": 100.0
+    },
+    "proof": {
+      "n": 30,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    },
+    "score": {
+      "n": 16,
+      "correct": 75.0,
+      "no_wrong_fact": 100.0
+    },
+    "threshold": {
+      "n": 31,
+      "correct": 93.5,
+      "no_wrong_fact": 100.0
+    },
+    "top_factor": {
+      "n": 23,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    },
+    "why": {
+      "n": 22,
+      "correct": 100.0,
+      "no_wrong_fact": 100.0
+    }
+  }
+}

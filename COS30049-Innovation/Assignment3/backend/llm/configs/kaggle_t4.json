@@ -1,0 +1,19 @@
+{
+  "base_model": "openai-community/gpt2-xl",
+  "base_revision": "15ea56dee5df4983c59b2538573817e1667135e2",
+  "dataset": "RakeshMadasani/banking-finance-qa-dataset",
+  "dataset_revision": "65003462826e25f00c13d3ab8fbb666a51b0c51e",
+  "retail_dataset": "bitext/Bitext-retail-banking-llm-chatbot-training-dataset",
+  "retail_revision": "3e3621092fc6baaf7f53ceb6f091c60ae99acb67",
+  "retail_max_rows": 3000,
+  "seed": 42,
+  "context_length": 512,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "epochs": 3,
+  "save_every": 25,
+  "eval_every": 200,
+  "learning_rate": 0.0001,
+  "lora_rank": 8,
+  "lora_alpha": 16
+}

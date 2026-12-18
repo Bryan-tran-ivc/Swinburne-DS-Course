@@ -1,0 +1,1802 @@
+[
+ {
+  "id": 1,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V21 lowered the score\n- the input V4 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 6.582411970157409e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 2,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V8 lowered the score\n- the input V14 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 3.796101964326226e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 3,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 1.7899003523780266e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 4,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V25 lowered the score\n- the input V14 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 2.8733149974868866e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 5,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V17 lowered the score\n- the input V1 lowered the score\n- the input V16 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.002111211186274886,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 6,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: medium\nScore: 0.73\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V10 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "medium",
+   "score": 0.7294114232063293,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 7,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9991975426673889,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 8,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9994530081748962,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 9,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the hour of the payment lowered the score\n- the input V18 lowered the score\n- the input V1 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.00023907747527118772,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 10,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V4 lowered the score\n- the input V16 lowered the score\n- the hour of the payment lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 3.787527703025262e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 11,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V5 lowered the score\n- the input V13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 2.3121807316783816e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 12,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V6 lowered the score\n- the payment amount raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 4.490939318202436e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 13,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V5 lowered the score\n- the input V10 lowered the score\n- the input V4 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 2.148844487237511e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 14,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V14 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 9.964142373064533e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 15,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9934679865837097,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 16,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9961418509483337,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 17,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 raised the score\n- the input V5 lowered the score\n- the input V4 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 4.415115836309269e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 18,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9994485974311829,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 19,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V12 raised the score\n- the input V14 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9996397495269775,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 20,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V10 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9983345866203308,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 21,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V21 lowered the score\n- the input V14 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 6.313628546195105e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 22,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V26 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 3.382446084287949e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 23,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 raised the score\n- the input V3 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 6.207914793776581e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 24,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V12 raised the score\n- the input V14 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9930077791213989,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 25,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score\n- the input V21 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 1.193174557556631e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 26,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V13 raised the score\n- the input V21 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.00024197684251703322,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 27,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.999448835849762,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 28,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V2 lowered the score\n- the input V25 lowered the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0029154920484870672,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 29,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V1 lowered the score\n- the input V12 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 5.6905100791482255e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 30,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9999089241027832,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 31,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9975572824478149,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 32,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V5 lowered the score\n- the input V16 lowered the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 2.0956778826075606e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 33,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9998262524604797,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 34,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9999585151672363,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 35,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V4 raised the score\n- the input V12 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9999704360961914,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 36,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V8 lowered the score\n- the input V14 lowered the score\n- the input V28 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 9.271012459066696e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 37,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V14 lowered the score\n- the input V21 raised the score\n- the input V8 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 3.050130544579588e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 38,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V1 lowered the score\n- the input V4 lowered the score\n- the input V18 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 3.1408594622917008e-06,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 39,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.73\nFlagged for review: yes\nFactors, most important first:\n- the input V14 raised the score\n- the input V12 raised the score\n- the input V4 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9965924620628357,
+   "threshold": 0.725325882434845,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 40,
+  "dataset": "ULB",
+  "model": "XGBoost",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.73\nFlagged for review: no\nFactors, most important first:\n- the input V28 lowered the score\n- the input V13 raised the score\n- the input V7 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 2.156446862500161e-05,
+   "threshold": 0.725325882434845,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 41,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.22\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C1 raised the score\n- the input C11 raised the score\n- the input C13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.2184419584580913,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 42,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input V156 raised the score\n- the input V187 raised the score\n- the input V188 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9932944604645465,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 43,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.82\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the payment amount raised the score\n- the input C14 raised the score\n- the input C13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.8212021958022743,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 44,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D15 lowered the score\n- the input D9_card1_mean lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.00218175879484038,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 45,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.74\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the purchaser's email domain raised the score\n- the input card1 raised the score\n- the input addr1 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.7419305257913722,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 46,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input id_02 lowered the score\n- the input V70 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.00590697179492338,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 47,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.06\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card6 raised the score\n- the input C8_uid_mean lowered the score\n- the input id_05 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.05852688061631545,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 48,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 raised the score\n- the input C14 raised the score\n- the input id_31 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0284630177654245,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 49,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input id_17 lowered the score\n- the input C14 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.015307807403941337,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 50,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C8_uid_mean lowered the score\n- the input M4 lowered the score\n- the input C13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.007292242974604159,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 51,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D15 lowered the score\n- the input D2 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0027661151845101407,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 52,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input M6 lowered the score\n- the input addr1 raised the score\n- the input id_06 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.014567778128983008,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 53,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C14 lowered the score\n- the input C1 lowered the score\n- the input card1 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.003515060628275715,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 54,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: medium\nScore: 0.47\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C14 raised the score\n- the product code raised the score\n- the input C13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "medium",
+   "score": 0.4735166978315741,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 55,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input C13 lowered the score\n- the input C1 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0013237199957047568,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 56,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.71\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input addr1 raised the score\n- the input card1 raised the score\n- the input addr1_FE raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.7072831738266735,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 57,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C8_uid_mean lowered the score\n- the input card1 lowered the score\n- the input addr1 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.02997340487635512,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 58,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the recipient's email domain lowered the score\n- the input M4 lowered the score\n- the input V165 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0017078180268263994,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 59,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: medium\nScore: 0.35\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the product code lowered the score\n- the payment amount raised the score\n- the recipient's email domain raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "medium",
+   "score": 0.3462938905327986,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 60,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input TransactionAmt_card1_mean lowered the score\n- the input C8_uid_mean lowered the score\n- the input C13 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.010298870447958523,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 61,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V188 raised the score\n- the input V156 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9898585470242027,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 62,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 1.00\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V258 raised the score\n- the input C1_uid_mean raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9971300266804871,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 63,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D9_card1_addr1_mean lowered the score\n- the input D15_uid_mean raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.007733195112298141,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 64,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: high\nScore: 0.99\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C1 raised the score\n- the input V258 raised the score\n- the input V44 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "high",
+   "score": 0.9935535897343967,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 65,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input V70 lowered the score\n- the input dist2 lowered the score\n- the input card1 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.004458400677437376,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 66,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.06\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input C13_uid_mean lowered the score\n- the input C14 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.061477027999755705,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 67,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input V70 lowered the score\n- the input M4 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.006512365585238838,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 68,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input M4 lowered the score\n- the input C8_uid_mean lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.010480382247923027,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 69,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input id_02 lowered the score\n- the input card6 raised the score\n- the input D2 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.023141851132214595,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 70,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.02\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input D4 raised the score\n- the input D2 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.02172355481899209,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 71,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.04\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input addr1 raised the score\n- the input id_06 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.04193905912106119,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 72,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.13\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C4 raised the score\n- the input D2 raised the score\n- the purchaser's email domain lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.13374411830623958,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 73,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.16\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C6 raised the score\n- the input card2_FE raised the score\n- the input addr1 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.16355644335288652,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 74,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the payment amount lowered the score\n- the input V70 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0035276354487325475,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 75,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.03\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input M6 lowered the score\n- the input id_02 lowered the score\n- the payment amount raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.026412632542175195,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 76,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input addr1 lowered the score\n- the input id_06 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.00877506122231374,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 77,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input card1 lowered the score\n- the input C5 lowered the score\n- the input C5_uid_mean lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.0010830130999235712,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 78,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.15\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the recipient's email domain lowered the score\n- the input C14 raised the score\n- the input C13 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.14729318632800167,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 79,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": false,
+  "input": "Channel: card payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.22\nFlagged for review: no\nFactors, most important first:\n- the input C13 lowered the score\n- the input card1 lowered the score\n- the input D15 lowered the score",
+  "facts": {
+   "channel": "card",
+   "level": "low",
+   "score": 0.004090689747950159,
+   "threshold": 0.21953725073655636,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 80,
+  "dataset": "IEEE-CIS",
+  "model": "Boosted-tree blend with client features",
+  "actual_fraud": true,
+  "input": "Channel: card payment\nRisk level: medium\nScore: 0.30\nReview threshold: 0.22\nFlagged for review: yes\nFactors, most important first:\n- the input C14 raised the score\n- the input C13 raised the score\n- the input dist2 raised the score",
+  "facts": {
+   "channel": "card",
+   "level": "medium",
+   "score": 0.3015790643225817,
+   "threshold": 0.21953725073655636,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 81,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 5.17885547294048e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 82,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 83,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 84,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 85,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.01\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment amount raised the score\n- the product category lowered the score\n- the payment channel lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.006858054226475278,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 86,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 87,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 88,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment provider lowered the score\n- the product category raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.8762278978389e-05,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 89,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score\n- the pricing strategy raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 1.539596913833001e-05,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 90,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 91,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: medium\nScore: 0.77\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "medium",
+   "score": 0.7651646219915925,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 92,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "high",
+   "score": 0.9262835462039156,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 93,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "high",
+   "score": 0.9262835462039156,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 94,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "high",
+   "score": 0.9262835462039156,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 95,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 96,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.58\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.5823618114224561,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 97,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: high\nScore: 0.93\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "high",
+   "score": 0.9262835462039157,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 98,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the payment provider lowered the score\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.00011220386323109036,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 99,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 100,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 101,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 102,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 103,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 104,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 105,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 106,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 107,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 108,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 109,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 110,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 111,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 112,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 0.0004772459668073208,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 113,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 114,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 115,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: medium\nScore: 0.68\nReview threshold: 0.58\nFlagged for review: yes\nFactors, most important first:\n- the payment value raised the score\n- the payment amount raised the score\n- the pricing strategy raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "medium",
+   "score": 0.6783389491322092,
+   "threshold": 0.5823618114224562,
+   "flagged": true,
+   "cluster": null
+  }
+ },
+ {
+  "id": 116,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": true,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the product lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 5.17885547294048e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 117,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 118,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 5.138586110246029e-05,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 119,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the payment provider raised the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 6.3166413416399916e-06,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ },
+ {
+  "id": 120,
+  "dataset": "Xente",
+  "model": "Tuned Random Forest",
+  "actual_fraud": false,
+  "input": "Channel: online payment\nRisk level: low\nScore: 0.00\nReview threshold: 0.58\nFlagged for review: no\nFactors, most important first:\n- the product category lowered the score\n- the pricing strategy raised the score\n- the payment provider lowered the score",
+  "facts": {
+   "channel": "online",
+   "level": "low",
+   "score": 1.539596913833001e-05,
+   "threshold": 0.5823618114224562,
+   "flagged": false,
+   "cluster": null
+  }
+ }
+]

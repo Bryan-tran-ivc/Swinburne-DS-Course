@@ -1,0 +1,34 @@
+.outcome-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  container-type: inline-size;
+}
+.outcome-matrix table { width: 100%; border-collapse: separate; border-spacing: .3rem; table-layout: fixed; }
+.outcome-matrix th { padding: .35rem; font-size: var(--text-sm); line-height: 1.15; text-align: left; }
+.outcome-matrix thead th { vertical-align: bottom; color: var(--color-muted); }
+.outcome-matrix td { padding: 0; }
+.outcome-matrix button {
+  display: grid; align-content: space-between; gap: .6rem; width: 100%; height: 100%; min-height: 4.25rem;
+  padding: .65rem; text-align: left; font: inherit; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer;
+  color: var(--color-ink); background: var(--color-panel-alt);
+}
+.outcome-matrix button:hover { border-color: var(--color-border-strong); }
+.outcome-matrix button[aria-pressed="true"] { outline: 2px solid var(--chart-3); outline-offset: -2px; }
+.outcome-matrix button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+.outcome-matrix button strong { font-size: clamp(.9rem, 3.5cqi, 1.5rem); line-height: 1; overflow-wrap: anywhere; }
+.outcome-matrix__track { width: 100%; height: .4rem; background-color: var(--chart-grid); border-radius: 1rem; overflow: hidden; }
+.outcome-matrix__track i { display: block; height: 100%; background: var(--chart-3); }
+.outcome-matrix__reading { padding: .9rem 1.1rem; border-inline-start: 3px solid var(--chart-3); background: var(--color-panel-alt); }
+.outcome-matrix__reading h3, .outcome-matrix__reading p { margin: 0 0 .4rem; }
+.outcome-matrix__reading dl { display: flex; flex-wrap: wrap; gap: .8rem 1.35rem; margin: .7rem 0 0; }
+.outcome-matrix__reading dt { font-size: var(--text-xs); color: var(--color-muted); }
+.outcome-matrix__reading dd { font-size: var(--text-lg); font-weight: 650; font-variant-numeric: tabular-nums; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-matrix__track i { transition: width 240ms ease-out; }
+}
+@media (max-width: 750px) {
+  .outcome-matrix { grid-template-columns: minmax(0, 1fr); }
+}

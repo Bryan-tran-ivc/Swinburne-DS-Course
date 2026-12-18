@@ -1,0 +1,5 @@
+datasets>=3,<5
+huggingface_hub>=0.30,<2
+numpy>=1.26,<3
+safetensors>=0.5,<1
+tiktoken>=0.9,<1

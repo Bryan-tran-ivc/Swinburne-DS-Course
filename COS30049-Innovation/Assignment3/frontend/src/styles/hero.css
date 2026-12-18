@@ -1,0 +1,58 @@
+/* Keep foreground colours stable over the artwork in both workspace themes. */
+:root {
+  --surface-hero: #26333e;
+  --ink-on-hero: #fafbfc;
+  --muted-on-hero: #e0e6ea;
+  --accent-on-hero: var(--accent-on-slate);
+  --button-on-hero: #394955;
+  --border-on-hero: #95a5ae;
+}
+
+.fraudlens-hero {
+  color: var(--ink-on-hero);
+  background-color: var(--surface-hero);
+  background-image:
+    linear-gradient(98deg, #202a35 12%, #2a3742 46%, rgb(42 55 66 / 78%) 69%, rgb(42 55 66 / 47%)),
+    var(--hero-art, url('../assets/lens-study.webp'));
+  background-position: center, var(--hero-image-position, right 54%);
+  background-size: cover, var(--hero-image-size, max(65%, 34rem) auto);
+  background-repeat: no-repeat;
+  border-radius: var(--radius-md);
+}
+.fraudlens-hero h1 { color: var(--ink-on-hero); }
+.fraudlens-hero .btn--primary { color: #22313b; background: var(--accent-on-slate); border-color: var(--accent-on-slate); }
+.fraudlens-hero .btn--primary:hover:not(:disabled) { color: #22313b; background: #edf2f3; border-color: #edf2f3; }
+.fraudlens-hero .btn--secondary { color: #f5f7f8; background: var(--button-on-hero); border-color: var(--border-on-hero); }
+.fraudlens-hero .btn--secondary:hover:not(:disabled) { color: white; background: #495c68; border-color: var(--accent-on-hero); }
+.fraudlens-hero :focus-visible { outline-color: #b3dfff; }
+
+.page-header--hero {
+  align-items: flex-end;
+  min-height: clamp(10rem, 15vw, 12.75rem);
+  margin-bottom: 1.3rem;
+  padding: clamp(1.35rem, 3vw, 2.75rem);
+  border: 0;
+}
+.page-header--hero .page-header__copy { max-width: 46rem; }
+.page-header--hero h1 {
+  font-size: clamp(2.05rem, 3.3vw, 3.55rem);
+  margin: 0;
+}
+.page-header--hero .page-header__description {
+  margin-top: .65rem;
+  max-width: 57ch;
+  color: var(--muted-on-hero);
+}
+.page-header--hero .page-header__back { color: var(--accent-on-hero); }
+@media screen and (max-width: 600px) {
+  .page-header--hero {
+    --hero-image-size: auto 115%;
+    --hero-image-position: right center;
+    align-content: center;
+    min-height: 0;
+    padding: 1.25rem;
+  }
+}
+@media (forced-colors: active) {
+  .fraudlens-hero { background-image: none; border: 1px solid CanvasText; }
+}

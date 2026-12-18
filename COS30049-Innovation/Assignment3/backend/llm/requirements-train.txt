@@ -1,0 +1,8 @@
+# Packages to rebuild the source library and the v2 training data (build_library.py, make_v2_data.py) and to train.
+# The webapp does not need them. Training also needs PyTorch with CUDA (already installed on Kaggle).
+datasets>=3,<5
+huggingface_hub>=0.30,<2
+numpy>=1.26,<3
+pypdf>=5,<7
+safetensors>=0.5,<1
+tiktoken>=0.9,<1

@@ -1,0 +1,6 @@
+# Large binary files go through Git LFS (the same objects as Assignment2, so nothing is stored twice).
+backend/ml/checkpoint/**/*.joblib filter=lfs diff=lfs merge=lfs -text
+backend/llm/models/**/*.pt filter=lfs diff=lfs merge=lfs -text
+backend/data/**/*.npz filter=lfs diff=lfs merge=lfs -text
+# Data files must stay byte-exact: no line-ending conversion.
+backend/data/**/*.csv -text

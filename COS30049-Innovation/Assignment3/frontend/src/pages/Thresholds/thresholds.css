@@ -1,0 +1,77 @@
+.threshold-workbench { display: grid; gap: var(--space-5); align-items: start; }
+@media (min-width: 1260px) {
+  .threshold-workbench { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .threshold-workbench__input { grid-column: 1; grid-row: 1; }
+  .threshold-workbench__charts-action, #threshold-charts, .threshold-workbench > .state { grid-column: 1 / -1; }
+}
+/* thresholds.css - styles for the Threshold explorer only. Tokens only, no hard-coded colours. */
+
+.threshold-control { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr); gap: var(--space-4); align-items: start; }
+.threshold-control__reset { grid-column: 1 / -1; }
+.threshold-recommendation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+.threshold-recommendation strong { font-size: var(--text-sm); color: var(--color-accent-dark); }
+.threshold-recommendation__value { display: block; font-size: var(--text-2xl); line-height: 1.05; font-weight: 650; font-variant-numeric: tabular-nums; }
+.threshold-recommendation p { margin: 0; flex: 1 1 16rem; max-width: 66ch; }
+.threshold-rule { margin: 0; }
+@media (max-width: 899px) { .threshold-control { grid-template-columns: minmax(0, 1fr); } }
+
+.threshold-summary {
+  margin: 0;
+  padding: .8rem var(--space-4);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-panel-alt);
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  max-width: 80ch;
+}
+
+.threshold-impact {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.threshold-impact th, .threshold-impact td {
+  padding: 0.7rem clamp(0.35rem, 1.5vw, 1rem);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+.threshold-impact thead th { background: var(--color-panel-alt); color: var(--color-ink-soft); }
+.threshold-impact th:first-child { width: 45%; }
+.threshold-impact td, .threshold-impact thead th:not(:first-child) { text-align: right; }
+.threshold-impact td { font-size: var(--text-lg); font-weight: 600; }
+.threshold-impact span { display: block; color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.35; }
+.threshold-impact tbody tr:last-child > * { border-bottom: 0; }
+
+.threshold-charts { align-items: start; }
+.capacity-planner {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+.capacity-planner summary { padding: .85rem 1rem; cursor: pointer; font-weight: 650; }
+.capacity-planner summary:is(:hover, :focus-visible), .capacity-planner[open] summary { color: var(--color-accent-dark); }
+.capacity-planner__body { padding: 0 1rem 1rem; }
+.capacity-planner__body > p { margin: 0 0 1rem; max-width: 67ch; }
+.capacity-planner__body label { display: block; font-weight: 600; }
+.capacity-planner__body input { max-width: 12rem; margin-top: .25rem; }
+.capacity-planner__metrics { display: flex; gap: .75rem 2rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.capacity-planner__metrics dt { font-size: var(--text-sm); color: var(--color-muted); }
+.capacity-planner__metrics dd { margin: 0; font-weight: 650; font-size: var(--text-lg); }
+.capacity-planner__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.capacity-chart { min-width: 0; margin-top: 1rem; border-top: 1px solid var(--color-border); padding-top: 1rem; }
+.capacity-chart h3 { margin: 0; font-size: var(--text-lg); }
+.capacity-chart p { max-width: 72ch; margin: .4rem 0 .85rem; }
+.capacity-chart .capacity-chart__scale { display: flex; align-items: center; gap: .45rem; width: fit-content; margin-bottom: .7rem; font-weight: 500; }
+.capacity-chart__scale input { margin: 0; accent-color: var(--color-accent); }

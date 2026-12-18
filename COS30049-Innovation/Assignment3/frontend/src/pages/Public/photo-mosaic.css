@@ -1,0 +1,97 @@
+.photo-mosaic {
+  --photo-position: 64% center;
+  display: grid;
+  grid-template: "art" auto / minmax(0, 1fr);
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.photo-mosaic:not(.photo-mosaic--transactions) {
+  border: 1px solid #d8d0c4;
+  border-radius: .55rem;
+  color: #383735;
+  color-scheme: light;
+  background: #f6f2ea;
+}
+.photo-mosaic__surface { grid-area: art; position: relative; min-height: clamp(18rem, 33vw, 30rem); overflow: hidden; }
+.photo-mosaic--transactions .photo-mosaic__surface {
+  min-height: 0; aspect-ratio: 560 / 318;
+  mask-image: radial-gradient(ellipse 65% 65% at center, black 40%, transparent 100%);
+}
+.photo-mosaic__surface img, .photo-mosaic__surface canvas {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+}
+.photo-mosaic__surface img { object-fit: cover; object-position: var(--photo-position); filter: saturate(.2) contrast(.86) brightness(1.06); }
+.photo-mosaic__surface canvas { cursor: crosshair; touch-action: pan-y pinch-zoom; }
+.photo-mosaic--transactions .photo-mosaic__surface::after {
+  content: ""; position: absolute; inset: 0; background: rgb(248 243 233 / 48%); pointer-events: none;
+}
+.photo-mosaic__settings {
+  position: relative; grid-area: art; align-self: end; justify-self: end; z-index: 2;
+  display: flex; align-items: end; gap: .3rem; margin: .4rem;
+}
+.photo-mosaic:not([data-interactive]) .photo-mosaic__settings { visibility: hidden; }
+.photo-mosaic__controls, .photo-mosaic__toggle {
+  background: #fffdf8; border: 1px solid #b7ada2; color: #45403b; border-radius: .4rem;
+}
+.photo-mosaic__controls { display: flex; align-items: center; gap: .5rem; padding: .1rem .45rem; }
+.photo-mosaic__controls label { white-space: nowrap; font-size: .73rem; font-weight: 600; }
+.photo-mosaic__controls input {
+  display: block; min-width: 0; width: 4.5rem; min-height: 1.65rem; margin: 0;
+  accent-color: #865d5b; cursor: pointer;
+}
+.photo-mosaic__toggle { display: none; place-items: center; padding: 0; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+@media (hover:hover) and (pointer:fine) {
+  .photo-mosaic__settings { opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+  .photo-mosaic:hover .photo-mosaic__settings, .photo-mosaic:focus-within .photo-mosaic__settings { opacity: 1; pointer-events: auto; }
+}
+@media (hover:none), (pointer:coarse) {
+  .photo-mosaic__toggle { display: grid; order: 1; }
+  .photo-mosaic__controls { display: none; }
+  .photo-mosaic__settings[data-open="true"] .photo-mosaic__controls { display: flex; min-height: 2.75rem; }
+  .photo-mosaic__controls input { width: 5rem; min-height: 2.5rem; }
+}
+.transaction-lens {
+  grid-area: art; width: 100%; height: auto; align-self: center; z-index: 1;
+  display: block; font-family: var(--font-sans); cursor: crosshair; touch-action: pan-y pinch-zoom;
+}
+.transaction-lens:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.transaction-lens__caption {
+  min-width: 0; display: flex; align-items: start; justify-content: space-between;
+  gap: .7rem; padding-block: .85rem;
+}
+.transaction-lens__record { min-width: 0; }
+.transaction-lens__heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; }
+.transaction-lens__heading strong { font: 650 1.06rem/1.35 var(--font-sans); font-variant-numeric: tabular-nums; }
+.transaction-lens__heading strong span, .transaction-lens__id, .transaction-lens__outcome { color: var(--color-ink-soft); }
+.transaction-lens__id { font: 500 .78rem/1.4 var(--font-mono); }
+.transaction-lens__outcome { font-size: .86rem; font-weight: 650; }
+.transaction-lens__outcome.is-fraud { color: var(--public-red); }
+.transaction-lens__record p { margin: .32rem 0 0; color: var(--color-ink-soft); font-size: .98rem; line-height: 1.45; min-height: 2.9em; }
+.transaction-lens__navigation { display: flex; flex-shrink: 0; gap: .2rem; }
+.transaction-lens__navigation button {
+  display: grid; place-items: center; padding: 0; width: 2.55rem; min-height: 2.55rem;
+  background: #fffdf8; color: #4a413d; border: 1px solid #b9afa4; border-radius: 50%; cursor: pointer;
+}
+.transaction-lens__navigation button:is(:hover, :focus-visible):enabled { color: #6e4547; background: #f3ebe3; border-color: #a18a80; }
+.transaction-lens__navigation button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 750px) {
+  .photo-mosaic__surface { min-height: clamp(13rem, 53vw, 21rem); }
+  .transaction-lens__navigation button { width: 2.75rem; min-height: 2.75rem; }
+  .transaction-lens__record p { min-height: 4.08em; }
+}
+@media (max-width: 26rem) {
+  .transaction-lens__caption { position: relative; padding-block: .65rem; }
+  .transaction-lens__record { width: 100%; }
+  .transaction-lens__heading { display: grid; gap: .1rem; min-height: 2.75rem; padding-inline-end: 6.2rem; }
+  .transaction-lens__navigation { position: absolute; top: .65rem; right: 0; }
+  .transaction-lens__merchant { font-size: 22px; }
+  .transaction-lens__time, .transaction-lens__sum { font-size: 19px; }
+  .transaction-lens__record p { min-height: 0; }
+}
+@media (max-width: 30rem) and (hover: none) {
+  .photo-mosaic--transactions .photo-mosaic__surface { aspect-ratio: auto; }
+  .photo-mosaic--transactions .transaction-lens { align-self: start; margin-bottom: 1.65rem; }
+  .photo-mosaic--transactions .photo-mosaic__settings { margin-block-end: .2rem; }
+}

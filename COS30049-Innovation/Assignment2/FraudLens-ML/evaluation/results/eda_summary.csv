@@ -1,0 +1,7 @@
+dataset,kind,train_rows,train_frauds,fraud_rate_pct,legit_per_fraud,features,numeric_features,category_features,missing_cells_pct,features_with_missing,median_amount_legit,median_amount_fraud,currency
+ULB,real,170882,360,0.2107,473.6722,30,30,0,0.0000,0,21.9000,11.3850,EUR
+IEEE-CIS,real,354324,11988,3.3833,28.5566,433,402,31,40.4402,341,69.6100,77.0000,USD
+Xente,real,57397,91,0.1585,629.7363,14,9,5,0.9412,3,1000.0000,599999.9673,UGX
+Sparkov,synthetic,1037340,5968,0.5753,172.8170,14,11,3,0.0199,3,47.2200,397.8401,USD
+BankSim,synthetic,353638,4560,1.2895,76.5522,11,7,4,0.3170,3,26.5900,319.6100,EUR
+Bank Account Fraud,synthetic,675666,6740,0.9975,99.2472,29,24,5,0.0000,0,,,

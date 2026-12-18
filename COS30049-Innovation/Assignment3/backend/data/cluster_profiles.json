@@ -1,0 +1,364 @@
+{
+ "ulb": [
+  {
+   "group": 1,
+   "rows": 64760,
+   "share": 0.37897,
+   "frauds": 212,
+   "fraud_rate": 0.00327,
+   "lift": 1.5539,
+   "stands_out_by": "log_amount +0.8 sd; V2 -0.5 sd; V5 -0.4 sd",
+   "median_amount": 87.605
+  },
+  {
+   "group": 2,
+   "rows": 85871,
+   "share": 0.50252,
+   "frauds": 83,
+   "fraud_rate": 0.00097,
+   "lift": 0.4588,
+   "stands_out_by": "log_amount -0.6 sd; V2 +0.4 sd; V15 +0.3 sd",
+   "median_amount": 8.48
+  },
+  {
+   "group": 3,
+   "rows": 20251,
+   "share": 0.11851,
+   "frauds": 65,
+   "fraud_rate": 0.00321,
+   "lift": 1.52356,
+   "stands_out_by": "V12 -1.9 sd; hour -1.5 sd; V13 +1.4 sd",
+   "median_amount": 15.25
+  }
+ ],
+ "ieee_cis": [
+  {
+   "group": 1,
+   "rows": 988,
+   "share": 0.00279,
+   "frauds": 115,
+   "fraud_rate": 0.1164,
+   "lift": 3.44029,
+   "stands_out_by": "V192 +14.9 sd; V203 +14.8 sd; V212 +14.7 sd",
+   "median_amount": 175.00002
+  },
+  {
+   "group": 2,
+   "rows": 312002,
+   "share": 0.88056,
+   "frauds": 7663,
+   "fraud_rate": 0.02456,
+   "lift": 0.72593,
+   "stands_out_by": "V94 -0.3 sd; V50 -0.3 sd; ProductCD_C -0.3 sd",
+   "median_amount": 81.99998
+  },
+  {
+   "group": 3,
+   "rows": 41334,
+   "share": 0.11666,
+   "frauds": 4210,
+   "fraud_rate": 0.10185,
+   "lift": 3.01043,
+   "stands_out_by": "V94 +2.6 sd; ProductCD_C +2.6 sd; V71 +2.6 sd",
+   "median_amount": 32.531
+  }
+ ],
+ "xente": [
+  {
+   "group": 1,
+   "rows": 34503,
+   "share": 0.60113,
+   "frauds": 91,
+   "fraud_rate": 0.00264,
+   "lift": 1.66354,
+   "stands_out_by": "ChannelId_ChannelId_2 -0.8 sd; is_credit -0.8 sd; ProviderId_ProviderId_4 -0.8 sd",
+   "median_amount": 1999.99988
+  },
+  {
+   "group": 2,
+   "rows": 3381,
+   "share": 0.05891,
+   "frauds": 0,
+   "fraud_rate": 0.0,
+   "lift": 0.0,
+   "stands_out_by": "acct_amt_sum_1D +3.7 sd; acct_count_1D +2.9 sd; PricingStrategy_4 +2.2 sd",
+   "median_amount": 24999.99414
+  },
+  {
+   "group": 3,
+   "rows": 19513,
+   "share": 0.33997,
+   "frauds": 0,
+   "fraud_rate": 0.0,
+   "lift": 0.0,
+   "stands_out_by": "ProductId_ProductId_6 +1.4 sd; ChannelId_ChannelId_2 +1.2 sd; is_credit +1.2 sd",
+   "median_amount": 50.0
+  }
+ ],
+ "sparkov": [
+  {
+   "group": 1,
+   "rows": 150552,
+   "share": 0.14513,
+   "frauds": 173,
+   "fraud_rate": 0.00115,
+   "lift": 0.19973,
+   "stands_out_by": "age +1.5 sd; hour -0.5 sd; log_amt -0.5 sd",
+   "median_amount": 17.65
+  },
+  {
+   "group": 2,
+   "rows": 4721,
+   "share": 0.00455,
+   "frauds": 2266,
+   "fraud_rate": 0.47998,
+   "lift": 83.42923,
+   "stands_out_by": "card_amt_sum_1D +8.8 sd; card_prev_mean_amt +2.6 sd; card_amt_to_prev_mean +0.9 sd",
+   "median_amount": 93.41
+  },
+  {
+   "group": 3,
+   "rows": 162233,
+   "share": 0.15639,
+   "frauds": 1579,
+   "fraud_rate": 0.00973,
+   "lift": 1.69175,
+   "stands_out_by": "hour -1.0 sd; log_amt +0.8 sd; category_grocery_pos +0.8 sd",
+   "median_amount": 85.27
+  },
+  {
+   "group": 4,
+   "rows": 119677,
+   "share": 0.11537,
+   "frauds": 529,
+   "fraud_rate": 0.00442,
+   "lift": 0.76831,
+   "stands_out_by": "card_prev_mean_amt +1.2 sd; gender_M +0.7 sd; gender_F -0.7 sd",
+   "median_amount": 77.67001
+  },
+  {
+   "group": 5,
+   "rows": 152671,
+   "share": 0.14718,
+   "frauds": 86,
+   "fraud_rate": 0.00056,
+   "lift": 0.09791,
+   "stands_out_by": "weekday +0.8 sd; log_amt -0.7 sd; hour +0.7 sd",
+   "median_amount": 9.41
+  },
+  {
+   "group": 6,
+   "rows": 146326,
+   "share": 0.14106,
+   "frauds": 111,
+   "fraud_rate": 0.00076,
+   "lift": 0.13185,
+   "stands_out_by": "weekday -1.1 sd; hour +0.7 sd; log_amt -0.5 sd",
+   "median_amount": 18.41
+  },
+  {
+   "group": 7,
+   "rows": 55253,
+   "share": 0.05326,
+   "frauds": 90,
+   "fraud_rate": 0.00163,
+   "lift": 0.28313,
+   "stands_out_by": "card_secs_since_prev +3.2 sd; card_count_1D -1.2 sd; card_amt_sum_1D -0.6 sd",
+   "median_amount": 49.83001
+  },
+  {
+   "group": 8,
+   "rows": 224,
+   "share": 0.00022,
+   "frauds": 8,
+   "fraud_rate": 0.03571,
+   "lift": 6.20775,
+   "stands_out_by": "card_amt_to_prev_mean +44.6 sd; log_amt +3.9 sd; category_travel +3.3 sd",
+   "median_amount": 4998.61328
+  },
+  {
+   "group": 9,
+   "rows": 92892,
+   "share": 0.08955,
+   "frauds": 889,
+   "fraud_rate": 0.00957,
+   "lift": 1.66347,
+   "stands_out_by": "card_count_1D +2.1 sd; card_amt_sum_1D +1.4 sd; card_secs_since_prev -0.5 sd",
+   "median_amount": 52.8
+  },
+  {
+   "group": 10,
+   "rows": 152791,
+   "share": 0.14729,
+   "frauds": 237,
+   "fraud_rate": 0.00155,
+   "lift": 0.26961,
+   "stands_out_by": "log_city_pop +1.6 sd; state_FL +0.4 sd; age -0.4 sd",
+   "median_amount": 49.57
+  }
+ ],
+ "banksim": [
+  {
+   "group": 1,
+   "rows": 185648,
+   "share": 0.52497,
+   "frauds": 804,
+   "fraud_rate": 0.00433,
+   "lift": 0.33586,
+   "stands_out_by": "weekday +0.8 sd; cust_count_7D +0.2 sd; cust_prev_mean_amt -0.1 sd",
+   "median_amount": 26.22
+  },
+  {
+   "group": 2,
+   "rows": 24338,
+   "share": 0.06882,
+   "frauds": 1834,
+   "fraud_rate": 0.07536,
+   "lift": 5.84398,
+   "stands_out_by": "cust_count_7D -2.7 sd; category_es_transportation -0.8 sd; merchant_M1823072687 -0.7 sd",
+   "median_amount": 35.505
+  },
+  {
+   "group": 3,
+   "rows": 1836,
+   "share": 0.00519,
+   "frauds": 1000,
+   "fraud_rate": 0.54466,
+   "lift": 42.23976,
+   "stands_out_by": "cust_amt_sum_7D +10.4 sd; cust_prev_mean_amt +8.0 sd; merchant_M980657600 +2.2 sd",
+   "median_amount": 102.14999
+  },
+  {
+   "group": 4,
+   "rows": 11,
+   "share": 3e-05,
+   "frauds": 7,
+   "fraud_rate": 0.63636,
+   "lift": 49.3514,
+   "stands_out_by": "cust_amt_to_prev_mean +123.4 sd; category_es_travel +10.9 sd; merchant_M732195782 +9.1 sd",
+   "median_amount": 709.15997
+  },
+  {
+   "group": 5,
+   "rows": 2027,
+   "share": 0.00573,
+   "frauds": 335,
+   "fraud_rate": 0.16527,
+   "lift": 12.81696,
+   "stands_out_by": "cust_secs_since_prev +11.0 sd; cust_count_7D -3.7 sd; merchant_M1535107174 +2.7 sd",
+   "median_amount": 71.05001
+  },
+  {
+   "group": 6,
+   "rows": 139778,
+   "share": 0.39526,
+   "frauds": 580,
+   "fraud_rate": 0.00415,
+   "lift": 0.3218,
+   "stands_out_by": "weekday -1.0 sd; cust_count_7D +0.2 sd; cust_prev_mean_amt -0.1 sd",
+   "median_amount": 26.27
+  }
+ ],
+ "baf": [
+  {
+   "group": 1,
+   "rows": 46399,
+   "share": 0.06867,
+   "frauds": 346,
+   "fraud_rate": 0.00746,
+   "lift": 0.74755,
+   "stands_out_by": "bank_branch_count_8w +3.2 sd; payment_type_AC -0.5 sd; payment_type_AA +0.5 sd",
+   "median_amount": null
+  },
+  {
+   "group": 2,
+   "rows": 19785,
+   "share": 0.02928,
+   "frauds": 94,
+   "fraud_rate": 0.00475,
+   "lift": 0.47628,
+   "stands_out_by": "prev_address_months_count +4.5 sd; current_address_months_count -0.6 sd; payment_type_AC +0.2 sd",
+   "median_amount": null
+  },
+  {
+   "group": 3,
+   "rows": 68209,
+   "share": 0.10095,
+   "frauds": 964,
+   "fraud_rate": 0.01413,
+   "lift": 1.4168,
+   "stands_out_by": "phone_mobile_valid -2.7 sd; phone_home_valid +0.9 sd; customer_age +0.5 sd",
+   "median_amount": null
+  },
+  {
+   "group": 4,
+   "rows": 152442,
+   "share": 0.22562,
+   "frauds": 828,
+   "fraud_rate": 0.00543,
+   "lift": 0.5445,
+   "stands_out_by": "customer_age -0.6 sd; proposed_credit_limit -0.5 sd; velocity_24h -0.5 sd",
+   "median_amount": null
+  },
+  {
+   "group": 5,
+   "rows": 109996,
+   "share": 0.1628,
+   "frauds": 593,
+   "fraud_rate": 0.00539,
+   "lift": 0.54044,
+   "stands_out_by": "velocity_4w +0.9 sd; velocity_24h +0.8 sd; velocity_6h +0.8 sd",
+   "median_amount": null
+  },
+  {
+   "group": 6,
+   "rows": 93227,
+   "share": 0.13798,
+   "frauds": 2178,
+   "fraud_rate": 0.02336,
+   "lift": 2.34201,
+   "stands_out_by": "proposed_credit_limit +1.7 sd; credit_risk_score +1.3 sd; housing_status_BA +0.7 sd",
+   "median_amount": null
+  },
+  {
+   "group": 7,
+   "rows": 2561,
+   "share": 0.00379,
+   "frauds": 30,
+   "fraud_rate": 0.01171,
+   "lift": 1.17431,
+   "stands_out_by": "days_since_request +12.5 sd; payment_type_AC +1.0 sd; prev_address_months_count +0.6 sd",
+   "median_amount": null
+  },
+  {
+   "group": 8,
+   "rows": 93089,
+   "share": 0.13777,
+   "frauds": 1043,
+   "fraud_rate": 0.0112,
+   "lift": 1.1232,
+   "stands_out_by": "customer_age +0.9 sd; date_of_birth_distinct_emails_4w -0.8 sd; phone_home_valid +0.5 sd",
+   "median_amount": null
+  },
+  {
+   "group": 9,
+   "rows": 72340,
+   "share": 0.10706,
+   "frauds": 327,
+   "fraud_rate": 0.00452,
+   "lift": 0.45315,
+   "stands_out_by": "intended_balcon_amount +2.0 sd; payment_type_AA +1.5 sd; payment_type_AB -0.7 sd",
+   "median_amount": null
+  },
+  {
+   "group": 10,
+   "rows": 17618,
+   "share": 0.02608,
+   "frauds": 337,
+   "fraud_rate": 0.01913,
+   "lift": 1.91754,
+   "stands_out_by": "foreign_request +6.1 sd; device_os_other -0.3 sd; device_os_linux +0.3 sd",
+   "median_amount": null
+  }
+ ]
+}

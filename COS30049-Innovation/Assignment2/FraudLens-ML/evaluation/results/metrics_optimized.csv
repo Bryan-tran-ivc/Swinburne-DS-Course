@@ -1,0 +1,13 @@
+run_id,dataset,approach,version,model,accuracy,precision,recall,f1,pr_auc,roc_auc,tp,fp,fn,alerts,val_pr_auc,threshold
+xente-optimized-as-described-random-forest-grid-search,Xente,"Optimized, grid-searched models (Zindi 2019)",as described,Random Forest (grid search),0.9991,1.0000,0.7273,0.8421,0.9692,0.9999,48,0,18,48,0.4587,0.5824
+xente-optimized-as-described-xgboost-grid-search,Xente,"Optimized, grid-searched models (Zindi 2019)",as described,XGBoost (grid search),0.9967,0.5246,0.4848,0.5039,0.4778,0.9980,32,29,34,61,0.2734,0.4206
+ieee-cis-optimized-as-published-xgboost,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",as published,XGBoost,0.9710,0.5890,0.5244,0.5548,0.5801,0.9237,2131,1487,1933,3618,0.7042,0.1449
+ieee-cis-optimized-as-published-lightgbm,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",as published,LightGBM,0.9716,0.6008,0.5199,0.5574,0.5831,0.9266,2113,1404,1951,3517,0.7146,0.1884
+ieee-cis-optimized-as-published-catboost,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",as published,CatBoost,0.9705,0.5799,0.5153,0.5457,0.5715,0.9119,2094,1517,1970,3611,0.7102,0.2027
+ieee-cis-optimized-as-published-blend-equal-weights,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",as published,Blend (equal weights),0.9714,0.5936,0.5384,0.5646,0.5926,0.9257,2188,1498,1876,3686,0.7233,0.1720
+ieee-cis-optimized-as-published-blend-client-averaging-final,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",as published,Blend + client averaging (final),0.9690,0.5591,0.4641,0.5072,0.5278,0.9217,1886,1487,2178,3373,0.6448,0.2343
+ieee-cis-optimized-history-only-xgboost,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",history only,XGBoost,0.9704,0.5977,0.4274,0.4984,0.5190,0.9104,1737,1169,2327,2906,0.6421,0.1591
+ieee-cis-optimized-history-only-lightgbm,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",history only,LightGBM,0.9660,0.5067,0.4779,0.4918,0.5198,0.9135,1942,1891,2122,3833,0.6410,0.1653
+ieee-cis-optimized-history-only-catboost,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",history only,CatBoost,0.9695,0.5693,0.4700,0.5149,0.5349,0.9061,1910,1445,2154,3355,0.6607,0.2452
+ieee-cis-optimized-history-only-blend-equal-weights,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",history only,Blend (equal weights),0.9720,0.6237,0.4695,0.5357,0.5505,0.9192,1908,1151,2156,3059,0.6706,0.2195
+ieee-cis-optimized-history-only-blend-client-averaging-final,IEEE-CIS,"Optimized, client-feature blend (Deotte and Yakovlev 2019)",history only,Blend + client averaging (final),0.9696,0.5715,0.4651,0.5128,0.5126,0.9193,1890,1417,2174,3307,0.6356,0.2253

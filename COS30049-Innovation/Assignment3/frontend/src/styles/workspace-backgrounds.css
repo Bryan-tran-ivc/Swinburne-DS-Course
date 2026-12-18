@@ -1,0 +1,104 @@
+/* Shared illustration and wash colours for the public pages and workspace. */
+:is(.workspace-content, .public-site)[data-backdrop] {
+  --backdrop-image: url('/src/assets/backgrounds/clearing-hall.jpg');
+  --photo-position: center 46%;
+  --paper: 245 239 229;
+  --ground: 234 228 218;
+  --margin-wash: .71;
+  --hero-edge: .1;
+}
+
+:is(.workspace-content[data-backdrop], .public-site[data-backdrop="research-archive"]) {
+  background-color: rgb(var(--ground));
+  background-image:
+    linear-gradient(90deg, rgb(var(--ground) / var(--margin-wash)), rgb(var(--ground) / .93) 33% 67%, rgb(var(--ground) / var(--margin-wash))),
+    var(--backdrop-image);
+  background-size: cover;
+  background-position: var(--photo-position);
+  background-attachment: fixed;
+}
+
+.workspace-content[data-backdrop="security-paper"] {
+  --backdrop-image: url('/src/assets/backgrounds/security-paper.jpg');
+  --photo-position: center 54%;
+  --paper: 249 243 230;
+  --ground: 238 231 215;
+}
+
+.workspace-content[data-backdrop="drafting-desk"] {
+  --backdrop-image: url('/src/assets/backgrounds/drafting-desk.jpg');
+  --photo-position: center 53%;
+  --paper: 242 241 232;
+  --ground: 226 228 218;
+}
+
+.public-site[data-backdrop="payment-exchange"] {
+  --backdrop-image: url('../assets/backgrounds/payment-exchange.webp');
+}
+
+.public-hero--landing {
+  background-image:
+    linear-gradient(to bottom, transparent 55%, var(--public-paper)),
+    linear-gradient(105deg, var(--public-paper) 0%, color-mix(in srgb, var(--public-paper) 87%, transparent) 40%, color-mix(in srgb, var(--public-paper) 72%, transparent) 67%, color-mix(in srgb, var(--public-paper) 85%, transparent)),
+    var(--backdrop-image);
+  background-size: cover;
+  background-position: var(--photo-position);
+}
+
+.public-site[data-backdrop="research-archive"] {
+  --backdrop-image: url('../assets/backgrounds/research-archive.webp');
+}
+
+[data-backdrop] :is(.page-header--illustrated, .overview-heading, .result-hero, .result-missing .state, .public-hero--about) {
+  background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(ellipse 16% 74% at 85% 50%, rgb(var(--paper) / .9), rgb(var(--paper) / .68) 54%, transparent),
+    linear-gradient(100deg, rgb(var(--paper)) 0%, rgb(var(--paper) / .96) 33%, rgb(var(--paper) / .84) 49%, rgb(var(--paper) / var(--hero-edge)) 79%),
+    var(--backdrop-image);
+  background-size: cover;
+  background-position: var(--photo-position);
+}
+
+[data-backdrop] .workspace-footer { background-color: rgb(var(--ground) / .92); }
+
+:root[data-theme="dark"] :is(.workspace-content, .public-site)[data-backdrop] {
+  --paper: 37 36 32;
+  --ground: 27 27 25;
+  --margin-wash: .9;
+  --hero-edge: .66;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  /* Fade the edges of each strip on long pages without a fixed mobile background. */
+  :is(.workspace-content[data-backdrop], .public-site[data-backdrop="research-archive"]) {
+    background-attachment: scroll;
+    background-image:
+      linear-gradient(90deg, rgb(var(--ground) / var(--margin-wash)), rgb(var(--ground) / .93) 35% 65%, rgb(var(--ground) / var(--margin-wash))),
+      linear-gradient(to bottom, rgb(var(--ground)), transparent 18% 82%, rgb(var(--ground))),
+      var(--backdrop-image);
+    background-size: auto, 100% 42rem, auto 42rem;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 700px) {
+  .public-hero--landing {
+    background-image:
+      linear-gradient(to bottom, transparent 15%, var(--public-paper) 68%),
+      linear-gradient(95deg, var(--public-paper), color-mix(in srgb, var(--public-paper) 73%, transparent) 55%, color-mix(in srgb, var(--public-paper) 52%, transparent)),
+      var(--backdrop-image);
+  }
+  [data-backdrop] :is(.page-header--illustrated, .overview-heading, .result-hero, .result-missing .state, .public-hero--about) {
+    background-image:
+      linear-gradient(to top, rgb(var(--paper) / .94), rgb(var(--paper) / .85) 32%, transparent 78%),
+      linear-gradient(95deg, rgb(var(--paper) / .97), rgb(var(--paper) / .88) 46%, rgb(var(--paper) / .68) 77%, rgb(var(--paper) / .44)),
+      var(--backdrop-image);
+  }
+}
+
+@media (forced-colors: active), print {
+  :is(.workspace-content, .public-site)[data-backdrop],
+  [data-backdrop] :is(.page-header--illustrated, .overview-heading, .result-hero, .result-missing .state, .public-hero) {
+    background: var(--color-bg);
+  }
+}

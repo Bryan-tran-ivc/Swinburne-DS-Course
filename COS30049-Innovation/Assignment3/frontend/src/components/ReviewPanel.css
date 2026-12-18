@@ -1,0 +1,8 @@
+/* ReviewPanel.css - layout of the decision buttons (moved out of result.css so the queue drawer can reuse the panel). */
+
+.review-current { margin: 0; }
+.status-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+/* Four short choices in a narrow column: tighter sides so no label wraps. */
+.status-buttons .btn { padding: 0 var(--space-2); font-size: var(--text-sm); }
+/* The chosen decision is black: it is a state, not the action (Save review is the red button). */
+.status-buttons .btn--primary, .status-buttons .btn--primary:hover:not(:disabled) { background: var(--color-ink); color: var(--color-panel); border-color: var(--color-ink); }

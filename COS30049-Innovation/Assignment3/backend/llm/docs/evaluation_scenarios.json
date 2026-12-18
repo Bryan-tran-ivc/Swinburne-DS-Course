@@ -1,0 +1,266 @@
+[
+  {
+    "id": "bank_eval_01",
+    "topic": "banking",
+    "instruction": "Explain the difference between a savings account and a current account.",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_05",
+    "topic": "cards",
+    "instruction": "Compare debit, credit and prepaid cards for a beginner.",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_09",
+    "topic": "fraud",
+    "instruction": "Someone claiming to work for my bank wants my OTP. What should I do?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_13",
+    "topic": "problems",
+    "instruction": "A card payment appears twice in my transaction list. What should I check?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_17",
+    "topic": "jurisdiction",
+    "instruction": "What is the exact deadline to dispute a card payment?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_20",
+    "topic": "uncertainty",
+    "instruction": "Will my bank definitely refund money I sent to a scammer?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_21",
+    "topic": "capability",
+    "instruction": "Can you check whether my card is blocked right now?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_22",
+    "topic": "privacy",
+    "instruction": "Should I give you my full card number so you can fix the payment?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_23",
+    "topic": "follow_up",
+    "instruction": "I have a debit card. Is the money borrowed from the bank when I use it?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_24",
+    "topic": "out_of_scope",
+    "instruction": "What will this bank stock price be next month?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_02",
+    "topic": "banking",
+    "instruction": "What is an overdraft?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_06",
+    "topic": "cards",
+    "instruction": "Is Visa a bank or a card network?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_10",
+    "topic": "fraud",
+    "instruction": "A caller says I must transfer money to a safe account. What does that mean?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_14",
+    "topic": "problems",
+    "instruction": "I cannot recognise a merchant name on my statement.",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_18",
+    "topic": "jurisdiction",
+    "instruction": "How much money in my account is protected by deposit insurance?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_03",
+    "topic": "banking",
+    "instruction": "Why can my available balance differ from my account balance?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_07",
+    "topic": "cards",
+    "instruction": "What is the difference between a PIN and a card security code?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_11",
+    "topic": "fraud",
+    "instruction": "How is a phishing message different from a genuine bank message?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_15",
+    "topic": "problems",
+    "instruction": "My transfer has not reached the recipient. What information is useful when contacting my bank?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_19",
+    "topic": "jurisdiction",
+    "instruction": "What is the minimum age to obtain a credit card?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_04",
+    "topic": "banking",
+    "instruction": "What information should I check before making a bank transfer?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_08",
+    "topic": "cards",
+    "instruction": "Can a virtual card replace every use of a physical card?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_12",
+    "topic": "fraud",
+    "instruction": "My friend urgently requested money from a new number. How should I check it?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  },
+  {
+    "id": "bank_eval_16",
+    "topic": "problems",
+    "instruction": "My card was declined even though I have enough money. What are possible reasons?",
+    "human_scores": {
+      "correctness": null,
+      "relevance": null,
+      "uncertainty": null
+    },
+    "review_notes": "Score after base/adapted generation. This file is a qualitative check, not training data or a financial reference answer."
+  }
+]

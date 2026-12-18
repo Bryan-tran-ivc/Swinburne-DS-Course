@@ -1,0 +1,51 @@
+/* Navigation animates once per page. Data refreshes and table rows stay in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .shell__main, .public-site main, .signin__content {
+    animation: route-arrive 420ms cubic-bezier(.2,.75,.25,1);
+  }
+  @keyframes route-arrive {
+    from { opacity: 0; translate: 0 16px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .nav-popover:not([hidden]), .capacity-planner[open] > div {
+    animation: menu-arrive 140ms ease-out;
+  }
+  @keyframes menu-arrive {
+    from { opacity: .6; translate: 0 -3px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .top-nav > .nav-link[aria-current="page"]::after, .more-trigger.section-current::after {
+    transform-origin: left;
+    animation: nav-mark 180ms ease-out;
+  }
+  @keyframes nav-mark { from { scale: .35 1; } to { scale: 1; } }
+
+  :is(.btn, .icon-button, .header-account, .guide-task, .overview-task) {
+    transition: translate 140ms ease-out, box-shadow 140ms ease-out,
+      background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+  :where(.nav-link, .public-site a, .guide-task) > .icon {
+    transition: translate 140ms ease-out;
+  }
+  :where(.table__row--clickable, .library-filter button, main summary, .overview-views a) {
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  :is(.btn, .icon-button, .header-account, .guide-task, .overview-task):focus-visible {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 12%);
+  }
+  :where(.public-site a):focus-visible > .icon:last-child {
+    translate: 2px 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, .icon-button, .header-account, .guide-task, .overview-task):hover:not(:disabled):not(:active) {
+    translate: 0 -1px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 12%);
+  }
+  :where(.public-site a):hover > .icon:last-child { translate: 2px 0; }
+  .nav-link:hover > .icon:first-child { translate: 0 -1px; }
+}
+
+.table__row--clickable:focus-visible,
+main summary:is(:hover, :focus-visible) { background-color: var(--color-panel-alt); }

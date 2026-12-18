@@ -1,0 +1,4 @@
+FraudLens local demo logins (http://localhost:5173)
+
+admin    cneorum-pudder-charuk-shea
+analyst  rude-taxator-toiled-sauna

@@ -1,0 +1,334 @@
+{
+  "provenance": "AI-adapted source summaries and illustrative examples for inference. These are paraphrases, not publisher quotations. Human review pending. Excluded from v2 training and its historical evaluation.",
+  "sources": [
+    {
+      "id": "rba-cards-rdp",
+      "publisher": "Reserve Bank of Australia",
+      "title": "Consumer Payment Behaviour in Australia: Evidence from the 2019 Consumer Payments Survey",
+      "year": 2020,
+      "kind": "paper",
+      "jurisdiction": "Australia",
+      "licence": "CC BY 4.0",
+      "rights_url": "https://www.rba.gov.au/copyright/",
+      "url": "https://www.rba.gov.au/publications/rdp/2020/2020-06/payment-cards.html",
+      "attribution": "Source: Reserve Bank of Australia 2020. Adapted summary."
+    },
+    {
+      "id": "rba-glossary",
+      "publisher": "Reserve Bank of Australia",
+      "title": "Glossary",
+      "year": null,
+      "kind": "glossary",
+      "jurisdiction": "Australia",
+      "licence": "CC BY 4.0",
+      "rights_url": "https://www.rba.gov.au/copyright/",
+      "url": "https://www.rba.gov.au/glossary/",
+      "attribution": "Source: Reserve Bank of Australia (undated glossary). Adapted summary."
+    },
+    {
+      "id": "cfpb-pending",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Checking Account Overdraft at Financial Institutions Served by Core Processors",
+      "year": 2021,
+      "kind": "report",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_overdraft-core-processors_report_2021-12.pdf#page=25",
+      "attribution": "Source: Consumer Financial Protection Bureau. Adapted from agency-authored prose."
+    },
+    {
+      "id": "cfpb-overdraft",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Know your overdraft options",
+      "year": null,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+      "url": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/know-your-overdraft-options/",
+      "attribution": "Source: Consumer Financial Protection Bureau. Adapted from agency-authored prose."
+    },
+    {
+      "id": "cfpb-card-types",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "How are prepaid cards, debit cards, and credit cards different?",
+      "year": null,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/",
+      "attribution": "Source: Consumer Financial Protection Bureau. Adapted from agency-authored prose."
+    },
+    {
+      "id": "ftc-declines",
+      "publisher": "Federal Trade Commission",
+      "title": "When a Company Declines Your Credit or Debit Card",
+      "year": null,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.ftc.gov/policy-notices/website-policy",
+      "url": "https://consumer.ftc.gov/articles/when-company-declines-your-credit-or-debit-card",
+      "attribution": "Source: Federal Trade Commission. Adapted from agency-authored prose."
+    },
+    {
+      "id": "uk-chargeback",
+      "publisher": "GOV.UK",
+      "title": "Invoicing and taking payment from customers",
+      "year": null,
+      "kind": "guide",
+      "jurisdiction": "United Kingdom",
+      "licence": "Open Government Licence v3.0",
+      "rights_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "url": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/payment-obligations",
+      "attribution": "Contains public sector information licensed under the Open Government Licence. © Crown copyright. Invoicing and taking payment from customers. Adapted summary."
+    },
+    {
+      "id": "cfpb-disputes",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "How can I get a refund on a product or service I purchased with my credit card?",
+      "year": 2024,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-get-a-refund-on-a-product-or-service-i-purchased-with-my-credit-card-en-1969/",
+      "attribution": "Source: Consumer Financial Protection Bureau. Adapted from agency-authored prose."
+    },
+    {
+      "id": "ofgem-direct-debit",
+      "publisher": "Ofgem",
+      "title": "Policy Consultation – Strengthening Retail Financial Resilience",
+      "year": 2022,
+      "kind": "report",
+      "jurisdiction": "United Kingdom",
+      "licence": "Open Government Licence v3.0",
+      "rights_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "url": "https://www.ofgem.gov.uk/sites/default/files/2022-06/FRC_PC__1906_FINAL_PUBLISHED.pdf#page=26",
+      "attribution": "Contains public sector information licensed under the Open Government Licence. © Crown copyright. Policy Consultation – Strengthening Retail Financial Resilience. Adapted summary."
+    },
+    {
+      "id": "ftc-money-mules",
+      "publisher": "Federal Trade Commission",
+      "title": "Avoiding a money mule scam",
+      "year": 2021,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.ftc.gov/policy-notices/website-policy",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2021/12/avoiding-money-mule-scam",
+      "attribution": "Source: Federal Trade Commission. Adapted from agency-authored prose."
+    },
+    {
+      "id": "uk-app-fraud",
+      "publisher": "UK Government",
+      "title": "Unauthorised fraud in the UK: call for evidence",
+      "year": 2026,
+      "kind": "report",
+      "jurisdiction": "United Kingdom",
+      "licence": "Open Government Licence v3.0",
+      "rights_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "url": "https://www.gov.uk/government/calls-for-evidence/unauthorised-fraud-in-the-uk/unauthorised-fraud-in-the-uk-call-for-evidence",
+      "attribution": "Contains public sector information licensed under the Open Government Licence. © Crown copyright. Unauthorised fraud in the UK: call for evidence. Adapted summary."
+    },
+    {
+      "id": "rba-contactless",
+      "publisher": "Reserve Bank of Australia",
+      "title": "Inquiry into Mobile Payment and Digital Wallet Financial Services",
+      "year": 2021,
+      "kind": "report",
+      "jurisdiction": "Australia",
+      "licence": "CC BY 4.0",
+      "rights_url": "https://www.rba.gov.au/copyright/",
+      "url": "https://www.rba.gov.au/publications/submissions/payments-system/inquiry-into-mobile-payment-and-digital-wallet-financial-services/index.html",
+      "attribution": "Source: Reserve Bank of Australia 2021. Adapted summary."
+    },
+    {
+      "id": "ftc-bank-impersonation",
+      "publisher": "Federal Trade Commission",
+      "title": "Got a call about fraud activity on your bank account? It could be a scammer",
+      "year": 2024,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.ftc.gov/policy-notices/website-policy",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer",
+      "attribution": "Source: Federal Trade Commission. Adapted from agency-authored prose."
+    },
+    {
+      "id": "cfpb-automatic-debit",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "How do automatic payments from a bank account work?",
+      "year": 2026,
+      "kind": "guide",
+      "jurisdiction": "United States",
+      "licence": "US public domain (agency-authored text)",
+      "rights_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-automatic-payments-from-a-bank-account-work-en-2021/",
+      "attribution": "Source: Consumer Financial Protection Bureau. Adapted from agency-authored prose."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "rba-cards-rdp#0",
+      "doc": "rba-cards-rdp",
+      "heading": "Payment Cards, sections 5.1–5.2",
+      "text": "Both debit and credit cards can be used for contactless purchases. The way you present the card at the checkout does not distinguish a debit purchase from a credit purchase.",
+      "terms": []
+    },
+    {
+      "id": "rba-glossary#0",
+      "related": "rba-cards-rdp#0",
+      "doc": "rba-glossary",
+      "heading": "Debit card",
+      "text": "A debit card pays for a purchase using money in a linked deposit account. If you start with $300 and a single $80 purchase posts, you have $220 left, assuming no other activity. The purchase uses your available funds; there is no separate credit-card bill to repay.",
+      "terms": [
+        "debit card"
+      ]
+    },
+    {
+      "id": "rba-glossary#1",
+      "related": "rba-cards-rdp#0",
+      "doc": "rba-glossary",
+      "heading": "Credit card",
+      "text": "A credit card gives you a revolving line of credit up to an agreed limit. An $80 purchase adds $80 to what you owe the issuer. You can repay the balance; carrying it forward can incur interest under your card's terms. Repaying borrowed funds makes credit available for future purchases.",
+      "terms": [
+        "credit card"
+      ]
+    },
+    {
+      "id": "cfpb-pending#0",
+      "doc": "cfpb-pending",
+      "heading": "What is the difference between an available balance and a ledger balance? (p. 24)",
+      "text": "A pending debit purchase can be approved before it posts. At authorisation the bank can reserve funds, reducing your available balance. The ledger records the purchase when it settles. For example, the initial restaurant authorisation may cover the meal and the final posted amount may also include a tip. A difference between these balances does not by itself mean that you paid twice.",
+      "terms": [
+        "pending transaction",
+        "available balance",
+        "ledger balance"
+      ]
+    },
+    {
+      "id": "cfpb-overdraft#0",
+      "doc": "cfpb-overdraft",
+      "heading": "Overdraft coverage",
+      "text": "An overdraft happens when a transaction exceeds your checking account funds and your bank covers the shortfall. In the US, if you haven't opted into overdraft coverage for ATM and one-time debit card transactions, your bank generally declines these when funds are insufficient. Recurring payments and checks can be handled differently. Your account terms determine what fees apply.",
+      "terms": [
+        "overdraft"
+      ]
+    },
+    {
+      "id": "cfpb-overdraft#1",
+      "doc": "cfpb-overdraft",
+      "heading": "Linking accounts",
+      "text": "Some US institutions let you link savings to checking to cover a shortfall. If a payment would overdraw checking, available savings can be transferred to cover it. Check whether transfers carry a fee and whether enough is in savings. A linked credit line works differently because the transferred money is borrowed.",
+      "terms": []
+    },
+    {
+      "id": "cfpb-card-types#0",
+      "doc": "cfpb-card-types",
+      "heading": "Card comparison",
+      "text": "For a debit card you generally use money already in your checking account. A prepaid card draws on funds loaded onto the card. With a credit card you borrow from the issuer to make the purchase and later repay it. The logo on the card does not tell you which source of funds it uses.",
+      "terms": [
+        "prepaid card"
+      ]
+    },
+    {
+      "id": "ftc-declines#0",
+      "doc": "ftc-declines",
+      "heading": "Why was my card declined?",
+      "text": "A rejected card payment can have several explanations: an expired card, an incorrect entry, a credit limit, a hold on funds or an issuer's fraud check. Verify the details you entered, then use the customer service number on your card to ask the issuer. A decline alone cannot tell you which reason applied.",
+      "terms": []
+    },
+    {
+      "id": "ftc-declines#1",
+      "doc": "ftc-declines",
+      "heading": "Blocking and authorisation holds",
+      "text": "A hotel or rental business can place an authorisation hold for an estimated bill. This leaves less money or credit available for other purchases. Paying the final bill another way, such as in cash, may leave the original hold outstanding because the issuer has not matched those payments. Ask the merchant to release the hold and the issuer when funds will be available; the exact time depends on the transaction.",
+      "terms": [
+        "authorisation hold",
+        "authorization hold",
+        "card hold"
+      ]
+    },
+    {
+      "id": "uk-chargeback#0",
+      "doc": "uk-chargeback",
+      "heading": "Liability for disputed card payments",
+      "text": "A chargeback is a request through the card issuer to reverse a disputed card transaction. Under the UK guidance, examples include goods that never arrived, an item that was different from its description, or unauthorised use of the card. Asking the merchant for a refund is a separate way of resolving the purchase.",
+      "terms": [
+        "chargeback"
+      ]
+    },
+    {
+      "id": "cfpb-disputes#0",
+      "doc": "cfpb-disputes",
+      "heading": "When should I dispute a charge for something I bought with my credit card?",
+      "text": "For a problem with a US credit-card purchase, ask the seller to resolve it first. If the seller does not resolve it, ask your issuer about a dispute. A seller refund comes from the merchant; a chargeback involves the issuer reversing a charge. If your order never arrived, the non-delivery may also qualify as a billing error. The outcome depends on the facts.",
+      "terms": []
+    },
+    {
+      "id": "ofgem-direct-debit#0",
+      "doc": "ofgem-direct-debit",
+      "heading": "Section 2.6 and footnote 16 (p. 26)",
+      "text": "With a UK Direct Debit you authorise the supplier to collect payments from your account. A fixed Direct Debit collects an agreed amount at regular intervals. A variable Direct Debit can collect a different amount when each bill falls due, for example when energy use changes. With a standing order, you instruct your bank to send a fixed amount on a schedule.",
+      "terms": [
+        "direct debit",
+        "standing order"
+      ]
+    },
+    {
+      "id": "ftc-money-mules#0",
+      "doc": "ftc-money-mules",
+      "heading": "Money mule recruitment",
+      "text": "A money mule moves stolen money on somebody else's behalf. An online job or romantic contact may ask to use your account to receive and forward funds. A cheque can appear available and later turn out to be fake; the bank can seek repayment even if you already forwarded the money. Stop the transfer and contact your bank or payment provider promptly if you think you are involved.",
+      "terms": [
+        "money mule",
+        "money mule scam"
+      ]
+    },
+    {
+      "id": "uk-app-fraud#0",
+      "doc": "uk-app-fraud",
+      "heading": "Introduction: authorised and unauthorised fraud",
+      "text": "An authorised push payment (APP) scam tricks a person into sending a payment to a criminal-controlled account. Authorising the transfer does not make the recipient legitimate. For example, a fake bank caller might persuade you to transfer savings to a supposed safe account. Unauthorised payment fraud involves a transaction made without your approval. These definitions alone do not determine reimbursement for a particular case.",
+      "terms": [
+        "authorised push payment scam",
+        "app scam",
+        "app fraud"
+      ]
+    },
+    {
+      "id": "rba-contactless#0",
+      "doc": "rba-contactless",
+      "heading": "Technologies underpinning digital wallets",
+      "text": "Contactless card payments use near-field communication (NFC) to exchange payment information over a short distance. Holding a compatible card or phone close to the reader is enough. Tapping a phone can use the same contactless terminal as a plastic card. Paying by QR code uses a different mechanism: a camera scans a code rather than exchanging data by NFC.",
+      "terms": [
+        "contactless payment",
+        "contactless",
+        "tap to pay",
+        "nfc payment"
+      ]
+    },
+    {
+      "id": "ftc-bank-impersonation#0",
+      "doc": "ftc-bank-impersonation",
+      "heading": "Bank impersonation and safe-account transfers",
+      "text": "If someone calls claiming to be your bank and tells you to move money for protection, end the call. Contact the bank using a number you independently know is genuine. Do not transfer money or give a caller a verification code. Using the contact details supplied by that caller can take you straight back to the impersonator.",
+      "terms": [
+        "bank impersonation scam"
+      ]
+    },
+    {
+      "id": "cfpb-automatic-debit#0",
+      "doc": "cfpb-automatic-debit",
+      "heading": "Automatic payments vs. bill-pay",
+      "text": "For a US automatic debit you authorise a company to withdraw a recurring payment. The amount can be fixed or vary within the agreement, as with a utility bill. With bank bill-pay you instruct your bank to send the money. Check the authorisation for the amount and frequency, and monitor your balance before payments are due.",
+      "terms": [
+        "automatic debit",
+        "automatic payment"
+      ]
+    }
+  ]
+}

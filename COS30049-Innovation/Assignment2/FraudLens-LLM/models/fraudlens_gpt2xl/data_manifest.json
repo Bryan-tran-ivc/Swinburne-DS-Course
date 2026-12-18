@@ -1,0 +1,192 @@
+{
+  "source": {
+    "dataset": "RakeshMadasani/banking-finance-qa-dataset",
+    "revision": "65003462826e25f00c13d3ab8fbb666a51b0c51e"
+  },
+  "retail": {
+    "enabled": true,
+    "dataset": "bitext/Bitext-retail-banking-llm-chatbot-training-dataset",
+    "revision": "3e3621092fc6baaf7f53ceb6f091c60ae99acb67",
+    "license": "CDLA-Sharing-1.0",
+    "available": 25545,
+    "sampled": 3000,
+    "rejected_placeholders": 14154,
+    "split_counts": {
+      "train": 2390,
+      "dev": 300,
+      "test": 300
+    },
+    "categories": {
+      "train": {
+        "CONTACT": 159,
+        "CARD": 404,
+        "LOAN": 663,
+        "ACCOUNT": 224,
+        "TRANSFER": 280,
+        "PASSWORD": 118,
+        "FEES": 123,
+        "FIND": 258,
+        "ATM": 161
+      },
+      "dev": {
+        "LOAN": 88,
+        "ATM": 21,
+        "ACCOUNT": 30,
+        "FIND": 32,
+        "CARD": 57,
+        "PASSWORD": 14,
+        "FEES": 21,
+        "CONTACT": 13,
+        "TRANSFER": 24
+      },
+      "test": {
+        "LOAN": 91,
+        "CONTACT": 22,
+        "CARD": 58,
+        "TRANSFER": 28,
+        "ACCOUNT": 23,
+        "FIND": 38,
+        "ATM": 13,
+        "PASSWORD": 16,
+        "FEES": 11
+      }
+    },
+    "grouping": "identical normalized retail responses assigned to one split"
+  },
+  "seed": 42,
+  "fraudlens": {
+    "facts": "synthetic, with the frozen v4 factor names",
+    "test_patterns": "held out from training",
+    "factor_phrases": {
+      "card": [
+        "how much the card's earlier amounts varied lowered the score",
+        "how much the card's earlier amounts varied raised the score",
+        "how unusual the amount is for this card lowered the score",
+        "how unusual the amount is for this card raised the score",
+        "the amount compared with the card's average lowered the score",
+        "the amount compared with the card's average raised the score",
+        "the amount compared with the card's usual spending in this category lowered the score",
+        "the amount compared with the card's usual spending in this category raised the score",
+        "the card's average earlier amount lowered the score",
+        "the card's average earlier amount raised the score",
+        "the card's earlier payments at this merchant lowered the score",
+        "the card's earlier payments at this merchant raised the score",
+        "the card's earlier payments in this category lowered the score",
+        "the card's earlier payments in this category raised the score",
+        "the card's number of earlier payments lowered the score",
+        "the card's number of earlier payments raised the score",
+        "the card's previous payment amount lowered the score",
+        "the card's previous payment amount raised the score",
+        "the card's share of earlier payments made at night lowered the score",
+        "the card's share of earlier payments made at night raised the score",
+        "the card's spending in the last 24 hours lowered the score",
+        "the card's spending in the last 24 hours raised the score",
+        "the card's spending in the last hour lowered the score",
+        "the card's spending in the last hour raised the score",
+        "the cardholder's age lowered the score",
+        "the cardholder's age raised the score",
+        "the day of the week lowered the score",
+        "the day of the week raised the score",
+        "the distance between the cardholder and the merchant lowered the score",
+        "the distance between the cardholder and the merchant raised the score",
+        "the hour of the payment lowered the score",
+        "the hour of the payment raised the score",
+        "the merchant category lowered the score",
+        "the merchant category raised the score",
+        "the number of card payments in the last 24 hours lowered the score",
+        "the number of card payments in the last 24 hours raised the score",
+        "the number of card payments in the last 7 days lowered the score",
+        "the number of card payments in the last 7 days raised the score",
+        "the number of card payments in the last hour lowered the score",
+        "the number of card payments in the last hour raised the score",
+        "the payment amount lowered the score",
+        "the payment amount raised the score",
+        "the size of the amount lowered the score",
+        "the size of the amount raised the score",
+        "the size of the cardholder's city lowered the score",
+        "the size of the cardholder's city raised the score",
+        "the time since the card's previous payment in this category lowered the score",
+        "the time since the card's previous payment in this category raised the score",
+        "the time since the card's previous payment lowered the score",
+        "the time since the card's previous payment raised the score"
+      ],
+      "transfer": [
+        "the amount compared with the receiving account's usual payments lowered the score",
+        "the amount compared with the receiving account's usual payments raised the score",
+        "the amount compared with the sender's balance lowered the score",
+        "the amount compared with the sender's balance raised the score",
+        "the flag for a transfer that empties the sender's account lowered the score",
+        "the flag for a transfer that empties the sender's account raised the score",
+        "the hour of the transfer lowered the score",
+        "the hour of the transfer raised the score",
+        "the money the receiving account got in the last 24 hours lowered the score",
+        "the money the receiving account got in the last 24 hours raised the score",
+        "the receiving account's average earlier payment lowered the score",
+        "the receiving account's average earlier payment raised the score",
+        "the receiving account's balance before the transfer lowered the score",
+        "the receiving account's balance before the transfer raised the score",
+        "the receiving account's number of earlier payments lowered the score",
+        "the receiving account's number of earlier payments raised the score",
+        "the receiving account's number of payments in the last 24 hours lowered the score",
+        "the receiving account's number of payments in the last 24 hours raised the score",
+        "the receiving account's number of payments in the last hour lowered the score",
+        "the receiving account's number of payments in the last hour raised the score",
+        "the receiving account's previous payment amount lowered the score",
+        "the receiving account's previous payment amount raised the score",
+        "the receiving account's zero-balance flag lowered the score",
+        "the receiving account's zero-balance flag raised the score",
+        "the sender's balance before the transfer lowered the score",
+        "the sender's balance before the transfer raised the score",
+        "the sender's number of earlier transactions lowered the score",
+        "the sender's number of earlier transactions raised the score",
+        "the sender's zero-balance flag lowered the score",
+        "the sender's zero-balance flag raised the score",
+        "the size of the amount lowered the score",
+        "the size of the amount raised the score",
+        "the time since the receiving account's previous payment lowered the score",
+        "the time since the receiving account's previous payment raised the score",
+        "the time since the sender's previous transaction lowered the score",
+        "the time since the sender's previous transaction raised the score",
+        "the transaction type lowered the score",
+        "the transaction type raised the score",
+        "the transfer amount lowered the score",
+        "the transfer amount raised the score"
+      ]
+    }
+  },
+  "counts": {
+    "train": 12772,
+    "dev": 939,
+    "test": 1428
+  },
+  "counts_by_source": {
+    "train": {
+      "fraudlens": 8000,
+      "banking": 4772
+    },
+    "dev": {
+      "fraudlens": 500,
+      "banking": 439
+    },
+    "test": {
+      "fraudlens": 1000,
+      "banking": 428
+    }
+  },
+  "dropped_from_banking": {
+    "train": 319,
+    "dev": 11,
+    "test": 23,
+    "rule": "calculate/determine/compute questions; [placeholder] answers"
+  },
+  "base_sha256": {
+    "train": "ffb43f39006df91c1902932446a47dc49d165a9222d9f0022342c896c2f251f8",
+    "dev": "117f1471e433ed3f79d03121790ef981b20edf6232cc4fe9168f9ce75610cc66",
+    "test": "35782c25c440ff9a12f038c25d79e180fa0c21d007d810246ae7fa54f2d97578"
+  },
+  "sha256": {
+    "train": "bfb18023ce09afd852dbe211e5d94038c388fca3b078420e2bf7f4e66063d8d1",
+    "dev": "921482596a80c24c1532df065138a57a3b42e9b358c5d5d6fc9f5d02bc949112",
+    "test": "457376a49384bcbbd4d5b0382d28283cefab9db4e513dde6dbfc19e247c37168"
+  }
+}
