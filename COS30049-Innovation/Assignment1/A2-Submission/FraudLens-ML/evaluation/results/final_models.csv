@@ -1,8 +1,0 @@
-dataset,dataset_key,kind,model,member,source,checkpoint,table,threshold,val_pr_auc,accuracy,precision,recall,f1,pr_auc,roc_auc,tp,fp,fn,tn
-ULB,ulb,real,XGBoost,xgboost,benchmark,ulb/xgboost.joblib,ulb,0.7253,0.7771,0.9996,0.8906,0.7600,0.8201,0.8107,0.9828,57,7,18,56880
-IEEE-CIS,ieee_cis,real,Boosted-tree blend with client features,Blend (equal weights),winners_ieee_cis,winners_ieee_cis/history_only.joblib,ieee_cis_fraudsquad_history,0.2195,0.6706,0.9720,0.6237,0.4695,0.5357,0.5505,0.9192,1908,1151,2156,112893
-Xente,xente,real,Tuned Random Forest,Random Forest (grid search),winners_xente,winners_xente/3rd_place_wambui.joblib,xente_competition,0.5824,0.4587,0.9991,1.0000,0.7273,0.8421,0.9692,0.9999,48,0,18,19067
-PaySim,paysim,synthetic,Random Forest,random_forest,benchmark,paysim/random_forest.joblib,paysim,0.5850,1.0000,1.0000,1.0000,0.9970,0.9985,1.0000,1.0000,4257,0,13,567186
-Sparkov,sparkov,synthetic,XGBoost,xgboost,benchmark,sparkov/xgboost.joblib,sparkov,0.7277,0.9833,0.9994,0.9435,0.9105,0.9267,0.9693,0.9992,1953,117,192,553457
-BankSim,banksim,synthetic,XGBoost,xgboost,benchmark,banksim/xgboost.joblib,banksim,0.7484,0.9587,0.9977,0.9184,0.8614,0.8890,0.9603,0.9993,1137,101,183,120857
-Bank Account Fraud,baf,synthetic,XGBoost,xgboost,benchmark,baf/xgboost.joblib,baf,0.5398,0.1871,0.9809,0.2748,0.2220,0.2456,0.1853,0.8897,639,1686,2239,200447
